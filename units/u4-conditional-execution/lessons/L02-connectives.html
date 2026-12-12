@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>יחידה 4.1 – ביצוע מותנה</title>
+<title>יחידה 4.2 – ביצוע מותנה</title>
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--fg:#1d2433;--muted:#5a6478;--accent:#1f5fbf;--line:#d7dcea;--code:#eef1f8;--note:#e8f0ff;--tip:#e6f6ec;--warn:#fff3d6}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10141c;--card:#171d29;--fg:#e8ecf5;--muted:#9aa5bd;--accent:#7fb0ff;--line:#2a3347;--code:#0e121a;--note:#16233d;--tip:#12301f;--warn:#3a2f10}}
@@ -35,68 +35,47 @@ button:hover{border-color:var(--accent)}#pos{min-width:5em;text-align:center;col
 <div class="deck">
 <main>
 <section class="slide">
-<h1>יחידה 4.1 – ביצוע מותנה</h1>
-<p>כיתה ז׳ · Python A · <strong>החיישנים של הרובר: אמת או שקר?</strong></p>
+<h1>יחידה 4.2 – ביצוע מותנה</h1>
+<p>כיתה ז׳ · Python A · <strong>ביטויים בוליאניים: קשרים לוגיים</strong></p>
 <p><strong>קוראים ← חוזים ← מריצים ← בודקים ← מתקנים</strong></p>
-<div class="alert important">
-<p><span class="t">IMPORTANT</span></p>
-<p>השוואה היא שאלה שהתוכנית שואלת. התשובה היא תמיד <code>True</code> (אמת) או <code>False</code> (שקר).</p>
+<div class="alert note">
+<p><span class="t">NOTE</span></p>
+<p>דף זה ו-<a href="L01-comparisons.md">יחידה 4.1</a> (אופרטורי יחס) נלמדים יחד במפגש אחד בן 90 דקות. הפיצול לשני דפים הוא לנוחות (התוכן לא נכנס לדק שקופיות אחד); טרם אושר על ידי המורה כדפי לימוד נפרדים.</p>
 </div>
-</section>
-<section class="slide">
-<h2>דף עזר</h2>
+<div class="alert tip">
+<p><span class="t">TIP</span></p>
+<p>המילה <code>and</code> אמת רק כששני הצדדים אמת. המילה <code>or</code> אמת כשלפחות צד אחד אמת.</p>
+</div>
 <div dir="rtl">
+<h3><code>not</code> — הופכים את התשובה</h3>
+<p>הקשר הלוגי <code>not</code> הופך את תוצאת הביטוי: אם התוצאה הייתה <code>True</code>, היא הופכת ל-<code>False</code>, ולהיפך.</p>
 <table>
 <thead>
 <tr>
-<th>סימן</th>
-<th>שאלה</th>
-<th>דוגמה (age = 13)</th>
+<th><code>A</code></th>
+<th><code>not A</code></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>==</code></td>
-<td>שווה?</td>
-<td><code>age == 15</code> ← <code>False</code></td>
+<td>True</td>
+<td>False</td>
 </tr>
 <tr>
-<td><code>!=</code></td>
-<td>שונה?</td>
-<td><code>age != 10</code> ← <code>True</code></td>
-</tr>
-<tr>
-<td><code>&gt;</code></td>
-<td>גדול?</td>
-<td><code>age &gt; 13</code> ← <code>False</code></td>
-</tr>
-<tr>
-<td><code>&lt;</code></td>
-<td>קטן?</td>
-<td><code>age &lt; 20</code> ← <code>True</code></td>
-</tr>
-<tr>
-<td><code>&gt;=</code></td>
-<td>לפחות?</td>
-<td><code>age &gt;= 12</code> ← <code>True</code></td>
-</tr>
-<tr>
-<td><code>&lt;=</code></td>
-<td>לכל היותר?</td>
-<td><code>age &lt;= 12</code> ← <code>False</code></td>
+<td>False</td>
+<td>True</td>
 </tr>
 </tbody>
 </table>
+<p>לדוגמה: <code>not (10 &lt; 20)</code> ← <code>False</code> (כי <code>10 &lt; 20</code> הוא <code>True</code>, ו-<code>not</code> הופך אותו). <code>not (1 &gt; 2)</code> ← <code>True</code>.</p>
 </div>
 <div class="alert tip">
 <p><span class="t">TIP</span></p>
-<p>הסימן <code>=</code> שם ערך בקופסה. הסימן <code>==</code> שואל "האם שווה?".
-המילה <code>and</code> אמת רק כששני הצדדים אמת. המילה <code>or</code> אמת כשלפחות צד אחד אמת. המילה <code>not</code> הופכת את התשובה: <code>not True</code> הוא <code>False</code>.</p>
+<p><code>not (x &gt; 5)</code> שואל "האם <strong>לא</strong> נכון ש-x גדול מ-5?" — זה אותו דבר כמו <code>x &lt;= 5</code>. שימו <code>()</code> סביב השאלה: <code>not (x % 2 == 0)</code>, לא <code>not x % 2 == 0</code>.</p>
 </div>
 <div dir="rtl">
 <ul>
-<li>הסימנים <code>== != &gt; &lt; &gt;= &lt;=</code> נקראים <strong>אופרטורי יחס</strong>. המילים <code>and</code>, <code>or</code>, <code>not</code> נקראות <strong>קשרים לוגיים</strong>.</li>
-<li>בבחינה קוראים לפונקציה <strong>פעולה</strong>: "כתבו פעולה" פירושו "כתבו פונקציה".</li>
+<li>המילים <code>and</code>, <code>or</code>, <code>not</code> נקראות <strong>קשרים לוגיים</strong>.</li>
 </ul>
 </div>
 </section>
@@ -105,22 +84,22 @@ button:hover{border-color:var(--accent)}#pos{min-width:5em;text-align:center;col
 <p>פתחו את <code>Booleans_Starter.py</code>. אל תריצו עדיין!</p>
 <pre><code class="language-python">x = 8
 
-a = x &gt; 5
-b = x &lt; 10
-c = a and b
-d = x &gt; 10 or x &lt; 0
+c = (x &gt; 5) and (x &lt; 10)
+d = (x &gt; 10) or (x &lt; 0)
+e = not (x &gt; 5)
+f = not (x % 2 == 0)
 
-print(a, b, c, d)
+print(c, d, e, f)
 </code></pre>
 <div dir="rtl">
 <table>
 <thead>
 <tr>
 <th>משתנה</th>
-<th><code>a</code></th>
-<th><code>b</code></th>
 <th><code>c</code></th>
 <th><code>d</code></th>
+<th><code>e</code></th>
+<th><code>f</code></th>
 </tr>
 </thead>
 <tbody>
@@ -134,37 +113,9 @@ print(a, b, c, d)
 </tbody>
 </table>
 </div>
-<p>ואז חזו מה יודפס, בלי להריץ:</p>
-<pre><code class="language-python">counter = 0
-print(counter == 5)
-counter = counter + 1
-print(&quot;Hello!&quot;)
-</code></pre>
 </section>
 <section class="slide">
-<h2>2. משימה 1: בדיקת חיישן</h2>
-<p>כתבו פונקציה (בבחינה: פעולה) בשם <code>sensor_check()</code> שקולטת טמפרטורה ומדפיסה:</p>
-<pre><code class="language-text">Freezing: ...
-Safe range: ...
-</code></pre>
-<div dir="rtl">
-<ul>
-<li><strong>קפוא</strong> אם הטמפרטורה קטנה מ-0.</li>
-<li><strong>טווח בטוח</strong> אם הטמפרטורה בין מינוס 20 ל-40, כולל.</li>
-</ul>
-</div>
-<p>בדקו עם מינוס 5, עם 0, עם 25 ועם 45. חזו לפני כל הרצה.</p>
-</section>
-<section class="slide">
-<h2>3. משימה 2: מצאו את הבאג</h2>
-<pre><code class="language-python">score = input(&quot;Score: &quot;)
-passed = score &gt;= 60
-print(&quot;Passed:&quot;, passed)
-</code></pre>
-<p>הריצו וקראו את השגיאה. תקנו את הקוד. מה היה הטיפוס של <code>score</code> לפני התיקון?</p>
-</section>
-<section class="slide">
-<h2>4. משימה 3: טבלאות אמת לשני הכיוונים</h2>
+<h2>2. משימה 3: טבלאות אמת לשני הכיוונים</h2>
 <div dir="rtl">
 <ol>
 <li>כתבו פונקציה בשם <code>truth_table()</code> שמדפיסה את ארבע השורות של <code>has_fuel and battery_ok</code>: משנים את שני המשתנים בין שורה לשורה.</li>
@@ -206,14 +157,13 @@ print(&quot;Passed:&quot;, passed)
 </div>
 </section>
 <section class="slide">
-<h2>5. מתעדים ושומרים</h2>
+<h2>3. מתעדים ושומרים</h2>
 <p>מעל כל פונקציה — הערה. רק זימון אחד פעיל.</p>
 <p>שומרים: <code>File › Save As</code> ← <code>G7_U4_M1_Booleans_&lt;Name&gt;.py</code></p>
 <hr />
 <p><strong>בדיקת יציאה:</strong></p>
 <div dir="rtl">
 <ol>
-<li>מה ההבדל בין <code>=</code> לבין <code>==</code>?</li>
 <li>מתי <code>A and B</code> הוא <code>True</code>?</li>
 <li>כתבו תנאי ל-"x בין 1 ל-10, כולל".</li>
 </ol>

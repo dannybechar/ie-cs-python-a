@@ -1,4 +1,4 @@
-# Unit 4.2 — Conditional Execution
+# Unit 4.3 — Conditional Execution
 
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: The Rover Decides: `if` and `if/else` (Mission 9)
@@ -15,13 +15,13 @@
 
 ## 1. Position in Unit 4
 
-| Meeting | Focus | Theory / practice minutes |
-|---|---|---|
-| 4.1 | comparisons → True/False → and/or → truth tables → order | 45 / 45 |
-| **4.2 (this)** | **`if` → false skips → indentation → `if/else` → input filter → errors → digits with `//` and `%` → max of two** | 45 / 45 |
-| 4.3 | compound conditions in `if`, one-level nesting, rolling condition (`elif`), Turtle, checkpoint | 0 / 90 |
+| Lesson | Meeting | Focus | Theory / practice minutes |
+|---|---|---|---|
+| 4.1 + 4.2 | 1 | comparisons → True/False; `and`/`or`/`not` → truth tables → order | 45 / 45 |
+| **4.3 (this)** | **2** | **`if` → false skips → indentation → `if/else` → input filter → errors → digits with `//` and `%` → max of two** | 45 / 45 |
+| 4.4 | 3 | compound conditions in `if`, one-level nesting, rolling condition (`elif`), Turtle, checkpoint | 0 / 90 |
 
-M1 built the questions (`True`/`False`). M2 lets the answer **choose what runs**. `and` appears only inside the range check of the input filter, exactly as in M1 (`x >= 1 and x <= 10`); compound conditions are the focus of M3.
+4.1 and 4.2 are taught together in meeting 1 (one 90-minute session, split into two lesson pages because the content didn't fit one deck — see the unit README). M1 built the questions (`True`/`False`). M2 lets the answer **choose what runs**. `and` appears only inside the range check of the input filter, exactly as in M1 (`x >= 1 and x <= 10`); compound conditions are the focus of M3.
 
 ---
 
@@ -41,7 +41,7 @@ From the Ministry program, Chapter 4 (python-a.pdf p.10):
 Official topic and minutes used: "conditional statements" (45 theory + 45 practice). The topic's remaining 45 practice minutes are used in M3.
 
 ### Deliberate exclusions
-No `elif` (rolling condition: 4.3), no nesting (M3), no loops, no re-asking for input. `not` appears only as the second way to write "odd" (taught in 4.1).
+No `elif` (rolling condition: 4.4), no nesting (M3), no loops, no re-asking for input. `not` appears only as the second way to write "odd" (taught in 4.2).
 
 ### Terminology bridges (ministry wording)
 Before the tasks: a function is called **פעולה** in the exam; a comparison sign is an **אופרטור יחס**; `and`/`or`/`not` are **קשרים לוגיים**. This lesson's condition type is the **תנאי פשוט** (simple condition) with its two roads.
@@ -110,7 +110,7 @@ Students do not learn `:=`; tell them to read the "Maybe you meant `==`" part.
 | 11–15 | **Predict:** `temperature = 18`, `if temperature > 25:` → only `Current temperature: 18`. A false condition skips the body |
 | 15–20 | **Students trace:** `score >= 80` → `Excellent`, then `Done`, for 90 and for 70. Mark each line "runs / skipped" |
 | 20–24 | `if/else`: one road out of two. Age check: `You may enter` / `You are too young`, then `Check completed` always |
-| 24–29 | **Predict:** even/odd with `number % 2 == 0` for 7 and 12 → `Odd`, `Even`. Odd another way: `not (number % 2 == 0)` is `True` for 7 (1 min, `not` from 4.1) |
+| 24–29 | **Predict:** even/odd with `number % 2 == 0` for 7 and 12 → `Odd`, `Even`. Odd another way: `not (number % 2 == 0)` is `True` for 7 (1 min, `not` from 4.2) |
 | 29–32 | **Digits (new):** for `number = 47`: `number // 10` → `4` (tens), `number % 10` → `7` (ones); students predict 83 and 50. Same `//` and `%` as Unit 3, now feeding a decision (`Decisions_Reference.py`, `two_digits()`) |
 | 32–36 | Simple input filter: age 0–120 → `Valid age` / `Invalid age` for 25, −3, 130. It classifies; it does not ask again |
 | 36–39 | Three common errors and their messages (table above). "Read the error, fix one thing, run again" |
@@ -200,7 +200,7 @@ Students who do not reach Task 5 are not behind — Tasks 1–4 are the core. Th
 
 One comment above each function; one active call. Save As `G7_U4_M2_Decisions_<Name>.py`.
 
-Take-home (0 class minutes): [`exercises/Extra_Practice.md`](../exercises/Extra_Practice.md), section 4.2.
+Take-home (0 class minutes): [`exercises/Extra_Practice.md`](../exercises/Extra_Practice.md), section 4.3.
 
 ## 86–90 — Exit check
 

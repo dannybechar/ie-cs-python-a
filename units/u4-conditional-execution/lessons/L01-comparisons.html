@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>יחידה 4.2 – ביצוע מותנה</title>
+<title>יחידה 4.1 – ביצוע מותנה</title>
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--fg:#1d2433;--muted:#5a6478;--accent:#1f5fbf;--line:#d7dcea;--code:#eef1f8;--note:#e8f0ff;--tip:#e6f6ec;--warn:#fff3d6}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10141c;--card:#171d29;--fg:#e8ecf5;--muted:#9aa5bd;--accent:#7fb0ff;--line:#2a3347;--code:#0e121a;--note:#16233d;--tip:#12301f;--warn:#3a2f10}}
@@ -35,132 +35,142 @@ button:hover{border-color:var(--accent)}#pos{min-width:5em;text-align:center;col
 <div class="deck">
 <main>
 <section class="slide">
-<h1>יחידה 4.2 – ביצוע מותנה</h1>
-<p>כיתה ז׳ · Python A · <strong>הרובר מחליט: if ו-if/else</strong></p>
+<h1>יחידה 4.1 – ביצוע מותנה</h1>
+<p>כיתה ז׳ · Python A · <strong>ביטויים בוליאניים: השוואות</strong></p>
 <p><strong>קוראים ← חוזים ← מריצים ← בודקים ← מתקנים</strong></p>
+<div class="alert note">
+<p><span class="t">NOTE</span></p>
+<p>דף זה ו-<a href="L02-connectives.md">יחידה 4.2</a> (<code>and</code>/<code>or</code>/<code>not</code>) נלמדים יחד במפגש אחד בן 90 דקות. הפיצול לשני דפים הוא לנוחות (התוכן לא נכנס לדק שקופיות אחד); טרם אושר על ידי המורה כדפי לימוד נפרדים.</p>
+</div>
 <div class="alert important">
 <p><span class="t">IMPORTANT</span></p>
-<p>התשובה לשאלה (<code>True</code> או <code>False</code>) קובעת אילו שורות ירוצו.</p>
+<p>השוואה היא שאלה שהתוכנית שואלת. התשובה היא תמיד <code>True</code> (אמת) או <code>False</code> (שקר).</p>
 </div>
 </section>
 <section class="slide">
 <h2>דף עזר</h2>
-<pre><code class="language-python">number = int(input(&quot;Number: &quot;))
-if number % 2 == 0:
-    print(&quot;Even&quot;)
-else:
-    print(&quot;Odd&quot;)
-print(&quot;Done&quot;)
-</code></pre>
-<div dir="rtl">
-<ul>
-<li>אחרי התנאי — נקודתיים <code>:</code></li>
-<li>גוף ה-<code>if</code> וגוף ה-<code>else</code> — מוזחים (4 רווחים).</li>
-<li>בכל הרצה רץ <strong>מסלול אחד בדיוק</strong>: <code>if</code> או <code>else</code>.</li>
-<li>השורה <code>print("Done")</code> לא מוזחת, ולכן היא רצה תמיד.</li>
-<li>ספרת העשרות של מספר דו-ספרתי: <code>number // 10</code>. ספרת האחדות: <code>number % 10</code>.</li>
-<li>"אי-זוגי" אפשר לכתוב גם <code>not (number % 2 == 0)</code>.</li>
-<li>תנאי עם שני מסלולים נקרא <strong>תנאי פשוט</strong>. בבחינה קוראים לפונקציה <strong>פעולה</strong>.</li>
-</ul>
-</div>
-<div class="alert tip">
-<p><span class="t">TIP</span></p>
-<p>שגיאה? קוראים את ההודעה, מתקנים דבר אחד, ומריצים שוב.</p>
-</div>
-</section>
-<section class="slide">
-<h2>1. חימום: טבלת מעקב</h2>
-<p>פתחו את <code>Decisions_Starter.py</code>. אל תריצו עדיין!</p>
-<pre><code class="language-python"># Rover delivery: which branch runs?
-amount = 49
-
-if amount &gt;= 50:
-    print(&quot;Free delivery&quot;)
-else:
-    print(&quot;Delivery fee&quot;)
-
-print(&quot;Order saved&quot;)
-</code></pre>
-<p>השלימו את הטבלה. אחר כך שנו את <code>amount</code> והריצו כל מקרה.</p>
 <div dir="rtl">
 <table>
 <thead>
 <tr>
-<th><code>amount</code></th>
-<th><code>amount &gt;= 50</code></th>
-<th>הפלט</th>
+<th>סימן</th>
+<th>שאלה</th>
+<th>דוגמה (age = 13)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>49</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
+<td><code>==</code></td>
+<td>שווה?</td>
+<td><code>age == 15</code> ← <code>False</code></td>
 </tr>
 <tr>
-<td>50</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
+<td><code>!=</code></td>
+<td>שונה?</td>
+<td><code>age != 10</code> ← <code>True</code></td>
 </tr>
 <tr>
-<td>80</td>
+<td><code>&gt;</code></td>
+<td>גדול?</td>
+<td><code>age &gt; 13</code> ← <code>False</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>קטן?</td>
+<td><code>age &lt; 20</code> ← <code>True</code></td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>לפחות?</td>
+<td><code>age &gt;= 12</code> ← <code>True</code></td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>לכל היותר?</td>
+<td><code>age &lt;= 12</code> ← <code>False</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="alert tip">
+<p><span class="t">TIP</span></p>
+<p>הסימן <code>=</code> שם ערך בקופסה. הסימן <code>==</code> שואל "האם שווה?".</p>
+</div>
+<div dir="rtl">
+<ul>
+<li>הסימנים <code>== != &gt; &lt; &gt;= &lt;=</code> נקראים <strong>אופרטורי יחס</strong>.</li>
+<li>בבחינה קוראים לפונקציה <strong>פעולה</strong>: "כתבו פעולה" פירושו "כתבו פונקציה".</li>
+</ul>
+</div>
+</section>
+<section class="slide">
+<h2>1. חימום: טבלת מעקב</h2>
+<p>פתחו את <code>Booleans_Starter.py</code>. אל תריצו עדיין!</p>
+<pre><code class="language-python">x = 8
+
+a = x &gt; 5
+b = x &lt; 10
+
+print(a, b)
+</code></pre>
+<div dir="rtl">
+<table>
+<thead>
+<tr>
+<th>משתנה</th>
+<th><code>a</code></th>
+<th><code>b</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>התחזית שלי</td>
 <td>&nbsp;</td>
 <td>&nbsp;</td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>ואז חזו מה יודפס, בלי להריץ:</p>
+<pre><code class="language-python">counter = 0
+print(counter == 5)
+counter = counter + 1
+print(&quot;Hello!&quot;)
+</code></pre>
 </section>
 <section class="slide">
-<h2>2. משימה 1: עובר או לא</h2>
-<p>כתבו פונקציה בשם <code>grade_check()</code> שקולטת ציון ומדפיסה <code>Passed</code> אם הציון 60 ומעלה, ואחרת <code>Try again</code>.</p>
-<p>בדקו את הגבול: 59, 60 ו-61. חזו לפני כל הרצה.</p>
-</section>
-<section class="slide">
-<h2>3. משימה 2: מצאו את הבאגים</h2>
-<p>פתחו את <code>ScoreBug_Starter.py</code>:</p>
-<pre><code class="language-python"># Fix ONE bug per run, then run again.
-score = int(input(&quot;Score: &quot;))
-if score = 100
-print(&quot;Perfect&quot;)
-else:
-print(&quot;Not perfect&quot;)
+<h2>2. משימה 1: בדיקת חיישן</h2>
+<p>כתבו פונקציה (בבחינה: פעולה) בשם <code>sensor_check()</code> שקולטת טמפרטורה ומדפיסה:</p>
+<pre><code class="language-text">Freezing: ...
+Safe range: ...
 </code></pre>
 <div dir="rtl">
-<ol>
-<li>מריצים וקוראים את הודעת השגיאה.</li>
-<li>מתקנים באג <strong>אחד</strong> בלבד, ומריצים שוב.</li>
-<li>חוזרים על זה עד שהתוכנית עובדת. כמה הודעות שגיאה שונות קיבלתם?</li>
-<li>מעתיקים את הקוד המתוקן לפונקציה בשם <code>perfect_check()</code> בקובץ שלכם. בודקים עם 100 ועם 99.</li>
-</ol>
+<ul>
+<li><strong>קפוא</strong> אם הטמפרטורה קטנה מ-0.</li>
+<li><strong>טווח בטוח</strong> אם הטמפרטורה בין מינוס 20 ל-40, כולל.</li>
+</ul>
 </div>
+<p>בדקו עם מינוס 5, עם 0, עם 25 ועם 45. חזו לפני כל הרצה.</p>
 </section>
 <section class="slide">
-<h2>4. משימה 3: מסננת קלט</h2>
-<p>כתבו פונקציה בשם <code>battery_filter()</code> שקולטת את רמת הסוללה ומדפיסה <code>Valid battery</code> אם היא בין 0 ל-100, כולל. אחרת היא מדפיסה <code>Invalid battery</code>.</p>
-<p>בדקו עם מינוס 5, עם 0, עם 57, עם 100 ועם 101.</p>
+<h2>3. משימה 2: עובר או נכשל (מהקלט)</h2>
+<p>כתבו פונקציה (בבחינה: פעולה) בשם <code>pass_fail()</code> שמבקשת מהמשתמש ציון במבחן (<code>input</code>), ומדפיסה אם הציון עובר (60 ומעלה).</p>
+<div dir="rtl">
+<ul>
+<li>זכרו: <code>input()</code> תמיד מחזיר טקסט (<code>str</code>) — המירו למספר לפני ההשוואה (<code>int(...)</code>).</li>
+</ul>
+</div>
+<p>בדקו עם קלט: 59, 60, 61.</p>
 </section>
 <section class="slide">
-<h2>5. משימה 4: הגדול משניים</h2>
-<p>כתבו פונקציה בשם <code>max_of_two()</code> שקולטת שני מספרים שלמים ומדפיסה <code>Largest: ...</code> עם הגדול מביניהם.</p>
-<p>בדקו עם (3, 8), עם (9, 2) ועם (5, 5). מה מודפס כששניהם שווים? האם זה משנה?</p>
-</section>
-<section class="slide">
-<h2>6. משימה 5 (אתגר): ספרות</h2>
-<p>כתבו פונקציה בשם <code>digits_check()</code> שקולטת מספר דו-ספרתי (10 עד 99). אם המספר זוגי היא מדפיסה <code>Sum: ...</code> (סכום שתי הספרות). אם הוא אי-זוגי היא מדפיסה <code>Product: ...</code> (מכפלת שתי הספרות).</p>
-<p>בדקו עם 24, עם 35, עם 10 ועם 99.</p>
-</section>
-<section class="slide">
-<h2>7. מתעדים ושומרים</h2>
+<h2>4. מתעדים ושומרים</h2>
 <p>מעל כל פונקציה — הערה. רק זימון אחד פעיל.</p>
-<p>שומרים: <code>File › Save As</code> ← <code>G7_U4_M2_Decisions_&lt;Name&gt;.py</code></p>
+<p>שומרים: <code>File › Save As</code> ← <code>G7_U4_M1_Booleans_&lt;Name&gt;.py</code></p>
 <hr />
 <p><strong>בדיקת יציאה:</strong></p>
 <div dir="rtl">
 <ol>
-<li>מתי גוף ה-<code>if</code> רץ?</li>
-<li>מה מסמנת ההזחה?</li>
-<li>כמה מסלולים של <code>if/else</code> רצים בהרצה אחת?</li>
+<li>מה ההבדל בין <code>=</code> לבין <code>==</code>?</li>
 </ol>
 </div>
 </section>

@@ -17,7 +17,7 @@ Status: ✅ built and approved by the teacher · 🔶 built, awaiting teacher ap
 | 1 | [Introduction to Python](units/u1-introduction-python) | 2 (1 / 1) | 90 (45 / 45) | 1 | 90 (45 / 45) | 0 | ✅ 1/1 |
 | 2 | [Turtle & Graphics](units/u2-turtle-graphics) | 6 (1 / 5) | 270 (45 / 225) | 3 | 270 (45 / 225) | 0 | ✅ 3/3 |
 | 3 | [Variables, Input/Output & Arithmetic](units/u3-variables-io-arithmetic) | 4 (1 / 3) | 180 (45 / 135) | 2 | 180 (45 / 135) | 0 | ✅ 2/2 |
-| 4 | [Conditional Execution](units/u4-conditional-execution) | 6 (2 / 4) | 270 (90 / 180) | 3 | 270 (90 / 180) | 0 | ✅ 3/3 |
+| 4 | [Conditional Execution](units/u4-conditional-execution) | 6 (2 / 4) | 270 (90 / 180) | 3 (4 lesson pages: 4.1+4.2 share meeting 1) | 270 (90 / 180) | 0 | ✅ 3/3 |
 | 5 | [Repetition and Loops](units/u5-loops) | 8 (2 / 6) | 360 (90 / 270) | 4 | 360 (90 / 270) | 0 | ✅ 4/4 |
 | 6 | [Strings](units/u6-strings) | 8 (2 / 6) | 360 (90 / 270) | 4 | 360 (90 / 270) | 0 | ✅ 4/4 |
 | 7 | [Algorithmic Problems](units/u7-algorithmic-problems) | 6 (1 / 5) | 270 (45 / 225) | 3 | 270 (45 / 225) | 0 | ✅ 3/3 |
@@ -36,7 +36,7 @@ year is 31 meetings.
 
 - **Deadline:** the Ministry's Python A exam (בחינת מפמ"ר) is **Monday 15 Mar 2027** (focus document [`focus-python-a-tashpaz-he.pdf`](docs/ministry-source/focus-python-a-tashpaz-he.pdf)). The earlier estimate of May 2027 is obsolete.
 - **Approved plan:** [`docs/plan-to-mafmar-2027-03-15.md`](docs/plan-to-mafmar-2027-03-15.md): 16 Sundays from 22 Nov to 14 Mar (6 Dec skipped), 10 of them for exam material (3.2 on Nov 22 included), then tests, gap closing and two full rehearsals.
-- **Exam scope:** chapters 1–5 and 7, without `not`, `while`, nested loops, strings, random numbers, `global`, parameters, event-driven programming, or Turtle combined with variables, conditions, loops or algorithms. Exam-first order is now the **Schedule** below: before 15 Mar only 3.2, 4.1–4.3, 5.1–5.2, 7.1–7.2 and exam-scope functions (8.2 trimmed) are taught; meetings 5.3, 5.4, 6.1–6.4, 7.3, 8.1, 8.3, 8.4 and 9.1–9.6 come after the exam.
+- **Exam scope:** chapters 1–5 and 7, without `not`, `while`, nested loops, strings, random numbers, `global`, parameters, event-driven programming, or Turtle combined with variables, conditions, loops or algorithms. Exam-first order is now the **Schedule** below: before 15 Mar only 3.2, 4.1–4.4, 5.1–5.2, 7.1–7.2 and exam-scope functions (8.2 trimmed) are taught; meetings 5.3, 5.4, 6.1–6.4, 7.3, 8.1, 8.3, 8.4 and 9.1–9.6 come after the exam.
 - **After the exam:** 16 meetings remain for about 11–14 Sundays (from 21 Mar, minus the Passover break and holidays); merging will be needed, to be decided later.
 - **Check after every lesson:** the plan's meeting for that Sunday was taught. There is no flex slot left (it absorbed the move of 3.2 to Nov 22).
 
@@ -46,7 +46,7 @@ Official topics that no planned meeting fully covers yet. Details are in each un
 
 | Unit | Gap | Fix to plan |
 |---|---|---|
-| — | None: every official topic is covered by a built meeting (rolling condition `elif` was added to 4.3 on 2026-11-13; the earlier claim that it was not official was wrong, see python-a.pdf p.4) | — |
+| — | None: every official topic is covered by a built meeting (rolling condition `elif` was added to 4.4 on 2026-11-13; the earlier claim that it was not official was wrong, see python-a.pdf p.4) | — |
 
 Ministry alignment (2026-11-13): the ministry Classroom program is the content authority, see [`docs/ministry-program/`](docs/ministry-program/README.md). All units' notes, briefs and code were aligned (`audit-summary.md`, `traceability.md` section 4); official minutes per unit and 90 minutes per meeting are unchanged. **Debt:** the slide decks and printed lab sheets still show the pre-alignment content: [`deck-sheet-backlog.md`](docs/ministry-program/deck-sheet-backlog.md). Units 0-2 changes live in addendum files because those classes are already taught (Unit 2 addendum = 45 min outside the official minutes).
 
@@ -71,9 +71,9 @@ Exam-first order, approved 18 Nov 2026: [`docs/plan-to-mafmar-2027-03-15.md`](do
 | Plan | Sunday | Content (exam scope only) | Quiz / test | Built | Status |
 |---|---|---|---|:---:|:---:|
 | P1 | Nov 22 | 3.2 Input/Output & Arithmetic (first teaching of `input()`, operations, 30-min lab), then **Q1 quiz** (10 min, variables) as an exit ticket | **Q1** quiz, Unit 3 | ✅ / ✅ Q1 | ▶ |
-| P2 | Nov 29 | 4.1 Boolean expressions, truth tables, `and`/`or` | | ✂ | ⏳ |
-| P3 | Dec 13 | 4.2 `if`, `if/else`, input filter | | ✂ | ⏳ |
-| P4 | Dec 20 | 4.3 compound conditions, nesting, `elif` (no Turtle part, no `not`) | | ✂ | ⏳ |
+| P2 | Nov 29 | 4.1 + 4.2 Boolean expressions, truth tables, `and`/`or`/`not` (one meeting, split into two lesson pages) | | ✂ | ⏳ |
+| P3 | Dec 13 | 4.3 `if`, `if/else`, input filter | | ✂ | ⏳ |
+| P4 | Dec 20 | 4.4 compound conditions, nesting, `elif` (no Turtle part, no `not`) | | ✂ | ⏳ |
 | P5 | Dec 27 | 5.1 `for` and `range`, loop variable, running total | **Q2** quiz, Unit 4 (15 min) | ✂ / ❌ Q2 | ⏳ |
 | P6 | Jan 3 | 5.2 `range` with a step; loops with a total (Turtle only as an optional extra) | | ✂ | ⏳ |
 | P7 | Jan 10 | Mixed lab: chapters 3, 4, 5 | **T1** test, Units 3–5 (45 min) | ❌ | ⏳ |
@@ -123,9 +123,9 @@ One row per built meeting. Minutes come from the **Duration** and **Structure** 
 | 2 | 2.3 Turtle & Graphics | 90 | 0 / 90 | Lab + Lab | [`L03-geometry-challenge-notes.md`](units/u2-turtle-graphics/teacher/L03-geometry-challenge-notes.md) | Slides: `m3-slides-he.pdf` (18 slides, 90 min); lab brief converted to Markdown |
 | 3 | 3.1 Variables, Input/Output & Arithmetic | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L01-the-rovers-memory-notes.md`](units/u3-variables-io-arithmetic/teacher/L01-the-rovers-memory-notes.md) | New; closes the Turtle-variables and compound-output gaps; slides: `m1-slides-he.pdf` (22 slides) |
 | 3 | 3.2 Variables, Input/Output & Arithmetic | 90 | 0 / 90 | Lab + Lab | [`L02-from-input-to-result-notes.md`](units/u3-variables-io-arithmetic/teacher/L02-from-input-to-result-notes.md) | Slides: `m2-slides-he.pdf` (22 slides, 90 min; skip 2-3 and 12-13) + `m2-addon-slides-he.pdf` (8 slides); 3-min recap, 8 min first teaching of `input()`, 30-min lab (lab sheet tasks 1 and 3; swap carried to 4.1), Q1 quiz as exit ticket; run of show in `m2-run-of-show-he.md` |
-| 4 | 4.1 Conditional Execution | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L01-the-rovers-sensors-notes.md`](units/u4-conditional-execution/teacher/L01-the-rovers-sensors-notes.md) | Inspired by the teacher's raw deck; slides: `m1-slides-he.pdf` (23 slides, 90 min; NotebookLM, patched) |
-| 4 | 4.2 Conditional Execution | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L02-the-rover-decides-notes.md`](units/u4-conditional-execution/teacher/L02-the-rover-decides-notes.md) | Inspired by the teacher's raw deck; slides: `m2-slides-he.pdf` (25 slides, 90 min; NotebookLM, patched) |
-| 4 | 4.3 Conditional Execution | 90 | 0 / 90 | Lab + Lab | [`L03-the-rover-at-the-junction-notes.md`](units/u4-conditional-execution/teacher/L03-the-rover-at-the-junction-notes.md) | Unit checkpoint (practical + tracing); slides: `m3-slides-he.pdf` (16 slides, 90 min; NotebookLM, patched) |
+| 4 | 4.1 + 4.2 Conditional Execution (one meeting; comparisons + connectives) | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L01-comparisons-notes.md`](units/u4-conditional-execution/teacher/L01-comparisons-notes.md) | Inspired by the teacher's raw deck; slides: `m1-slides-he.pdf` (23 slides, 90 min; NotebookLM, patched) |
+| 4 | 4.3 Conditional Execution | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L03-the-rover-decides-notes.md`](units/u4-conditional-execution/teacher/L03-the-rover-decides-notes.md) | Inspired by the teacher's raw deck; slides: `m2-slides-he.pdf` (25 slides, 90 min; NotebookLM, patched) |
+| 4 | 4.4 Conditional Execution | 90 | 0 / 90 | Lab + Lab | [`L04-the-rover-at-the-junction-notes.md`](units/u4-conditional-execution/teacher/L04-the-rover-at-the-junction-notes.md) | Unit checkpoint (practical + tracing); slides: `m3-slides-he.pdf` (16 slides, 90 min; NotebookLM, patched) |
 | 5 | 5.1 Repetition and Loops | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L01-the-rover-repeats-notes.md`](units/u5-loops/teacher/L01-the-rover-repeats-notes.md) | From the teacher's raw deck; slides: `m1-slides-he.pdf` (20 slides, 90 min; NotebookLM, patched) |
 | 5 | 5.2 Repetition and Loops | 90 | 0 / 90 | Lab + Lab | [`L02-the-rover-draws-in-steps-notes.md`](units/u5-loops/teacher/L02-the-rover-draws-in-steps-notes.md) | From the teacher's raw deck; slides: `m2-slides-he.pdf` (17 slides, 90 min; NotebookLM, patched) |
 | 5 | 5.3 Repetition and Loops | 90 | 45 / 45 | 45 knowledge + 45 lab | [`L03-until-the-job-is-done-notes.md`](units/u5-loops/teacher/L03-until-the-job-is-done-notes.md) | From the teacher's raw deck; slides: `m3-slides-he.pdf` (20 slides, 90 min; NotebookLM, patched) |

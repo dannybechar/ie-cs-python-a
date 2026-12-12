@@ -19,7 +19,7 @@ units/u<N>-<name>/
   teacher/               TEACHER-ONLY: lesson notes, reference solutions, answer keys, run of show
 ```
 
-`NN` is the meeting number inside the unit (Unit 4.2 is `L02`). Unit 2 also has `L04`, the addendum session, which is outside the three official meetings.
+`NN` is the meeting number inside the unit (Unit 4.3 is `L03`), **except** when one meeting's content is split across two lesson-numbered pages because it doesn't fit one deck — Unit 4's 4.1 (`L01`) and 4.2 (`L02`) are both taught in meeting 1. Unit 2 also has `L04`, the addendum session, which is outside the three official meetings.
 There is no `feedback/` folder: external reviews are kept in [`docs/reviews/`](../docs/reviews/README.md). There is no `optional-java/` folder (this is a Python course).
 
 ## Rules

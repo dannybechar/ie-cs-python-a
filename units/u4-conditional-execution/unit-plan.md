@@ -8,11 +8,14 @@
 
 ## Lesson sequence
 
+> 4.1 and 4.2 are taught together in meeting 1 (one 90-minute session) — the Boolean-expressions content didn't fit one lesson page/deck, so it is split in two below for the materials, not the schedule.
+
 | # | Lesson | Theory / practice min | Lesson page | Teacher notes | Status |
 |---|---|---|---|---|---|
-| 1 | **Unit 4.1 — Conditional Execution** · The Rover's Sensors: Boolean Expressions | 45 / 45 | [md](lessons/L01-the-rovers-sensors.md) · [html](lessons/L01-the-rovers-sensors.html) | [notes](teacher/L01-the-rovers-sensors-notes.md) | Approved by the teacher |
-| 2 | **Unit 4.2 — Conditional Execution** · The Rover Decides: `if` and `if/else` | 45 / 45 | [md](lessons/L02-the-rover-decides.md) · [html](lessons/L02-the-rover-decides.html) | [notes](teacher/L02-the-rover-decides-notes.md) | Approved by the teacher |
-| 3 | **Unit 4.3 — Conditional Execution** · The Rover at the Junction — Compound Conditions, Nesting, the Rolling Condition and Turtle | 0 / 90 | [md](lessons/L03-the-rover-at-the-junction.md) · [html](lessons/L03-the-rover-at-the-junction.html) | [notes](teacher/L03-the-rover-at-the-junction-notes.md) | Approved by the teacher |
+| 1 (meeting 1) | **Unit 4.1 — Conditional Execution** · Boolean Expressions: Comparisons | 45 / 45 | [md](lessons/L01-comparisons.md) · [html](lessons/L01-comparisons.html) | [notes](teacher/L01-comparisons-notes.md) | Run-of-show approved; this lesson-number split not yet teacher-reviewed |
+| 2 (meeting 1) | **Unit 4.2 — Conditional Execution** · Boolean Expressions: Connectives (`and`/`or`/`not`) | taught within the same 45 / 45 as 4.1 | [md](lessons/L02-connectives.md) · [html](lessons/L02-connectives.html) | [notes](teacher/L02-connectives-notes.md) | Run-of-show approved; this lesson-number split not yet teacher-reviewed |
+| 3 (meeting 2) | **Unit 4.3 — Conditional Execution** · The Rover Decides: `if` and `if/else` | 45 / 45 | [md](lessons/L03-the-rover-decides.md) · [html](lessons/L03-the-rover-decides.html) | [notes](teacher/L03-the-rover-decides-notes.md) | Approved by the teacher |
+| 4 (meeting 3) | **Unit 4.4 — Conditional Execution** · The Rover at the Junction — Compound Conditions, Nesting, the Rolling Condition and Turtle | 0 / 90 | [md](lessons/L04-the-rover-at-the-junction.md) · [html](lessons/L04-the-rover-at-the-junction.html) | [notes](teacher/L04-the-rover-at-the-junction-notes.md) | Approved by the teacher |
 
 ## Stop lines
 

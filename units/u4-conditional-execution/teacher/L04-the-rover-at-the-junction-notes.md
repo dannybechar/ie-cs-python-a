@@ -1,4 +1,4 @@
-# Unit 4.3 — Conditional Execution
+# Unit 4.4 — Conditional Execution
 
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: The Rover at the Junction — Compound Conditions, Nesting, the Rolling Condition and Turtle (Mission 10)
@@ -17,9 +17,9 @@
 
 | Meeting | Focus | Theory / practice minutes |
 |---|---|---|
-| 4.1 | comparisons → True/False → and/or → truth tables → order | 45 / 45 |
-| 4.2 | `if` → false skips → indentation → `if/else` → input filter → errors | 45 / 45 |
-| **4.3 (this)** | **`and`/`or` in `if` → one-level nesting → rolling condition (`elif`) → Turtle → checkpoint** | 0 / 90 |
+| 4.1 + 4.2 (meeting 1) | comparisons → True/False; `and`/`or`/`not` → truth tables → order | 45 / 45 |
+| 4.3 (meeting 2) | `if` → false skips → indentation → `if/else` → input filter → errors | 45 / 45 |
+| **4.4 (this, meeting 3)** | **`and`/`or` in `if` → one-level nesting → rolling condition (`elif`) → Turtle → checkpoint** | 0 / 90 |
 
 This meeting closes Unit 4 and holds its **checkpoint** (practical + tracing), as the official assessment asks.
 
@@ -44,7 +44,7 @@ From the Ministry program, Chapter 4 (python-a.pdf p.10):
 Official minutes used: the remaining practice of both topics (45 boolean + 45 conditional). With this meeting Unit 4 uses exactly its 270 official minutes.
 
 ### Deliberate exclusions
-No nesting deeper than one level in the core (the three-level admission task is optional take-home), no loops (so the Turtle shapes repeat their lines, as in Unit 2), no `t = turtle.Turtle()`, no `setheading`. `elif` is now taught (rolling condition); `not` is available from 4.1.
+No nesting deeper than one level in the core (the three-level admission task is optional take-home), no loops (so the Turtle shapes repeat their lines, as in Unit 2), no `t = turtle.Turtle()`, no `setheading`. `elif` is now taught (rolling condition); `not` is available from 4.2.
 
 ### Terminology bridges (ministry wording)
 Name the four kinds of condition, in Hebrew and English, on the board: **תנאי פשוט** (simple), **תנאי מורכב** (compound: `and` / `or`), **תנאי מקונן** (nested), **תנאי מתגלגל** (rolling: `if` / `elif` / `else`). "מתגלגל" here means a chain where the first true condition wins; it is a different thing from the repeated-execution "מתגלגל" met later in Unit 5. In the exam a function is a **פעולה**.
@@ -91,7 +91,7 @@ if age >= 12 and has_ticket == "yes":
 The two give the same result here. Nesting is needed when each failure gets its own message (`Ticket required` vs `Age requirement not met`).
 
 ### Each side of `or` is a full question
-`payment == "cash" or payment == "card"` — never `payment == "cash" or "card"` (from 4.1).
+`payment == "cash" or payment == "card"` — never `payment == "cash" or "card"` (from 4.2).
 
 ### The rolling condition: first true wins
 A chain of questions. Python asks them from the top; the first `True` runs its body, and **the rest are skipped**. `else` is the last road, when nothing was `True`.
@@ -211,7 +211,7 @@ else:
 
 One comment above each function; one active call. Save As `G7_U4_M3_Conditions_<Name>.py`.
 
-Take-home (0 class minutes): [`exercises/Extra_Practice.md`](../exercises/Extra_Practice.md), section 4.3.
+Take-home (0 class minutes): [`exercises/Extra_Practice.md`](../exercises/Extra_Practice.md), section 4.4.
 
 ## 86–90 — Exit check
 

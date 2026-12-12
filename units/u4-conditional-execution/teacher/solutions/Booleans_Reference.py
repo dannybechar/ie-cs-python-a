@@ -10,8 +10,8 @@ def sensor_check():
     print("Safe range:", temperature >= -20 and temperature <= 40)
 
 
-# Task 2: fixed bug - input gives text, so convert before comparing
-def fixed_score():
+# Task 2: pass/fail from input - remember input() gives text, convert before comparing
+def pass_fail():
     score = int(input("Score: "))
     passed = score >= 60
     print("Passed:", passed)
@@ -40,6 +40,6 @@ def not_demo():
 
 
 # sensor_check()
-# fixed_score()
+# pass_fail()
 # not_demo()
 truth_table()

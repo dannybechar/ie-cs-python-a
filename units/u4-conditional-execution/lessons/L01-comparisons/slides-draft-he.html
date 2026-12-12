@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יחידה 4.1 – ביצוע מותנה · ביטויים בוליאניים: השוואות</title>
+<style>
+:root{
+  --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --card:#ffffff; --bg:#f9fafb;
+  --accent:#2563eb; --accent-soft:#eff6ff;
+  --true-bg:#ecfdf5; --true-fg:#047857; --true-line:#a7f3d0;
+  --false-bg:#fef2f2; --false-fg:#b91c1c; --false-line:#fecaca;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:20px/1.55 "Segoe UI","Heebo",Arial,sans-serif}
+.deck{display:flex;flex-direction:column;height:100%}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px}
+.stage{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9}
+.slide{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 1px 3px rgba(17,24,39,.06);overflow:hidden;display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transition:opacity .3s ease}
+.slide.on{opacity:1;pointer-events:auto}
+
+/* banner: plain header, no fill, a thin accent rule under it */
+.banner{flex:0 0 auto;padding:26px 42px 14px;border-bottom:3px solid var(--accent)}
+.banner h2{margin:0;font-size:1.7em;font-weight:800;color:var(--ink);text-align:start}
+
+.body{flex:1;min-height:0;padding:14px 46px 10px;overflow:auto;display:flex;flex-direction:column;gap:.5em}
+.body p{margin:.35em 0}
+.body ul{margin:.3em 0;padding-inline-start:1.3em}
+.body li{margin:.35em 0}
+
+/* title slide */
+.slide.title{justify-content:center;align-items:flex-start;text-align:start;padding:0 56px}
+.title-inner{max-width:88%}
+.title-inner .unit{font-size:1.05em;font-weight:700;color:var(--accent);margin:0 0 .3em}
+.title-inner h1{font-size:2.75em;margin:0 0 .25em;font-weight:900;line-height:1.1;color:var(--ink)}
+.title-inner .sub{font-size:1.1em;font-weight:600;color:var(--muted)}
+
+table{border-collapse:collapse;width:100%;margin:.3em 0}
+table.compact th,table.compact td{padding:3px 12px}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:center;unicode-bidi:plaintext}
+th{background:#f3f4f6;color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent)}
+tr:nth-child(even) td{background:#fafafa}
+code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;padding:1px 6px;
+  font-family:Consolas,"Courier New",monospace;display:inline-block}
+.codebox{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);
+  border-radius:10px;padding:14px 20px;background:#f9fafb;font-family:Consolas,"Courier New",monospace;
+  font-size:.95em;margin:.3em 0;white-space:pre}
+
+.pill{display:inline-block;border-radius:999px;padding:1px 13px;font-weight:700;font-size:.9em;border:1px solid transparent}
+.pill.true{background:var(--true-bg);color:var(--true-fg);border-color:var(--true-line)}
+.pill.false{background:var(--false-bg);color:var(--false-fg);border-color:var(--false-line)}
+
+.goal-list{list-style:none;padding:0;margin:.4em 0;display:flex;flex-direction:column;gap:.5em}
+.goal-list li{display:flex;align-items:center;gap:12px}
+.goal-list .ico{flex:0 0 auto;width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1em}
+
+.taskbar{flex:0 0 auto;padding:10px 42px;color:var(--accent);font-weight:700;font-size:.85em;
+  background:var(--accent-soft);border-top:1px solid var(--line);display:flex;gap:1.5em;align-items:center;justify-content:flex-end}
+
+.cards{display:flex;gap:14px;flex:1}
+.card{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:.3em}
+.card h3{margin:0;font-size:1.02em;color:var(--ink)}
+.card .time{align-self:flex-start;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 10px;font-size:.75em;font-weight:700}
+
+.takeaway{border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:10px 16px;margin:.3em 0}
+.takeaway .tag{display:inline-block;font-size:.75em;font-weight:800;color:var(--accent);background:#fff;
+  border:1px solid var(--accent);border-radius:999px;padding:1px 10px;margin-inline-end:8px;vertical-align:middle}
+
+.carousel{flex:1;min-height:0;display:flex;flex-direction:column}
+.ex-counter{font-size:.8em;color:var(--muted);font-weight:700;margin:.2em 0}
+.carousel .example{display:none}
+.carousel .example.shown{display:block}
+.out{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);border-inline-start:3px solid var(--accent);
+  border-radius:8px;padding:8px 16px;background:#fff;font-size:.95em;margin:.3em 0}
+.bullet{font-size:.9em;color:var(--muted);margin:.3em 0}
+
+.big-reveal{display:inline-block;font-size:2.1em;font-weight:900;padding:3px 32px;border-radius:16px;margin:.1em 0}
+.big-reveal.true{background:var(--true-bg);color:var(--true-fg);border:2px solid var(--true-line)}
+.big-reveal.false{background:var(--false-bg);color:var(--false-fg);border:2px solid var(--false-line)}
+.frag.big-reveal{opacity:0;transform:scale(.4);transition:opacity .4s ease,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.frag.big-reveal.shown{opacity:1;transform:scale(1)}
+
+.qa{margin:.3em 0}
+.qa .hint{color:var(--muted);font-size:.8em;font-style:italic}
+.qa.revealed .hint{display:none}
+
+/* interactive widgets: bool-toggle, preset-picker, stepper — all decoupled from the frag/carousel nav */
+.bool-toggle{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin:.3em 0}
+.bool-toggle .var{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bool-toggle .var-name{font-size:.82em;color:var(--muted);font-weight:700}
+.bool-toggle .btns{display:flex;gap:6px}
+.bool-toggle .btns button{font:inherit;font-size:.85em;padding:3px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:700}
+.bool-toggle .btns button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.bool-result{text-align:center;margin:.25em 0}
+.bool-verdict{text-align:center;font-size:.88em;color:var(--muted);margin:.1em 0 .3em}
+
+.preset-picker{display:flex;gap:10px;justify-content:center;margin:.2em 0}
+.preset-picker button{font:inherit;font-size:.88em;padding:4px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:700;font-family:Consolas,'Courier New',monospace}
+.preset-picker button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.stepper .step{display:none}
+.stepper .step.shown{display:block}
+.step-label{font-size:.78em;color:var(--muted);font-weight:700;margin:0 0 .15em;text-align:center}
+.step-counter{text-align:center;font-size:.78em;color:var(--muted);font-weight:700;margin:.2em 0;direction:ltr;unicode-bidi:isolate}
+.stepper .controls{display:flex;gap:10px;justify-content:center;margin:.2em 0}
+.stepper .controls button{font:inherit;font-size:.82em;padding:4px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+.stepper .controls button:disabled{opacity:.35;cursor:default}
+.combine-age{display:none}
+.combine-age.shown{display:block}
+
+/* progressive reveal */
+.frag{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+.frag.shown{opacity:1;transform:none}
+
+nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit;padding:8px 20px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#pos{min-width:5.5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-weight:600}
+#hint{font-size:.8em;color:var(--muted)}
+
+@media (max-height:800px) and (min-width:761px){
+  body{font-size:17px}
+  .banner{padding:18px 42px 10px}
+  .body{padding:10px 46px 8px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .stage{aspect-ratio:auto;min-height:80vh}
+  .banner{padding:18px 22px 12px}
+  .banner h2{font-size:1.4em}
+  .body{padding:10px 22px}
+  .slide.title{padding:0 24px}
+  .title-inner h1{font-size:2em}
+  .cards{flex-direction:column}
+}
+@media print{
+  html,body{height:auto;background:#fff}
+  nav{display:none}
+  .deck,main{display:block;padding:0}
+  .stage{position:static;aspect-ratio:auto}
+  .slide{position:static!important;opacity:1!important;width:100%;box-shadow:none;border:1px solid #ccc;
+    page-break-after:always;break-after:page;margin-bottom:12px}
+  .slide:last-child{page-break-after:auto}
+  .frag{opacity:1!important;transform:none!important}
+  .qa .hint{display:none}
+  .carousel .example{display:block!important;margin-bottom:10px}
+  .bool-toggle .btns,.preset-picker,.stepper .controls{display:none}
+  .stepper .step{display:block!important;margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+<main>
+<div class="stage">
+
+<section class="slide title on">
+  <div class="title-inner">
+    <p class="unit">יחידה 4.1 – ביצוע מותנה</p>
+    <h1>ביטויים בוליאניים</h1>
+    <p class="sub">אופרטורי יחס · <code>=</code> מול <code>==</code></p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>האם מותר לכם להיכנס?</h2></div>
+  <div class="body">
+    <div style="text-align:center;margin:.1em 0 .3em">
+      <span style="display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:1.2em;padding:5px 26px;border-radius:10px;font-family:Consolas,'Courier New',monospace">גיל כניסה: לפחות 12</span>
+    </div>
+    <table>
+      <thead><tr><th>גיל</th><th>מותר להיכנס?</th></tr></thead>
+      <tbody>
+        <tr class="frag"><td><code>age = 11</code></td><td><span class="frag pill false">False</span></td></tr>
+        <tr class="frag"><td><code>age = 12</code></td><td><span class="frag pill true">True</span></td></tr>
+        <tr class="frag"><td><code>age = 13</code></td><td><span class="frag pill true">True</span></td></tr>
+      </tbody>
+    </table>
+    <p class="frag" style="text-align:center;font-size:.9em;color:var(--muted)">ילד בן 12 בדיוק — מותר או אסור? מה ההבדל בין "גדול מ-12" ל"לפחות 12"?</p>
+    <p class="frag" style="text-align:center">איך מלמדים את המחשב לענות על השאלה הזאת? <strong>היום: ביטויים בוליאניים.</strong></p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>ביטוי הוא משהו שפייתון מחשב</h2></div>
+  <div class="body">
+    <div class="cards" style="flex:0 0 auto">
+      <div class="card" style="flex:1 1 0">
+        <h3 style="text-align:center">ביטוי חשבוני</h3>
+        <div class="codebox" style="text-align:center;font-size:1.3em">5 + 3</div>
+        <p class="frag out" style="text-align:center;font-size:1.3em">→ <code>8</code></p>
+        <p class="frag bullet" style="text-align:center">סוג התוצאה: <code>int</code></p>
+      </div>
+      <div class="card" style="flex:1 1 0">
+        <h3 style="text-align:center">ביטוי בוליאני</h3>
+        <div class="codebox" style="text-align:center;font-size:1.3em">5 &gt; 3</div>
+        <p class="frag out" style="text-align:center;font-size:1.3em">→ <code>True</code></p>
+        <p class="frag bullet" style="text-align:center">סוג התוצאה: <code>bool</code></p>
+      </div>
+    </div>
+    <p class="frag takeaway"><span class="tag">העתיקו למחברת</span>בשני המקרים פייתון מחשב ביטוי ומקבל ערך. ההבדל הוא בסוג הערך שמתקבל.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>תזכורת מיחידה 3</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">=</span><span>משתנה הוא קופסה שמאחסנת ערך: <code>age = 13</code></span></li>
+      <li class="frag"><span class="ico">bool</span><span>לדוגמה: <code>is_student = True</code> — גם זה סוג ערך (<code>bool</code>)</span></li>
+      <li class="frag"><span class="ico">#</span><span>יש כמה סוגי ערכים: <code>int</code>, <code>float</code>, <code>str</code> — וגם <code>bool</code>: <code>True</code> או <code>False</code></span></li>
+      <li class="frag"><span class="ico">?</span><span>היום: איך "שואלים שאלה" בקוד, ומקבלים תשובה מסוג <code>bool</code></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מה נלמד בשיעור?</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">?</span><span>ביטוי בוליאני הוא שאלה שהתוכנית שואלת — התשובה היא תמיד <code>True</code> או <code>False</code>.</span></li>
+      <li class="frag"><span class="ico">==</span><span><strong>אופרטורי יחס:</strong> <code>== != &gt; &lt; &gt;= &lt;=</code></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>אופרטורי יחס</h2></div>
+  <div class="body">
+    <p class="takeaway"><span class="tag">העתיקו למחברת</span>תנאי הוא שאלה שהתוכנית שואלת. התשובה היא תמיד <code>True</code> (אמת) או <code>False</code> (שקר).</p>
+    <div style="text-align:center;margin:.1em 0 .3em">
+      <span style="display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:1.3em;padding:5px 30px;border-radius:10px;font-family:Consolas,'Courier New',monospace">age = 12</span>
+    </div>
+    <table class="compact" style="margin:.15em 0">
+      <thead><tr><th>סימן</th><th>שאלה</th><th>דוגמה</th></tr></thead>
+      <tbody>
+        <tr class="frag"><td><code>==</code></td><td>שווה</td><td><code>age == 12</code> ← <span class="frag pill true">True</span></td></tr>
+        <tr class="frag"><td><code>!=</code></td><td>שונה</td><td><code>age != 12</code> ← <span class="frag pill false">False</span></td></tr>
+        <tr class="frag"><td><code>&gt;</code></td><td>גדול</td><td><code>age &gt; 12</code> ← <span class="frag pill false">False</span></td></tr>
+        <tr class="frag"><td><code>&lt;</code></td><td>קטן</td><td><code>age &lt; 12</code> ← <span class="frag pill false">False</span></td></tr>
+        <tr class="frag"><td><code>&gt;=</code></td><td>גדול שווה</td><td><code>age &gt;= 12</code> ← <span class="frag pill true">True</span></td></tr>
+        <tr class="frag"><td><code>&lt;=</code></td><td>קטן שווה</td><td><code>age &lt;= 12</code> ← <span class="frag pill true">True</span></td></tr>
+      </tbody>
+    </table>
+    <p class="frag" style="text-align:center;font-size:.82em;color:var(--muted);margin:.1em 0">במתמטיקה: <code>=</code> <code>≠</code> <code>≥</code> <code>≤</code> &nbsp;→&nbsp; בפייתון: <code>==</code> <code>!=</code> <code>&gt;=</code> <code>&lt;=</code></p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>תרגול אופרטורי יחס — נסו בעצמכם</h2></div>
+  <div class="body">
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">שנו את הגיל ובדקו כיצד משתנות התוצאות.</p>
+    <div class="preset-picker" data-group="ageOps">
+      <button type="button" data-val="11">age = 11</button>
+      <button type="button" data-val="12" class="active">age = 12</button>
+      <button type="button" data-val="13">age = 13</button>
+    </div>
+    <table id="ageOpsTable">
+      <thead><tr><th>סימן</th><th>ביטוי</th><th>תוצאה</th></tr></thead>
+      <tbody>
+        <tr><td><code>==</code></td><td><code>age == 12</code></td><td><span class="pill true" data-row="eq">True</span></td></tr>
+        <tr><td><code>!=</code></td><td><code>age != 12</code></td><td><span class="pill false" data-row="ne">False</span></td></tr>
+        <tr><td><code>&gt;</code></td><td><code>age &gt; 12</code></td><td><span class="pill false" data-row="gt">False</span></td></tr>
+        <tr><td><code>&lt;</code></td><td><code>age &lt; 12</code></td><td><span class="pill false" data-row="lt">False</span></td></tr>
+        <tr><td><code>&gt;=</code></td><td><code>age &gt;= 12</code></td><td><span class="pill true" data-row="ge">True</span></td></tr>
+        <tr><td><code>&lt;=</code></td><td><code>age &lt;= 12</code></td><td><span class="pill true" data-row="le">True</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2><code>=</code> מול <code>==</code></h2></div>
+  <div class="body">
+    <p class="takeaway"><span class="tag">העתיקו למחברת</span>הסימן <code>=</code> שם ערך בקופסה (השמה). הסימן <code>==</code> שואל "האם שווה?"</p>
+    <div class="carousel">
+      <div class="ex-counter">דוגמה <span id="exn">1</span> / 4</div>
+      <div class="example shown">
+        <div class="codebox">score = 82
+print(score)</div>
+        <p class="frag out">→ <code>82</code></p>
+        <p class="frag bullet"><code>=</code> שם ערך בקופסה — אין כאן שאלה, רק שמירה.</p>
+      </div>
+      <div class="example">
+        <div class="codebox">print(score == 82)</div>
+        <p class="frag out">→ <code>True</code></p>
+        <p class="frag bullet"><code>==</code> שואל שאלה; <code>score</code> עצמו לא השתנה.</p>
+      </div>
+      <div class="example">
+        <div class="codebox">print(score)</div>
+        <p class="frag out">→ <code>82</code></p>
+        <p class="frag bullet"><code>==</code> לעולם לא משנה את הערך של המשתנה — רק עונה עליו.</p>
+      </div>
+      <div class="example">
+        <div class="codebox">passed = score &gt;= 60
+print(passed)</div>
+        <p class="frag out">→ <code>True</code></p>
+        <p class="frag bullet">גם תוצאה של השוואה אפשר לשמור במשתנה, בדיוק כמו כל ערך אחר.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>איך פייתון מחשב את הביטוי?</h2></div>
+  <div class="body">
+    <p style="text-align:center">מה קורה קודם: ה-<code>=</code> או ה-<code>&gt;=</code>?</p>
+    <div class="codebox">score = 82
+passed = score &gt;= 60
+print(passed)</div>
+    <p class="frag out">1️⃣ קודם מחשבים את ה-<code>&gt;=</code>: <code>82 &gt;= 60</code> ← <span class="pill true">True</span></p>
+    <p class="frag out">2️⃣ רק אז שומרים את התוצאה: <code>passed = True</code></p>
+    <p class="frag bullet">הסדר קבוע: קודם ה-<code>==</code>/<code>&gt;=</code> וכו׳ מחושב, ואז ה-<code>=</code> שומר את התוצאה שהתקבלה.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>משתנה בוליאני לא "מתעדכן" לבד</h2></div>
+  <div class="body">
+    <div class="codebox">score = 82
+passed = score &gt;= 60
+score = 40
+print(passed)</div>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">נחשו לפני שממשיכים: מה ידפיס <code>print(passed)</code>?</p>
+    <p class="frag out">→ <code>True</code></p>
+    <p class="frag bullet"><code>passed</code> כבר מכיל את התוצאה שחושבה ברגע ש-<code>score</code> היה 82 — שינוי <code>score</code> אחר כך לא "מעדכן" אותו אוטומטית.</p>
+  </div>
+  <div class="taskbar"><span>⏱ בונוס, אם יש זמן</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>השוואת מספרים</h2></div>
+  <div class="body">
+    <div class="codebox">age = 13
+print(age == 13)</div>
+    <p class="frag out">→ <code>True</code></p>
+
+    <div class="codebox">print(age == 20)</div>
+    <p class="frag out">→ <code>False</code></p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>השוואת מחרוזות וסוגים</h2></div>
+  <div class="body">
+    <div class="carousel">
+      <div class="ex-counter">דוגמה <span id="exn">1</span> / 3</div>
+      <div class="example shown">
+        <div class="codebox">name = "Dana"
+print(name == "dana")</div>
+        <p class="frag out">→ <code>False</code></p>
+        <p class="frag bullet">אותיות גדולות/קטנות קובעות — <code>"Dana"</code> ו-<code>"dana"</code> אינם אותו דבר.</p>
+      </div>
+      <div class="example">
+        <div class="codebox">number = 5
+print(number == "5")</div>
+        <p class="frag out">→ <code>False</code></p>
+        <p class="frag bullet">אפשר להשוות <strong>שוויון</strong> (<code>==</code>) בין מספר לטקסט — התשובה פשוט <code>False</code>, בלי שגיאה.</p>
+      </div>
+      <div class="example">
+        <div class="codebox">print(number &gt;= "5")</div>
+        <p class="frag out">→ 💥 <code>TypeError</code></p>
+        <p class="frag bullet">אבל אי אפשר להשוות <strong>סדר</strong> (<code>&gt; &lt; &gt;= &lt;=</code>) בין מספר לטקסט — התוכנית קורסת.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>תזכורת: <code>input()</code> ו-<code>type</code></h2></div>
+  <div class="body">
+    <div class="codebox">score = input("ציון: ")
+print(type(score))</div>
+    <p class="frag out">→ <code>&lt;class 'str'&gt;</code></p>
+    <p class="frag bullet"><code>input()</code> תמיד מחזיר מחרוזת (<code>str</code>) — גם אם הקלידו מספר.</p>
+
+    <div class="codebox">score = int(input("ציון: "))
+print(type(score))</div>
+    <p class="frag out">→ <code>&lt;class 'int'&gt;</code></p>
+    <p class="frag bullet"><code>int(...)</code> ממיר את הטקסט למספר — רק אז אפשר להשוות אותו עם <code>&gt;=</code>.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת: ממשפט לביטוי</h2></div>
+  <div class="body">
+    <div style="display:flex;flex-direction:column;gap:.02em">
+    <div class="qa" style="margin:.02em 0"><p class="q">1. מה התוצאה? <code>13 &gt;= 12</code></p><p class="frag a">← <span class="pill true">True</span></p></div>
+    <div class="qa" style="margin:.02em 0"><p class="q">2. השלימו: הגיל לפחות 12 ← <code>age ___ 12</code></p><p class="frag a">← <code>age &gt;= 12</code></p></div>
+    <div class="qa" style="margin:.02em 0"><p class="q">3. כתבו ביטוי: המחיר קטן מ-50</p><p class="frag a">← <code>price &lt; 50</code></p></div>
+    <div class="qa" style="margin:.02em 0"><p class="q">4. במחברת, בלי להריץ: כתבו שורה שבודקת אם <code>score</code> עובר (לפחות 60)</p><p class="frag a">← <code>passed = score &gt;= 60</code></p></div>
+    <div class="qa" style="margin:.02em 0"><p class="q">5. אתגר: כתבו משתנה <code>excellent</code> שבודק אם הציון הוא לפחות 90</p><p class="frag a">← <code>excellent = score &gt;= 90</code></p></div>
+    </div>
+  </div>
+  <div class="taskbar"><span>⏱ 3 דקות · כתבו במחברת, ואז נבדוק יחד</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>סיכום</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">?</span><span>תנאי הוא שאלה שהתוכנית שואלת — התשובה תמיד <code>True</code> או <code>False</code>.</span></li>
+      <li class="frag"><span class="ico">=</span><span><code>=</code> שם ערך בקופסה. <code>==</code> שואל "האם שווה?"</span></li>
+      <li class="frag"><span class="ico">==</span><span>שישה אופרטורי יחס: <code>== != &gt; &lt; &gt;= &lt;=</code></span></li>
+    </ul>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">בחלק הבא: מחברים כמה תנאים יחד עם <code>and</code>, <code>or</code> ו-<code>not</code>.</p>
+  </div>
+</section>
+
+</div>
+</main>
+<nav><button id="prev" type="button">הקודם</button><span id="pos"></span><span id="hint">רווח / ← להמשך</span><button id="next" type="button">הבא</button></nav>
+</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=document.getElementById('pos');
+
+  function frags(el){ return [].slice.call(el.querySelectorAll('.frag')); }
+
+  function examples(slide){
+    var c = slide.querySelector('.carousel');
+    return c ? [].slice.call(c.querySelectorAll('.example')) : null;
+  }
+
+  function updateExCounter(slide, idx){
+    var n = slide.querySelector('#exn');
+    if(n) n.textContent = idx+1;
+  }
+
+  function setFragState(el, shown){
+    el.classList.toggle('shown', shown);
+    var qa = el.closest ? el.closest('.qa') : null;
+    if(qa) qa.classList.toggle('revealed', shown);
+  }
+
+  function enter(n, revealAll){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach(function(e,k){ e.classList.toggle('on', k===i); });
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = revealAll ? exs.length-1 : 0;
+      exs.forEach(function(ex,k){ ex.classList.toggle('shown', k===exIndex); });
+      var efs = frags(exs[exIndex]);
+      var estep = revealAll ? efs.length : 0;
+      efs.forEach(function(f,k){ setFragState(f, k<estep); });
+      slides[i].dataset.exIndex = exIndex;
+      slides[i].dataset.exStep = estep;
+      updateExCounter(slides[i], exIndex);
+    } else {
+      var fs = frags(slides[i]);
+      var step = revealAll ? fs.length : 0;
+      slides[i].dataset.step = step;
+      fs.forEach(function(f,k){ setFragState(f, k<step); });
+    }
+    pos.textContent=(i+1)+' / '+slides.length;
+    try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
+  }
+
+  function advance(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      var efs = frags(exs[exIndex]);
+      if(exStep < efs.length){
+        setFragState(efs[exStep], true);
+        slides[i].dataset.exStep = exStep+1;
+      } else if(exIndex < exs.length-1){
+        exs[exIndex].classList.remove('shown');
+        exIndex++;
+        exs[exIndex].classList.add('shown');
+        frags(exs[exIndex]).forEach(function(f){ setFragState(f, false); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = 0;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i+1, false);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step < fs.length){
+      setFragState(fs[step], true);
+      slides[i].dataset.step = step+1;
+    } else {
+      enter(i+1, false);
+    }
+  }
+
+  function back(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      if(exStep > 0){
+        var efs = frags(exs[exIndex]);
+        setFragState(efs[exStep-1], false);
+        slides[i].dataset.exStep = exStep-1;
+      } else if(exIndex > 0){
+        exs[exIndex].classList.remove('shown');
+        exIndex--;
+        exs[exIndex].classList.add('shown');
+        var efs2 = frags(exs[exIndex]);
+        efs2.forEach(function(f){ setFragState(f, true); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = efs2.length;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i-1, true);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step > 0){
+      setFragState(fs[step-1], false);
+      slides[i].dataset.step = step-1;
+    } else {
+      enter(i-1, true);
+    }
+  }
+
+  document.getElementById('next').onclick = advance;
+  document.getElementById('prev').onclick = back;
+  document.addEventListener('keydown', function(e){
+    if(e.target && e.target.closest && e.target.closest('.bool-toggle, .preset-picker, .stepper')) return;
+    var k=e.key;
+    if(k==='ArrowLeft'||k===' '||k==='PageDown'){ e.preventDefault(); advance(); }
+    else if(k==='ArrowRight'||k==='PageUp'){ e.preventDefault(); back(); }
+  });
+
+  var h=parseInt((location.hash||'').slice(1),10);
+  enter(h>0?h-1:0, false);
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.bool-toggle').forEach(function(w){
+    var vars = {};
+    var groups = [].slice.call(w.querySelectorAll('.var'));
+    var op = w.dataset.op;
+    function compute(){
+      var vals = groups.map(function(g){ return vars[g.dataset.var]; });
+      if(op==='and') return vals[0] && vals[1];
+      if(op==='or') return vals[0] || vals[1];
+      if(op==='not') return !vals[0];
+      return null;
+    }
+    function render(){
+      var val = compute();
+      var resultEl = document.getElementById(w.dataset.resultId);
+      if(resultEl){
+        resultEl.textContent = val ? 'True' : 'False';
+        resultEl.classList.remove('true','false');
+        resultEl.classList.add(val ? 'true' : 'false');
+      }
+      var echoEl = w.dataset.echoId ? document.getElementById(w.dataset.echoId) : null;
+      if(echoEl){
+        var raw = vars[groups[0].dataset.var];
+        echoEl.textContent = raw ? 'True' : 'False';
+        echoEl.classList.remove('true','false');
+        echoEl.classList.add(raw ? 'true' : 'false');
+      }
+      var verdictEl = w.dataset.verdictId ? document.getElementById(w.dataset.verdictId) : null;
+      if(verdictEl){
+        verdictEl.textContent = val ? verdictEl.dataset.true : verdictEl.dataset.false;
+      }
+    }
+    groups.forEach(function(g){
+      var name = g.dataset.var;
+      vars[name] = g.dataset.default !== 'false';
+      var bTrue = g.querySelector('button[data-val="true"]');
+      var bFalse = g.querySelector('button[data-val="false"]');
+      function refresh(){
+        bTrue.classList.toggle('active', vars[name]===true);
+        bFalse.classList.toggle('active', vars[name]===false);
+      }
+      bTrue.addEventListener('click', function(){ vars[name]=true; refresh(); render(); });
+      bFalse.addEventListener('click', function(){ vars[name]=false; refresh(); render(); });
+      refresh();
+    });
+    render();
+  });
+
+  var AGE_OPS = {
+    11: {eq:'False', ne:'True',  gt:'False', lt:'True',  ge:'False', le:'True'},
+    12: {eq:'True',  ne:'False', gt:'False', lt:'False', ge:'True',  le:'True'},
+    13: {eq:'False', ne:'True',  gt:'True',  lt:'False', ge:'True',  le:'False'}
+  };
+  document.querySelectorAll('.preset-picker[data-group="ageOps"]').forEach(function(w){
+    var btns = [].slice.call(w.querySelectorAll('button'));
+    function apply(age){
+      btns.forEach(function(b){ b.classList.toggle('active', b.dataset.val===String(age)); });
+      var data = AGE_OPS[age];
+      Object.keys(data).forEach(function(key){
+        var cell = document.querySelector('#ageOpsTable [data-row="'+key+'"]');
+        if(cell){
+          cell.textContent = data[key];
+          cell.classList.remove('true','false');
+          cell.classList.add(data[key]==='True' ? 'true' : 'false');
+        }
+      });
+    }
+    btns.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.val); }); });
+  });
+
+  document.querySelectorAll('.preset-picker[data-group="combineAge"]').forEach(function(w){
+    var btns = [].slice.call(w.querySelectorAll('button'));
+    var wraps = [].slice.call(document.querySelectorAll('.combine-age'));
+    function apply(age){
+      btns.forEach(function(b){ b.classList.toggle('active', b.dataset.val===String(age)); });
+      wraps.forEach(function(s){ s.classList.toggle('shown', s.dataset.age===String(age)); });
+    }
+    btns.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.val); }); });
+  });
+
+  document.querySelectorAll('.stepper').forEach(function(st){
+    var steps = [].slice.call(st.querySelectorAll('.step'));
+    var idx = 0;
+    var counter = st.querySelector('.step-counter');
+    var prevBtn = st.querySelector('.step-prev');
+    var nextBtn = st.querySelector('.step-next');
+    var resetBtn = st.querySelector('.step-reset');
+    function render(){
+      steps.forEach(function(s,k){ s.classList.toggle('shown', k===idx); });
+      if(counter) counter.textContent = (idx+1)+' / '+steps.length;
+      if(prevBtn) prevBtn.disabled = idx===0;
+      if(nextBtn) nextBtn.disabled = idx===steps.length-1;
+    }
+    if(prevBtn) prevBtn.addEventListener('click', function(){ if(idx>0){ idx--; render(); } });
+    if(nextBtn) nextBtn.addEventListener('click', function(){ if(idx<steps.length-1){ idx++; render(); } });
+    if(resetBtn) resetBtn.addEventListener('click', function(){ idx=0; render(); });
+    render();
+  });
+})();
+</script>
+</body>
+</html>

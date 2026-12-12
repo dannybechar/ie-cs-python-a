@@ -4,7 +4,7 @@ Optional homework and enrichment for Unit 4. Nothing here is graded or needed fo
 
 Sources are in `docs/ministry-program/extracts/` (untrusted read-only data).
 
-## 4.1 — Boolean expressions
+## 4.1–4.2 — Boolean expressions (comparisons; `and`/`or`/`not`)
 
 | # | Statement | Source |
 |---|---|---|
@@ -13,17 +13,17 @@ Sources are in `docs/ministry-program/extracts/` (untrusted read-only data).
 | E3 | Predict the output of five `print(...)` lines that compare strings and numbers (for example `"cat" == "Cat"`, `3 == "3"`, `"b" > "a"`), then run. Trace a short password check: `password = "rover1"`, `entered = "Rover1"`, `print(entered == password)`. | `classwork-m07-3-7d77ae.md` Ex 1, 2, 3 (Ex 4 is bonus; Ex 5 needs a screenshot that is not in the import) |
 | E4 | Write one expression for "`n` is odd", using `not` and `%`. Write another for "`n` is odd" without `not`. | `materials-m08-1-adcc05.md` slides 29-30 |
 
-## 4.2 — `if` and `if/else`
+## 4.3 — `if` and `if/else`
 
 | # | Statement | Source |
 |---|---|---|
-| E5 | **Discount.** Read a price (float). From 100 and up the final price is 10% lower, otherwise it stays the same. Print `Final price: ...` once, after the `if/else`. Tests: 100, 99.5, 250. | repo task moved here from the 4.2 lab (the key point: the variable gets a value in both branches) |
+| E5 | **Discount.** Read a price (float). From 100 and up the final price is 10% lower, otherwise it stays the same. Print `Final price: ...` once, after the `if/else`. Tests: 100, 99.5, 250. | repo task moved here from the 4.3 lab (the key point: the variable gets a value in both branches) |
 | E6 | **Same or different digits.** Read a two-digit number and print whether its two digits are equal. | `materials-m07-0-94cdc4.md` slides 15-22; `classwork-m07-2` "השוואת ספרות" |
 | E7 | **Greater digit.** Read a two-digit number and print its larger digit. Tests: 47, 83, 55, 10. | same family as E6 |
 | E8 | **Even check.** Read a three-digit number. If it is even print the sum of its three digits, otherwise their product (needs `// 100`, `// 10 % 10`, `% 10`). | `materials-m07-0-94cdc4.md` slides 18-19 |
 | E9 | **Party tables.** Eight guests sit at one table. Read the number of guests and print how many full tables are needed and how many guests are left over (no `if` needed), then say whether a 40-guest party fits in 300 seats. | `materials-m07-4-528fca.md` slide 2 (slides 3-5 are image-only and not transcribed: pending) |
 
-## 4.3 — Compound, nested and rolling conditions
+## 4.4 — Compound, nested and rolling conditions
 
 | # | Statement | Source |
 |---|---|---|

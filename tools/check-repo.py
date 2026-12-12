@@ -1,6 +1,8 @@
 """Repo consistency check. Usage:  python -I tools/check-repo.py   (run from the repo root)
 
-Errors (exit 1):  Reference .py that does not compile; a lesson without teacher notes / lesson page / HTML twin / slide PDF;
+Errors (exit 1):  Reference .py that does not compile; a lesson without teacher notes / lesson page / HTML twin / slide PDF
+                  (a notes file whose first line says "Addendum", or whose body says "Shares meeting with", is exempt from
+                  needing its own slide PDF and is not counted as a separate meeting);
                   course-map meeting log not 31 rows of 90 min; manifest rows whose extract is missing.
 Warnings:         Starter .py that does not compile (some are broken on purpose); lesson notes without a
                   recognisable Duration line.
@@ -38,8 +40,9 @@ def check_meetings():
             stem = note.name[: -len("-notes.md")]
             text = note.read_text(encoding="utf-8")
             addendum = "Addendum" in text.splitlines()[0]
+            shares_meeting = "Shares meeting with" in text
             needs = ["lessons/%s.md" % stem, "lessons/%s.html" % stem]
-            if not addendum:
+            if not addendum and not shares_meeting:
                 n += 1
                 needs.append("lessons/%s/slides-he.pdf" % stem)
             for need in needs:

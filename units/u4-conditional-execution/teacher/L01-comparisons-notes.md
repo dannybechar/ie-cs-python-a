@@ -1,7 +1,7 @@
 # Unit 4.1 — Conditional Execution
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: The Rover's Sensors: Boolean Expressions (Mission 8)
+### Topic: Boolean Expressions
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -11,15 +11,18 @@
 **Source of inspiration:** the teacher's draft `chapter4_session1_boolean_expressions_ready.pptx` (activities kept; lab time added; `not` added after the Phase 5 audit)  
 **Tool-dependence rule:** Keep lesson content IDE-neutral. Any tool-specific instruction must be isolated and labeled **Tool Note – Thonny**.
 
+> [!NOTE]
+> This run-of-show covers **both 4.1 (comparisons) and 4.2 (connectives)** — they are taught together in this single 90-minute meeting (one physical class session, split into two lesson-numbered pages because the content didn't fit one deck). The student-facing material is split across [`lessons/L01-comparisons.md`](../lessons/L01-comparisons.md) and [`lessons/L02-connectives.md`](../lessons/L02-connectives.md); see also the thin pointer file [`L02-connectives-notes.md`](L02-connectives-notes.md) for which parts below belong to 4.2.
+
 ---
 
 ## 1. Position in Unit 4
 
 | Meeting | Focus | Theory / practice minutes |
 |---|---|---|
-| **4.1 (this)** | **comparisons → True/False → and/or/not → truth tables → order** | 45 / 45 |
-| 4.2 | `if` and `if/else`, indentation, input filter | 45 / 45 |
-| 4.3 | compound conditions in `if`, one-level nesting, rolling condition (`elif`), Turtle, checkpoint | 0 / 90 |
+| **4.1 + 4.2 (this, meeting 1)** | **comparisons → True/False → and/or/not → truth tables → order** | 45 / 45 |
+| 4.3 (meeting 2) | `if` and `if/else`, indentation, input filter | 45 / 45 |
+| 4.4 (meeting 3) | compound conditions in `if`, one-level nesting, rolling condition (`elif`), Turtle, checkpoint | 0 / 90 |
 
 M1 builds the boolean language that M2 and M3 put inside `if`. **No `if` yet** — every result is printed as `True` or `False`.
 
@@ -43,10 +46,10 @@ From the Ministry program, Chapter 4 (python-a.pdf p.10):
 Official topic and minutes used: "boolean expressions" (45 theory + 45 practice). The topic's remaining 45 practice minutes are used in M3.
 
 ### Deliberate exclusions
-No `if` (M2), no `elif` (taught in 4.3), no loops, no string methods. `%` and `//` may appear (taught in Unit 3).
+No `if` (M2), no `elif` (taught in 4.4), no loops, no string methods. `%` and `//` may appear (taught in Unit 3).
 
 ### Terminology bridges (ministry wording)
-Say the Hebrew terms next to the English words: **אופרטור יחס** (`== != > < >= <=`), **קשר לוגי** (`and or not`), **ביטוי בוליאני**. Gloss once: a function is called **פעולה** in the exam ("כתבו פעולה"). Unit 4 names four kinds of condition: simple, compound, nested, rolling (4.3).
+Say the Hebrew terms next to the English words: **אופרטור יחס** (`== != > < >= <=`), **קשר לוגי** (`and or not`), **ביטוי בוליאני**. Gloss once: a function is called **פעולה** in the exam ("כתבו פעולה"). Unit 4 names four kinds of condition: simple, compound, nested, rolling (4.4).
 
 ---
 
@@ -106,6 +109,8 @@ Core workflow: **Read → Predict → Run → Check → Fix**
 
 ### Order
 Arithmetic first, then comparisons, then `not`, then `and`, then `or`. Parentheses make the order visible.
+
+**Teacher-only note, not for students:** when explaining "Python evaluates both sides of `and`/`or`" (as in the stepper slides), that's a simplification — Python actually short-circuits (skips the right side once the left side already decides the result, e.g. `False and <anything>` never evaluates `<anything>`). Fine for this lesson's level: say "we work it out side by side" rather than "Python always computes both," so nothing said here needs un-teaching once short-circuiting comes up in a later course.
 
 ---
 
@@ -169,15 +174,18 @@ Safe range: ...
 | 25 | False | True |
 | 45 | False | False |
 
-## 62–72 — Task 2: fix the bug
+## 62–72 — Task 2: pass or fail (from input)
+
+A function `pass_fail()` that reads a score via `input()` and prints whether it's a pass (60 and up):
 
 ```python
-score = input("Score: ")
-passed = score >= 60
-print("Passed:", passed)
+def pass_fail():
+    score = int(input("Score: "))
+    passed = score >= 60
+    print("Passed:", passed)
 ```
 
-Error: `TypeError: '>=' not supported between instances of 'str' and 'int'`. The fix: `score = int(input("Score: "))`. Ask: **What was the type of `score` before the fix?** (`str`)
+Remind before they write it: **`input()` always returns text** — convert with `int(...)` before comparing. Test with 59, 60, 61. Optional live demo (teacher only, not a worksheet task): write it on the board without `int(...)` first, run it, read the error together (`TypeError: '>=' not supported between instances of 'str' and 'int'`), then add the conversion — keeps the valuable "read the error" moment without making "find the bug in given code" the student's actual task (2026-12-12: changed from a fix-the-bug task to a write-it-yourself task, per the teacher's request that every student task be writing new code, not analyzing/debugging given code).
 
 ## 72–82 — Task 3: truth tables both ways
 
@@ -197,7 +205,7 @@ Answer: `A or B`.
 
 One comment above each function; one active call. Save As `G7_U4_M1_Booleans_<Name>.py`.
 
-Take-home (0 class minutes): [`exercises/Extra_Practice.md`](../exercises/Extra_Practice.md), section 4.1.
+Take-home (0 class minutes): [`exercises/Extra_Practice.md`](../exercises/Extra_Practice.md), section 4.1–4.2.
 
 ## 86–90 — Exit check
 
@@ -228,5 +236,5 @@ Take-home (0 class minutes): [`exercises/Extra_Practice.md`](../exercises/Extra_
 - Truth tables filled before checking; the condition identified from a table (official goal 4)
 - `not` predictions (theory 39–44)
 - `sensor_check()` tested with the four values
-- The bug explained and fixed
+- `pass_fail()` tested with input 59, 60, 61
 - Exit check

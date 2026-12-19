@@ -38,7 +38,7 @@ Compound output (several values in one `print`) is covered in [Unit 3.1](../../u
 **Read → Predict → Run → Check → Modify → Comment → Save** (קוראים ← חוזים ← מריצים ← בודקים ← משנים ← מתעדים ← שומרים)
 
 Two missions:
-- **Launch control training:** programs run top to bottom; `print`; comments; reading errors.
+- **Running and printing:** programs run top to bottom; `print`; comments; reading errors.
 - **Building our own commands:** functions, define → call → execute, indentation.
 
 ---
@@ -64,7 +64,7 @@ Students should be able to:
 ### Algorithm (אלגוריתם)
 > **An algorithm is a sequence of actions that leads to the solution of a specific problem.**
 
-Examples from the ministry deck: a chocolate sandwich, drawing a square, drawing a rectangle, each written as numbered steps. The countdown `3, 2, 1, Liftoff!` is an algorithm in four steps; a program is an algorithm written so that Python can run it. (The square algorithm is the same as the Unit 2.1 human-turtle hook.)
+Examples from the ministry deck: a chocolate sandwich, drawing a square, drawing a rectangle, each written as numbered steps. The countdown `3, 2, 1, Done!` is an algorithm in four steps; a program is an algorithm written so that Python can run it. (The square algorithm is the same as the Unit 2.1 human-turtle hook.)
 
 ### Sequential execution
 Python starts at the first line of the file and goes down, line by line, to the end.
@@ -96,9 +96,9 @@ When Python reaches `def`, it only remembers the function and skips its body. Th
 | Clock | Slide | Activity | Min |
 |---|---|---|---:|
 | 0–1 | 1 | Title: "משימות 1+2" | 1 |
-| 1–5 | 2 | **Predict:** the countdown `3, 2, 1, Liftoff!`. Students write the output in their notebooks before anything runs. One sentence (inside the 4 min): "an algorithm is a sequence of actions that solves a problem; this countdown is an algorithm in 4 steps" | 4 |
+| 1–5 | 2 | **Predict:** the countdown `3, 2, 1, Done!`. Students write the output in their notebooks before anything runs. One sentence (inside the 4 min): "an algorithm is a sequence of actions that solves a problem; this countdown is an algorithm in 4 steps" | 4 |
 | 5–10 | 3 | Answer + where the program starts; anatomy of `print("Hello!")`: command name (lowercase!), brackets, string in quotes, output without the quotes; one sentence: single or double quotes both work | 5 |
-| 10–17 | 4 | **Students:** type the countdown in a new file, run (F5), start it from 5, change `Liftoff!` to their own message, predict what happens if the message moves to the first line, then Save As `rocket.py` | 7 |
+| 10–17 | 4 | **Students:** type the countdown in a new file, run (F5), start it from 5, change `Done!` to their own message, predict what happens if the message moves to the first line, then Save As `countdown.py` | 7 |
 | 17–20 | 5 | **Predict:** the secret robot — which lines will print? (two lines start with `#`) | 3 |
 | 20–22 | 6 | Answer: only `Hello, human!` and `I come in peace.` Comments are skipped; `#` turns a line off. Bonus box: "break it on purpose" — **only if time** | 2 |
 | 22–25 | 7 | The four errors we met (table below) | 3 |
@@ -135,7 +135,7 @@ All four messages checked in Python 3.14. Python 3.14 adds `Did you mean: 'print
 | 52–56 | 16 | **Predict:** the dragon story — the order of the 5 output lines. Then a second predict: "move the call `dragon()` above the `def`: what happens?" | 4 |
 | 56–59 | 17 | Answer, with the route arrows. "When Python sees `def`, it only remembers the function and skips its body". Show the `NameError` for a call before its definition | 3 |
 | 59–64 | new (board / demo) | **New lines:** `print("python\nlanguage")` and `print("so\tcool")`, 3 min demo; then 2 min task: your name on two lines, and first and last name separated by a tab | 5 |
-| 64–79 | 18 | **Launch challenge**, steps 1–4 in class (below); steps 5–6 are homework | 15 |
+| 64–79 | 18 | **Countdown challenge**, steps 1–4 in class (below); steps 5–6 are homework | 15 |
 | 79–86 | 19 | **Exit mission:** a program that introduces you (below), after writing its steps in words | 7 |
 | 86–87 | 20 | Summary: "I know…" and the work cycle | 1 |
 | 87–90 | — | Buffer: late saves, questions | 3 |
@@ -185,19 +185,19 @@ The dragon wakes up
 The end
 ```
 
-### Slide 18: launch challenge — 6 steps
+### Slide 18: countdown challenge — 6 steps
 
-1. Open `rocket.py` from the start of the lesson (`File › Open`) and Save As `G7_U1_Rocket_<Name>.py`.
-   If a student's `rocket.py` is missing, they open [`Rocket_Starter.py`](../exercises/Rocket_Starter.py) instead.
-2. Add `def launch():` above the countdown and indent all the countdown lines, including Liftoff. Run: **nothing is printed** — we only defined it.
-3. Add the call `launch()` at the end, with no indentation. Run.
-4. Add a second `launch()`. Predict how many times the countdown prints; run and check.
-5. (Homework in the updated plan) Add `print("Ignition!")` inside the function, before the first number. Run.
-6. (Homework in the updated plan) Un-indent the Liftoff line and predict when it appears now; run. (It prints **first, once** — before both countdowns, because it is no longer part of the function.) Restore the indentation, turn off one call with `#`, add a comment at the top that explains the program, and save.
+1. Open `countdown.py` from the start of the lesson (`File › Open`) and Save As `G7_U1_Countdown_<Name>.py`.
+   If a student's `countdown.py` is missing, they open [`Countdown_Starter.py`](../exercises/Countdown_Starter.py) instead.
+2. Add `def count_down():` above the countdown and indent all the countdown lines, including Done. Run: **nothing is printed** — we only defined it.
+3. Add the call `count_down()` at the end, with no indentation. Run.
+4. Add a second `count_down()`. Predict how many times the countdown prints; run and check.
+5. (Homework in the updated plan) Add `print("Starting!")` inside the function, before the first number. Run.
+6. (Homework in the updated plan) Un-indent the Done line and predict when it appears now; run. (It prints **first, once** — before both countdowns, because it is no longer part of the function.) Restore the indentation, turn off one call with `#`, add a comment at the top that explains the program, and save.
 
-Finished program: [`Rocket_Reference.py`](solutions/Rocket_Reference.py).
+Finished program: [`Countdown_Reference.py`](solutions/Countdown_Reference.py).
 
-Fast finishers (replaces the old `draw_rocket()` bonus): start the **business card** below. It is the ministry's only mandatory task, so every student does it, in class or at home.
+Fast finishers (replaces an earlier drawing bonus): start the **business card** below. It is the ministry's only mandatory task, so every student does it, in class or at home.
 
 ### New block: `\n` and `\t` (5 minutes, between slides 17 and 18)
 
@@ -273,8 +273,8 @@ The exit mission (slide 19) is the assessment evidence — protect it.
 # 9. Assessment Evidence
 
 - Written predictions before running (slides 2, 5, 9, 11, 14, 16)
-- `rocket.py` saved and changed (slide 4)
-- `G7_U1_Rocket_<Name>.py` with `def launch():` and a call (slide 18)
+- `countdown.py` saved and changed (slide 4)
+- `G7_U1_Countdown_<Name>.py` with `def count_down():` and a call (slide 18)
 - `G7_U1_FirstProgram_<Name>.py` with `introduce_me()`, the steps written in words, a correct output prediction, and an oral explanation of definition vs call (slide 19)
 - The `\n`/`\t` task (two lines, a tab) and the business card (mandatory, take-home)
 

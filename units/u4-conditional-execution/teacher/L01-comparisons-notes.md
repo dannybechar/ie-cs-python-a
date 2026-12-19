@@ -122,7 +122,7 @@ Arithmetic first, then comparisons, then `not`, then `and`, then `or`. Parenthes
 | 5–12 | The six comparison operators (table above). `=` vs `==`. `score = 82`, `passed = score >= 60` → `True`: a comparison result can be stored |
 | 12–17 | **Students:** sentence → expression, in pairs: age at least 12 · price less than 50 · name not Dana · score exactly 100 → `age >= 12` · `price < 50` · `name != "Dana"` · `score == 100` |
 | 17–20 | Strings: `"python" == "Python"` → `False` (capitals matter); `5 == "5"` → `False` (a number is not text) |
-| 20–28 | `and` / `or` with a sensor story: the rover drives only if it **has fuel and** its battery is OK; it stops if there is **a rock or** a hole. **Students** fill the empty truth table, then check |
+| 20–28 | `and` / `or` with a sensor story: a car drives only if it **has fuel and** its battery is OK; it stops if there is **a wall or** an obstacle. **Students** fill the empty truth table, then check |
 | 28–34 | Compound conditions: `age = 14`, `has_ticket = True`, `can_enter = age >= 12 and has_ticket` → `True`; `day = "Saturday"`, `day == "Friday" or day == "Saturday"` → `True` |
 | 34–39 | Order: `price = 30`, `quantity = 2`, `has_coupon = False`, `price * quantity <= 70 or has_coupon` → `True`; `True or False and False` → `True` (`and` first); with parentheses `(True or False) and False` → `False` |
 | 39–44 | **`not`** (new): the two-row table; **students predict** `x = 8`: `not (x > 5)` → `False`, `not (x % 2 == 0)` → `False`; `not (x > 5)` equals `x <= 5`; `not` binds before `and` (`not False and False` → `False`). Demo: `Booleans_Reference.py`, `not_demo()` |

@@ -36,7 +36,7 @@ button:hover{border-color:var(--accent)}#pos{min-width:5em;text-align:center;col
 <main>
 <section class="slide">
 <h1>יחידה 1.1 – מבוא לאלגוריתמיקה ולשפת פייתון</h1>
-<p>כיתה ז׳ · Python A · <strong>משימות 1+2: אימון בקרת שיגור ובניית פקודות משלנו</strong></p>
+<p>כיתה ז׳ · Python A · <strong>משימות 1+2: הרצה, הדפסה ובניית פקודות משלנו</strong></p>
 <p><strong>קוראים ← חוזים ← מריצים ← בודקים ← משנים ← מתעדים ← שומרים</strong></p>
 <div class="alert important">
 <p><span class="t">IMPORTANT</span></p>
@@ -58,7 +58,7 @@ button:hover{border-color:var(--accent)}#pos{min-width:5em;text-align:center;col
 </div>
 </section>
 <section class="slide">
-<h2>1. משנים את השיגור</h2>
+<h2>1. כותבים ספירה לאחור</h2>
 <div dir="rtl">
 <ol>
 <li>קובץ חדש (<code>File › New</code>). מקלידים את הספירה לאחור:</li>
@@ -67,15 +67,15 @@ button:hover{border-color:var(--accent)}#pos{min-width:5em;text-align:center;col
 <pre><code class="language-python">print(&quot;3&quot;)
 print(&quot;2&quot;)
 print(&quot;1&quot;)
-print(&quot;Liftoff!&quot;)
+print(&quot;Done!&quot;)
 </code></pre>
 <div dir="rtl">
 <ol start="2">
 <li>מריצים עם F5.</li>
 <li>משנים: הספירה מתחילה מ-5.</li>
-<li>מחליפים את <code>Liftoff!</code> בהודעה משלכם, באנגלית.</li>
+<li>מחליפים את <code>Done!</code> בהודעה משלכם, באנגלית.</li>
 <li>חוזים ואז מנסים: מה יקרה אם נעביר את ההודעה לשורה הראשונה?</li>
-<li>שומרים: <code>File › Save As</code> בשם <code>rocket.py</code>.</li>
+<li>שומרים: <code>File › Save As</code> בשם <code>countdown.py</code>.</li>
 </ol>
 </div>
 </section>
@@ -167,18 +167,18 @@ print(&quot;so\tcool&quot;)
 </div>
 </section>
 <section class="slide">
-<h2>6. אתגר השיגור: עולים בשלבים</h2>
+<h2>6. אתגר הספירה: עוטפים בפונקציה</h2>
 <div dir="rtl">
 <ol>
-<li>פותחים את <code>rocket.py</code> מתחילת השיעור (<code>File › Open</code>), ושומרים בשם חדש: <code>File › Save As</code> ← <code>G7_U1_Rocket_&lt;Name&gt;.py</code></li>
-<li>מוסיפים מעל שורות הספירה את השורה <code>def launch():</code>, ומזיחים פנימה את כל שורות הספירה ואת שורת ה-Liftoff. מריצים. מה הודפס?</li>
-<li>מוסיפים בסוף הקובץ, בלי הזחה, את הזימון <code>launch()</code>. מריצים.</li>
-<li>מוסיפים זימון שני <code>launch()</code>. חוזים: כמה פעמים תודפס הספירה? מריצים ובודקים.</li>
-<li>(שיעורי בית) מוסיפים בתוך הפונקציה, לפני המספר הראשון, את השורה <code>print("Ignition!")</code>. מריצים.</li>
-<li>(שיעורי בית) מבטלים את ההזחה של שורת ה-Liftoff. חוזים: מתי היא תופיע עכשיו? מריצים. מחזירים את ההזחה, "מכבים" זימון אחד עם <code>#</code>, מוסיפים בראש הקובץ הערה שמסבירה מה התוכנית עושה, ושומרים.</li>
+<li>פותחים את <code>countdown.py</code> מתחילת השיעור (<code>File › Open</code>), ושומרים בשם חדש: <code>File › Save As</code> ← <code>G7_U1_Countdown_&lt;Name&gt;.py</code></li>
+<li>מוסיפים מעל שורות הספירה את השורה <code>def count_down():</code>, ומזיחים פנימה את כל שורות הספירה ואת שורת ה-Done. מריצים. מה הודפס?</li>
+<li>מוסיפים בסוף הקובץ, בלי הזחה, את הזימון <code>count_down()</code>. מריצים.</li>
+<li>מוסיפים זימון שני <code>count_down()</code>. חוזים: כמה פעמים תודפס הספירה? מריצים ובודקים.</li>
+<li>(שיעורי בית) מוסיפים בתוך הפונקציה, לפני המספר הראשון, את השורה <code>print("Starting!")</code>. מריצים.</li>
+<li>(שיעורי בית) מבטלים את ההזחה של שורת ה-Done. חוזים: מתי היא תופיע עכשיו? מריצים. מחזירים את ההזחה, "מכבים" זימון אחד עם <code>#</code>, מוסיפים בראש הקובץ הערה שמסבירה מה התוכנית עושה, ושומרים.</li>
 </ol>
 </div>
-<p>אין לכם את <code>rocket.py</code>? בקשו מהמורה את הקובץ <code>Rocket_Starter.py</code>.</p>
+<p>אין לכם את <code>countdown.py</code>? בקשו מהמורה את הקובץ <code>Countdown_Starter.py</code>.</p>
 <p>סיימתם מוקדם? עברו לכרטיס הביקור (סעיף 8).</p>
 </section>
 <section class="slide">

@@ -41,11 +41,11 @@ Also listed for this chapter in the program overview (p.3–5):
 Following the class deck ([`lessons/L01-my-first-program/slides-he.pdf`](lessons/L01-my-first-program/slides-he.pdf), slides 14–20):
 1. Inside or outside? — indentation decides what belongs to the function.
 2. The dragon story — trace the order when definitions and calls are mixed.
-3. Launch challenge — turn `rocket.py` into a `launch()` function, step by step (steps 1–4 in class).
+3. Countdown challenge — turn `countdown.py` into a `count_down()` function, step by step (steps 1–4 in class).
 4. `\n` and `\t` — a 5-minute demo and task.
 5. Exit mission — `introduce_me()`, after writing its steps in words, with a written output prediction.
 6. Save under a new name.
-Homework: launch challenge steps 5–6 and the business card (mandatory, ministry task 4).
+Homework: countdown challenge steps 5–6 and the business card (mandatory, ministry task 4).
 
 ## Exit criteria
 The student can: `Open → Read → Predict → Modify → Run → Check → Comment → Save`.

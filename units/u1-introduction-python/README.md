@@ -53,10 +53,10 @@ Unit scope and meeting breakdown: [`unit-strategy.md`](unit-strategy.md)
 |---|---|---|---|
 | **Unit** | Strategy | [`unit-strategy.md`](unit-strategy.md) | Official scope, topics, hours and the meeting breakdown |
 | **1.1** My First Program | Lesson | [`teacher/L01-my-first-program-notes.md`](teacher/L01-my-first-program-notes.md) | Lesson plan following the 20 slides, timing, misconceptions, assessment evidence |
-|  | Lesson | [`lessons/L01-my-first-program/slides-he.pdf`](lessons/L01-my-first-program/slides-he.pdf) | Hebrew slides taught in class (20 slides, space-mission theme, made in NotebookLM; slides 14, 15, 18 code-corrected) |
-|  | Exercise | [`lessons/L01-my-first-program.md`](lessons/L01-my-first-program.md) | Hebrew lab brief: countdown, errors, `cheer()`, inside/outside, launch challenge, exit mission |
-|  | Exercise | [`Rocket_Starter.py`](exercises/Rocket_Starter.py) | Backup countdown for the launch challenge, if a student's `rocket.py` is missing |
-|  | Exercise | [`Rocket_Reference.py`](teacher/solutions/Rocket_Reference.py) | Launch challenge solution (`launch()`) |
+|  | Lesson | [`lessons/L01-my-first-program/slides-he.pdf`](lessons/L01-my-first-program/slides-he.pdf) | Hebrew slides taught in class (20 slides, made in NotebookLM; predates the ministry-naming standard, not regenerated; slides 14, 15, 18 code-corrected) |
+|  | Exercise | [`lessons/L01-my-first-program.md`](lessons/L01-my-first-program.md) | Hebrew lab brief: countdown, errors, `cheer()`, inside/outside, countdown challenge, exit mission |
+|  | Exercise | [`Countdown_Starter.py`](exercises/Countdown_Starter.py) | Backup countdown for the countdown challenge, if a student's `countdown.py` is missing |
+|  | Exercise | [`Countdown_Reference.py`](teacher/solutions/Countdown_Reference.py) | Countdown challenge solution (`count_down()`) |
 |  | Exercise | [`FirstProgram_Reference.py`](teacher/solutions/FirstProgram_Reference.py) | Exit mission model (`introduce_me()`); it has no starter file, by design |
 |  | Exercise | [`BusinessCard_Reference.py`](teacher/solutions/BusinessCard_Reference.py) | Mandatory business card in a star frame (ministry task 4), take-home |
 |  | Addendum | [`teacher/L01-my-first-program-addendum-he.md`](teacher/L01-my-first-program-addendum-he.md) | One page for taught classes: algorithm, `\n`/`\t`, business card, פעולה, call before `def` |

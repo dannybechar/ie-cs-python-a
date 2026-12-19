@@ -1,6 +1,6 @@
 # יחידה 9.5 – תכנות מונחה אירועים
 
-כיתה ז׳ · Python A · **הרובר זז לבד: אנימציה עם טיימר**
+כיתה ז׳ · Python A · **הצב זז לבד: אנימציה עם טיימר**
 
 **קוראים ← חוזים ← מריצים ← בודקים ← מתקנים**
 
@@ -33,7 +33,7 @@ turtle.done()
 פתחו את `Timer_Starter.py`:
 
 ```python
-# Warm-up: the rover should move 5 steps every 50 milliseconds.
+# Warm-up: the turtle should move 5 steps every 50 milliseconds.
 # The program crashes with RecursionError. Why?
 import turtle
 

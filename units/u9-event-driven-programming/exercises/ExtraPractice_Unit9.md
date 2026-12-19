@@ -7,11 +7,11 @@ Use the style you prefer (module style from the lessons or the exam's object sty
 
 ## Mouse (after 9.2 and 9.3)
 
-1. **Step forward.** Each click on the rover moves it 40; after 5 clicks it prints `Arrived` and stops moving. (Lab 9.2, former Task 3.)
+1. **Step forward.** Each click on the turtle moves it 40; after 5 clicks it prints `Arrived` and stops moving. (Lab 9.2, former Task 3.)
 2. **Connect the dots.** Each click on the screen draws a line from the last point and a small orange dot. (Lab 9.3, former Task 3.)
 3. **Three colours in turn.** A click on the screen stamps a circle at the click. The circles are blue, red, green, blue, red, green, and so on. Use a counter and `%`. (ministry 20.3 task 4)
-4. **Random size.** A click on the rover changes its size to a random number from 1 to 6. (ministry 20.3 task 5; needs `import random`)
-5. **Stamp variations.** Use the quarter-colour program from 9.3, and add a `stamp()` of the rover's shape, a thicker pen, or a different shape for each quarter. (ministry 20.3 tasks 2–3)
+4. **Random size.** A click on the turtle changes its size to a random number from 1 to 6. (ministry 20.3 task 5; needs `import random`)
+5. **Stamp variations.** Use the quarter-colour program from 9.3, and add a `stamp()` of the turtle's shape, a thicker pen, or a different shape for each quarter. (ministry 20.3 tasks 2–3)
 6. **Digits on click.** You are given two functions, `draw_one()` and `draw_two()`, that draw the digits 1 and 2. A left click draws the next digit at the click. (ministry 20.2, the last task; only the click part, not the circles)
 
 ## Keyboard (after 9.4)

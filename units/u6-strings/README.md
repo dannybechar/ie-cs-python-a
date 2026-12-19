@@ -24,7 +24,7 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 
 | # | Lesson (Hebrew lab brief as `.md`; HTML deck; slide PDF) | Level (theory / practice min) | Review status |
 |---|---|---|---|
-| 1 | **Unit 6.1 — Strings** · The Rover's Message — Strings, `len` and Indexes<br>[md](lessons/L01-the-rovers-message.md) · [html](lessons/L01-the-rovers-message.html) · [slides PDF](lessons/L01-the-rovers-message/slides-he.pdf) | 45 / 45 | Approved by the teacher |
+| 1 | **Unit 6.1 — Strings** · Strings — `len` and Indexes<br>[md](lessons/L01-strings-indexes.md) · [html](lessons/L01-strings-indexes.html) · [slides PDF](lessons/L01-strings-indexes/slides-he.pdf) | 45 / 45 | Approved by the teacher |
 | 2 | **Unit 6.2 — Strings** · Building Messages — `+`, `*`, `in` and a Loop over Characters<br>[md](lessons/L02-building-messages.md) · [html](lessons/L02-building-messages.html) · [slides PDF](lessons/L02-building-messages/slides-he.pdf) | 0 / 90 | Approved by the teacher |
 | 3 | **Unit 6.3 — Strings** · Cutting the Message — Slicing<br>[md](lessons/L03-cutting-the-message.md) · [html](lessons/L03-cutting-the-message.html) · [slides PDF](lessons/L03-cutting-the-message/slides-he.pdf) | 45 / 45 | Approved by the teacher |
 | 4 | **Unit 6.4 — Strings** · Text Tools — String Operations, Turtle `write` and the Unit Checkpoint<br>[md](lessons/L04-text-tools.md) · [html](lessons/L04-text-tools.html) · [slides PDF](lessons/L04-text-tools/slides-he.pdf) | 0 / 90 | Approved by the teacher |
@@ -35,7 +35,7 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 
 | File | What it is |
 |---|---|
-| [`teacher/L01-the-rovers-message-notes.md`](teacher/L01-the-rovers-message-notes.md) | Lesson notes: minute-by-minute plan |
+| [`teacher/L01-strings-indexes-notes.md`](teacher/L01-strings-indexes-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L02-building-messages-notes.md`](teacher/L02-building-messages-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L03-cutting-the-message-notes.md`](teacher/L03-cutting-the-message-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L04-text-tools-notes.md`](teacher/L04-text-tools-notes.md) | Lesson notes: minute-by-minute plan |
@@ -57,11 +57,11 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 | Meeting | Type | File | What it is |
 |---|---|---|---|
 | **Unit** | Strategy | [`unit-strategy.md`](unit-strategy.md) | Official scope, topics, hours and the meeting breakdown |
-| **6.1** The Rover's Message | Lesson | [`teacher/L01-the-rovers-message-notes.md`](teacher/L01-the-rovers-message-notes.md) | Lesson plan |
-|  | Exercise | [`lessons/L01-the-rovers-message.md`](lessons/L01-the-rovers-message.md) | Hebrew lab brief |
+| **6.1** Strings, `len` and Indexes | Lesson | [`teacher/L01-strings-indexes-notes.md`](teacher/L01-strings-indexes-notes.md) | Lesson plan |
+|  | Exercise | [`lessons/L01-strings-indexes.md`](lessons/L01-strings-indexes.md) | Hebrew lab brief |
 |  | Exercise | [`Strings_Starter.py`](exercises/Strings_Starter.py) | Warm-up: `word[len(word)]` crashes |
 |  | Exercise | [`Strings_Reference.py`](teacher/solutions/Strings_Reference.py) | Solutions, one function per task (negative indexes) |
-|  | Lesson | [`lessons/L01-the-rovers-message/slides-he.pdf`](lessons/L01-the-rovers-message/slides-he.pdf) | Hebrew slide deck (20 slides, NotebookLM, patched) |
+|  | Lesson | [`lessons/L01-strings-indexes/slides-he.pdf`](lessons/L01-strings-indexes/slides-he.pdf) | Hebrew slide deck (20 slides, NotebookLM, patched) |
 | **6.2** Building Messages | Lesson | [`teacher/L02-building-messages-notes.md`](teacher/L02-building-messages-notes.md) | Lesson plan |
 |  | Exercise | [`lessons/L02-building-messages.md`](lessons/L02-building-messages.md) | Hebrew lab brief |
 |  | Exercise | [`Operators_Starter.py`](exercises/Operators_Starter.py) | Warm-up: `"2" + "3"` prints 23 |

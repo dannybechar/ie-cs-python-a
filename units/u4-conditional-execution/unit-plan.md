@@ -14,8 +14,8 @@
 |---|---|---|---|---|---|
 | 1 (meeting 1) | **Unit 4.1 — Conditional Execution** · Boolean Expressions: Comparisons | 45 / 45 | [md](lessons/L01-comparisons.md) · [html](lessons/L01-comparisons.html) | [notes](teacher/L01-comparisons-notes.md) | Run-of-show approved; this lesson-number split not yet teacher-reviewed |
 | 2 (meeting 1) | **Unit 4.2 — Conditional Execution** · Boolean Expressions: Connectives (`and`/`or`/`not`) | taught within the same 45 / 45 as 4.1 | [md](lessons/L02-connectives.md) · [html](lessons/L02-connectives.html) | [notes](teacher/L02-connectives-notes.md) | Run-of-show approved; this lesson-number split not yet teacher-reviewed |
-| 3 (meeting 2) | **Unit 4.3 — Conditional Execution** · The Rover Decides: `if` and `if/else` | 45 / 45 | [md](lessons/L03-the-rover-decides.md) · [html](lessons/L03-the-rover-decides.html) | [notes](teacher/L03-the-rover-decides-notes.md) | Approved by the teacher |
-| 4 (meeting 3) | **Unit 4.4 — Conditional Execution** · The Rover at the Junction — Compound Conditions, Nesting, the Rolling Condition and Turtle | 0 / 90 | [md](lessons/L04-the-rover-at-the-junction.md) · [html](lessons/L04-the-rover-at-the-junction.html) | [notes](teacher/L04-the-rover-at-the-junction-notes.md) | Approved by the teacher |
+| 3 (meeting 2) | **Unit 4.3 — Conditional Execution** · `if` and `if/else` — the Simple Condition | 45 / 45 | [md](lessons/L03-if-else.md) · [html](lessons/L03-if-else.html) | [notes](teacher/L03-if-else-notes.md) | Approved by the teacher |
+| 4 (meeting 3) | **Unit 4.4 — Conditional Execution** · Compound Conditions, Nesting, the Rolling Condition and Turtle | 0 / 90 | [md](lessons/L04-compound-conditions.md) · [html](lessons/L04-compound-conditions.html) | [notes](teacher/L04-compound-conditions-notes.md) | Approved by the teacher |
 
 ## Stop lines
 

@@ -1,7 +1,7 @@
 # Unit 6.2 — Strings
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: Building Messages — `+`, `*`, `in` and a Loop over Characters (Mission 16)
+### Topic: Building Messages — `+`, `*`, `in` and a Loop over Characters
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -71,7 +71,7 @@ Official topic and minutes: "operators on strings" — 90 practice.
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 16 |
+| 0–1 | Title: building messages |
 | 1–4 | **Warm-up:** `word = "Py" + "thon"` — what is printed, and what is `len(word)`? |
 | 4–5 | Answer: `Python`, 6 |
 | 5–8 | `+`: `first + " " + last` → `Dana Levi`; without the space → `DanaLevi` |
@@ -110,7 +110,7 @@ Read a word and a letter; count with a loop, a condition and a counter (`count =
 
 ## 56–66 — Task 3: `stars()`
 
-Read a word and build a new string: every letter at an even index becomes `*`, the others stay. Use `for i in range(len(text)):`, `i % 2 == 0` (from 3.2) and `text[i]`. Test `rover` → `*o*e*`.
+Read a word and build a new string: every letter at an even index becomes `*`, the others stay. Use `for i in range(len(text)):`, `i % 2 == 0` (from 3.2) and `text[i]`. Test `piano` → `*i*n*`.
 
 ## 66–75 — Task 4: `check_mail()`
 

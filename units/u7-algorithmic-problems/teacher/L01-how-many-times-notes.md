@@ -1,7 +1,7 @@
 # Unit 7.1 — Algorithmic Problems
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: How Many Times? — the Counter Pattern (Mission 19)
+### Topic: How Many Times? — the Counter Pattern
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -69,14 +69,14 @@ print("Count:", count)        # 4. print after the loop
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 19 |
+| 0–1 | Title: how many times? the counter pattern |
 | 1–5 | **Warm-up:** how many numbers from 1 to 20 divide by 3? Solve by hand, then say what a program does in each round |
 | 5–7 | Answer: 6 (3, 6, 9, 12, 15, 18) — check each number, add 1 only when the condition holds |
 | 7–14 | The counter pattern (above), with the **success circle**: what to count, what to keep, what to reset, what to compare, what to read, what to print (one slide, planning checklist) |
 | 14–17 | **Shorthand:** `count += 1` means `count = count + 1` (ministry: "כתיבה מקוצרת", **קידום** of the counter). Recognize it, keep writing the long form |
 | 17–22 | Trace table: `range(1, 7)`, `number % 3 == 0` → count 0, 0, 1, 1, 1, 2. **Predict** with the same table: the even numbers in `range(1, 8)` → 3 |
 | 22–29 | **Three-way counter (coins 1, 5, 10):** three counters, `if` / `elif` / `elif` / `else: print("value not accepted")`. Input 1 5 10 5 2 1 → `2 2 1` and one "value not accepted". Why `elif`: one coin belongs to exactly one class (rolling condition, from 4.3) |
-| 29–30 | Lab missions |
+| 29–30 | Lab tasks |
 
 ### Minute plan (sums to 90)
 
@@ -87,7 +87,7 @@ print("Count:", count)        # 4. print after the loop
 | `+=` shorthand | 3 | 17 |
 | Trace table + prediction (evens in `range(1, 8)`) | 5 | 22 |
 | Three-way counter, coins, `elif` | 7 | 29 |
-| Lab missions | 1 | 30 |
+| Lab tasks | 1 | 30 |
 | Warm-up: two bugs | 9 | 39 |
 | Task 1: `passed_count()` (pass mark 55) | 14 | 53 |
 | Task 2: `survey()` with an invalid branch | 17 | 70 |
@@ -131,7 +131,7 @@ Read 8 answers. `y` and `n` are counted; **any other answer is "not valid"**: pr
 
 ## 70–81 — Task 3 (challenge): `count_digits()`
 
-Read a text and count its digits: `for char in text` and `char.isnumeric()` from Unit 6. Test `rover-42` → `Digits: 2`. A challenge: students who finish early continue, the others move on to the save at 81 with a note of where they stopped.
+Read a text and count its digits: `for char in text` and `char.isnumeric()` from Unit 6. Test `item-42` → `Digits: 2`. A challenge: students who finish early continue, the others move on to the save at 81 with a note of where they stopped.
 
 ## 81–84 — Document and save
 

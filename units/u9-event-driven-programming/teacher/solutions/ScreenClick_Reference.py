@@ -60,8 +60,8 @@ def task_2():
     turtle.done()
 
 
-# Task 3 (challenge): a click on the rover grows it, a click elsewhere shrinks it.
-# A click on the rover is also a click on the screen, so the two listeners
+# Task 3 (challenge): a click on the turtle grows it, a click elsewhere shrinks it.
+# A click on the turtle is also a click on the screen, so the two listeners
 # are split between mouse buttons: btn=1 is the left button, btn=3 the right one
 # (on a Mac the right button is btn=2). Size never goes below 1.
 def grow(x, y):

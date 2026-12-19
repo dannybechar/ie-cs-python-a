@@ -10,7 +10,7 @@
 
 | # | Lesson | Theory / practice min | Lesson page | Teacher notes | Status |
 |---|---|---|---|---|---|
-| 1 | **Unit 6.1 — Strings** · The Rover's Message — Strings, `len` and Indexes | 45 / 45 | [md](lessons/L01-the-rovers-message.md) · [html](lessons/L01-the-rovers-message.html) | [notes](teacher/L01-the-rovers-message-notes.md) | Approved by the teacher |
+| 1 | **Unit 6.1 — Strings** · Strings — `len` and Indexes | 45 / 45 | [md](lessons/L01-strings-indexes.md) · [html](lessons/L01-strings-indexes.html) | [notes](teacher/L01-strings-indexes-notes.md) | Approved by the teacher |
 | 2 | **Unit 6.2 — Strings** · Building Messages — `+`, `*`, `in` and a Loop over Characters | 0 / 90 | [md](lessons/L02-building-messages.md) · [html](lessons/L02-building-messages.html) | [notes](teacher/L02-building-messages-notes.md) | Approved by the teacher |
 | 3 | **Unit 6.3 — Strings** · Cutting the Message — Slicing | 45 / 45 | [md](lessons/L03-cutting-the-message.md) · [html](lessons/L03-cutting-the-message.html) | [notes](teacher/L03-cutting-the-message-notes.md) | Approved by the teacher |
 | 4 | **Unit 6.4 — Strings** · Text Tools — String Operations, Turtle `write` and the Unit Checkpoint | 0 / 90 | [md](lessons/L04-text-tools.md) · [html](lessons/L04-text-tools.html) | [notes](teacher/L04-text-tools-notes.md) | Approved by the teacher |

@@ -1,6 +1,6 @@
 # יחידה 9.2 – תכנות מונחה אירועים
 
-כיתה ז׳ · Python A · **לוחצים על הרובר: onclick, קואורדינטות ומצב**
+כיתה ז׳ · Python A · **לוחצים על הצב: onclick, קואורדינטות ומצב**
 
 **קוראים ← חוזים ← מריצים ← בודקים ← מתקנים**
 
@@ -37,7 +37,7 @@ def toggle_color(x, y):
 פתחו את `TurtleClick_Starter.py`, הריצו ולחצו על הצב:
 
 ```python
-# Warm-up: click the rover. It should turn red. Why is there an error?
+# Warm-up: click the turtle. It should turn red. Why is there an error?
 import turtle
 
 

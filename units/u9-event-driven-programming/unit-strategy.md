@@ -22,11 +22,11 @@ Status: ✅ approved · 🔶 built, awaiting approval · ⏳ planned, not built 
 ## Unit 9.1 — Knowledge + Lab: why event-driven
 - sequential vs event-driven; event → listener → response; `turtle.done()` as the event loop; the first `turtle.onclick`.
 
-## Unit 9.2 — Knowledge + Lab: clicking the rover
+## Unit 9.2 — Knowledge + Lab: clicking the turtle
 - `turtle.onclick`, the `(x, y)` signature, state kept between clicks with `global`; `%` for even/odd clicks and `+=` as recognition; challenge: translating a click program from module style to the exam's object style (8 min).
 
 ## Unit 9.3 — Lab + Lab: clicking the screen
-- `turtle.onscreenclick` (the exam's `wn.onclick`), coordinate signs, `goto`, stamps coloured by the four quarters (`and`, `elif`), a click counter; challenge: grow on a click on the rover, shrink on a click elsewhere, split by mouse button (`btn=1`, `btn=3`).
+- `turtle.onscreenclick` (the exam's `wn.onclick`), coordinate signs, `goto`, stamps coloured by the four quarters (`and`, `elif`), a click counter; challenge: grow on a click on the turtle, shrink on a click elsewhere, split by mouse button (`btn=1`, `btn=3`).
 
 ## Unit 9.4 — Knowledge + Lab: keyboard
 - `turtle.listen`, `turtle.onkey`, key names, four directions, borders; the exam's `onkeypress` / `onkeyrelease`; exit check: the ministry's four `onkeypress` blanks.
@@ -39,8 +39,8 @@ Status: ✅ approved · 🔶 built, awaiting approval · ⏳ planned, not built 
 - checkpoint: practical (the game) + theory on paper (event types, a timer trace, an exam-style completion question in object style, handler signatures).
 
 ### Scope decisions
-- The meetings follow the teacher's raw decks (intro → rover click → screen click → keys → timer → game).
-- **One turtle, module functions — with a bridge to the exam style (approved deviation, traceability section 4):** the raw decks and the ministry's exam aid create `wn = turtle.Screen()` and `player = turtle.Turtle()`. The course teaches the Unit 2 style: `turtle.onclick` (a click on the rover — the ministry's "character", הדמות), `turtle.onscreenclick` (the screen), `turtle.onkey`, `turtle.listen`, `turtle.ontimer`, `turtle.done()`. The exam style is bridged, not taught separately: `done()` = `mainloop()` (9.1), an 8-minute translation task module to object style (9.2), `wn.onclick` = `turtle.onscreenclick` (9.3), `onkeypress` (9.4), and an exam-style question in object style in Checkpoint B (9.6). The game's target is a red dot at `target_x, target_y`, not a second turtle.
+- The meetings follow the teacher's raw decks (intro → turtle click → screen click → keys → timer → game).
+- **One turtle, module functions — with a bridge to the exam style (approved deviation, traceability section 4):** the raw decks and the ministry's exam aid create `wn = turtle.Screen()` and `player = turtle.Turtle()`. The course teaches the Unit 2 style: `turtle.onclick` (a click on the turtle — the ministry's "character", הדמות), `turtle.onscreenclick` (the screen), `turtle.onkey`, `turtle.listen`, `turtle.ontimer`, `turtle.done()`. The exam style is bridged, not taught separately: `done()` = `mainloop()` (9.1), an 8-minute translation task module to object style (9.2), `wn.onclick` = `turtle.onscreenclick` (9.3), `onkeypress` (9.4), and an exam-style question in object style in Checkpoint B (9.6). The game's target is a red dot at `target_x, target_y`, not a second turtle.
 - **Constructs allowed here, with their home unit:** `not` (Unit 4), `elif` (4.3), `%` (Unit 3), `+=` as recognition only (5.1; the long form stays the main form). Ministry words: פעולה = function, פרמטר = parameter, דמות = the turtle that listens.
 - **"wait":** the Ministry text names a waiting action `wait`; Python's turtle has none, so the timer event `turtle.ontimer` is used (it waits without freezing the window).
 - `goto` and coordinates are taught in the Unit 2 addendum and applied in 9.3 (screen clicks); if a class skipped the addendum, add a 3-minute axes recap to 9.3.

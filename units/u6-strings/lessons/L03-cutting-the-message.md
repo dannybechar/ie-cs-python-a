@@ -73,7 +73,7 @@ secret = "xPxyxtxhxoxn"
 
 כתבו פונקציה בשם `palindrome()` שקולטת מילה ובודקת אם היא נקראת אותו דבר משני הכיוונים. היא מדפיסה `Palindrome` או `Not palindrome`.
 
-בדקו עם `level` ועם `rover`.
+בדקו עם `level` ועם `piano`.
 
 ## 6. מתעדים ושומרים
 

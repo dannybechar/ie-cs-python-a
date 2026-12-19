@@ -1,7 +1,7 @@
 # Unit 6.4 — Strings
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: Text Tools — String Operations, Turtle `write` and the Unit Checkpoint (Mission 18)
+### Topic: Text Tools — String Operations, Turtle `write` and the Unit Checkpoint
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -80,7 +80,7 @@ No `split`, `strip` or f-strings. `str(...)` was taught in 3.1 and 6.2; Turtle s
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 18 |
+| 0–1 | Title: text tools, unit checkpoint |
 | 1–4 | **Warm-up:** `text = "Strings"` — `text[:3]`, `text[-3:]`, `text[::-1]`; answers `Str`, `ngs`, `sgnirtS` |
 | 4–8 | `upper` / `lower`: `"PyThOn"` → `PYTHON`, `python`; `print(text)` still `PyThOn` |
 | 8–14 | `count`, `find` and `index` on `banana`: 3, 2, 2, −1; `"banana".find("z")` is −1 but `"banana".index("z")` is an error; optional parameter: `find("a", 2)` → 3 |
@@ -128,7 +128,7 @@ The teacher shows `name_card()` as the exam writes it (`wn = turtle.Screen()`, `
 
 ## 68–78 — Checkpoint B (theory, on paper, no running, with the exam formula sheet only)
 
-`text = "rover-42"` — fill the table, one row each:
+`text = "rumor-42"` — fill the table, one row each:
 
 | command | output |
 |---|---|
@@ -139,12 +139,12 @@ The teacher shows `name_card()` as the exam writes it (`wn = turtle.Screen()`, `
 | `text[::2]` | |
 | `text.find("-")` | |
 
-7. `text.count("r")`, `"Rover" in text`, `"-" not in text`
+7. `text.count("r")`, `"Rumor" in text`, `"-" not in text`
 8. `"ab" + "c" * 3`, and `str(5) + "5"` compared with `5 + 5`
 
 ## 78–82 — Checkpoint B answers
 
-`8`, `2`, `rover`, `ver-`, `rvr4`, `5`. 7. 2, `False`, `False`. 8. `abccc`; `55` and `10`.
+`8`, `2`, `rumor`, `mor-`, `rmr4`, `5`. 7. 2, `False`, `False`. 8. `abccc`; `55` and `10`.
 
 ## 82–84 — Document and save
 

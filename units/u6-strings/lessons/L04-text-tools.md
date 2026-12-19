@@ -92,7 +92,7 @@ else:
 ## 6. נקודת ביקורת ב׳ (על דף, בלי להריץ, עם דף העזר של הבחינה)
 
 ```python
-text = "rover-42"
+text = "rumor-42"
 ```
 
 <div dir="rtl">
@@ -112,7 +112,7 @@ text = "rover-42"
 
 <div dir="rtl">
 
-2. מה נותנים `text.count("r")`, `"Rover" in text` ו-`"-" not in text`?
+2. מה נותנים `text.count("r")`, `"Rumor" in text` ו-`"-" not in text`?
 3. מה נותן `"ab" + "c" * 3`? ומה ההבדל בין `str(5) + "5"` לבין `5 + 5`?
 
 </div>

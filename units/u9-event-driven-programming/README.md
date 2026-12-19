@@ -24,12 +24,12 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 
 | # | Lesson (Hebrew lab brief as `.md`; HTML deck; slide PDF) | Level (theory / practice min) | Review status |
 |---|---|---|---|
-| 1 | **Unit 9.1 — Event-Driven Programming** · The Rover Waits for Orders — Event, Listener, Response<br>[md](lessons/L01-the-rover-waits-for-orders.md) · [html](lessons/L01-the-rover-waits-for-orders.html) · [slides PDF](lessons/L01-the-rover-waits-for-orders/slides-he.pdf) | 45 / 45 | Approved by the teacher |
-| 2 | **Unit 9.2 — Event-Driven Programming** · Click the Rover — `onclick`, x and y, State between Clicks<br>[md](lessons/L02-click-the-rover.md) · [html](lessons/L02-click-the-rover.html) · [slides PDF](lessons/L02-click-the-rover/slides-he.pdf) | 45 / 45 | Approved by the teacher |
+| 1 | **Unit 9.1 — Event-Driven Programming** · Event, Listener, Response<br>[md](lessons/L01-event-listener-response.md) · [html](lessons/L01-event-listener-response.html) · [slides PDF](lessons/L01-event-listener-response/slides-he.pdf) | 45 / 45 | Approved by the teacher |
+| 2 | **Unit 9.2 — Event-Driven Programming** · Click the Turtle — `onclick`, x and y, State between Clicks<br>[md](lessons/L02-click-the-turtle.md) · [html](lessons/L02-click-the-turtle.html) · [slides PDF](lessons/L02-click-the-turtle/slides-he.pdf) | 45 / 45 | Approved by the teacher |
 | 3 | **Unit 9.3 — Event-Driven Programming** · Click the Map — Screen Clicks and Coordinates<br>[md](lessons/L03-click-the-map.md) · [html](lessons/L03-click-the-map.html) · [slides PDF](lessons/L03-click-the-map/slides-he.pdf) | 0 / 90 | Approved by the teacher |
 | 4 | **Unit 9.4 — Event-Driven Programming** · Drive with the Arrows — Keyboard Events<br>[md](lessons/L04-drive-with-the-arrows.md) · [html](lessons/L04-drive-with-the-arrows.html) · [slides PDF](lessons/L04-drive-with-the-arrows/slides-he.pdf) | 45 / 45 | Approved by the teacher |
-| 5 | **Unit 9.5 — Event-Driven Programming** · The Rover Moves by Itself — Animation with a Timer<br>[md](lessons/L05-the-rover-moves-by-itself.md) · [html](lessons/L05-the-rover-moves-by-itself.html) · [slides PDF](lessons/L05-the-rover-moves-by-itself/slides-he.pdf) | 45 / 45 | Approved by the teacher |
-| 6 | **Unit 9.6 — Event-Driven Programming** · Mission Game — Keys, a Click and a Timer, and the Final Checkpoint<br>[md](lessons/L06-mission-game.md) · [html](lessons/L06-mission-game.html) · [slides PDF](lessons/L06-mission-game/slides-he.pdf) | 0 / 90 | Approved by the teacher |
+| 5 | **Unit 9.5 — Event-Driven Programming** · The Turtle Moves by Itself — Animation with a Timer<br>[md](lessons/L05-turtle-moves-by-itself.md) · [html](lessons/L05-turtle-moves-by-itself.html) · [slides PDF](lessons/L05-turtle-moves-by-itself/slides-he.pdf) | 45 / 45 | Approved by the teacher |
+| 6 | **Unit 9.6 — Event-Driven Programming** · Final Checkpoint — Keys, a Click and a Timer<br>[md](lessons/L06-final-checkpoint.md) · [html](lessons/L06-final-checkpoint.html) · [slides PDF](lessons/L06-final-checkpoint/slides-he.pdf) | 0 / 90 | Approved by the teacher |
 
 The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-decks/`](../../tools/lesson-decks/README.md); they have not been reviewed by the teacher. GitHub shows `.html` as source: open a downloaded copy in a browser.
 
@@ -37,12 +37,12 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 
 | File | What it is |
 |---|---|
-| [`teacher/L01-the-rover-waits-for-orders-notes.md`](teacher/L01-the-rover-waits-for-orders-notes.md) | Lesson notes: minute-by-minute plan |
-| [`teacher/L02-click-the-rover-notes.md`](teacher/L02-click-the-rover-notes.md) | Lesson notes: minute-by-minute plan |
+| [`teacher/L01-event-listener-response-notes.md`](teacher/L01-event-listener-response-notes.md) | Lesson notes: minute-by-minute plan |
+| [`teacher/L02-click-the-turtle-notes.md`](teacher/L02-click-the-turtle-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L03-click-the-map-notes.md`](teacher/L03-click-the-map-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L04-drive-with-the-arrows-notes.md`](teacher/L04-drive-with-the-arrows-notes.md) | Lesson notes: minute-by-minute plan |
-| [`teacher/L05-the-rover-moves-by-itself-notes.md`](teacher/L05-the-rover-moves-by-itself-notes.md) | Lesson notes: minute-by-minute plan |
-| [`teacher/L06-mission-game-notes.md`](teacher/L06-mission-game-notes.md) | Lesson notes: minute-by-minute plan |
+| [`teacher/L05-turtle-moves-by-itself-notes.md`](teacher/L05-turtle-moves-by-itself-notes.md) | Lesson notes: minute-by-minute plan |
+| [`teacher/L06-final-checkpoint-notes.md`](teacher/L06-final-checkpoint-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/solutions/`](teacher/solutions) | 7 reference solutions (`*_Reference.py` and extras) |
 
 ## Status and open checks
@@ -61,16 +61,16 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 | Meeting | Type | File | What it is |
 |---|---|---|---|
 | **Unit** | Strategy | [`unit-strategy.md`](unit-strategy.md) | Official scope, topics, hours and the meeting breakdown |
-| **9.1** The Rover Waits for Orders | Lesson | [`teacher/L01-the-rover-waits-for-orders-notes.md`](teacher/L01-the-rover-waits-for-orders-notes.md) | Lesson plan (`done()` = `mainloop()`, ministry wording) |
-|  | Exercise | [`lessons/L01-the-rover-waits-for-orders.md`](lessons/L01-the-rover-waits-for-orders.md) | Hebrew lab brief |
+| **9.1** Event, Listener, Response | Lesson | [`teacher/L01-event-listener-response-notes.md`](teacher/L01-event-listener-response-notes.md) | Lesson plan (`done()` = `mainloop()`, ministry wording) |
+|  | Exercise | [`lessons/L01-event-listener-response.md`](lessons/L01-event-listener-response.md) | Hebrew lab brief |
 |  | Exercise | [`Events_Starter.py`](exercises/Events_Starter.py) | Warm-up: `onclick(say_hello())` |
 |  | Exercise | [`Events_Reference.py`](teacher/solutions/Events_Reference.py) | Solutions, one function per task |
-|  | Lesson | [`lessons/L01-the-rover-waits-for-orders/slides-he.pdf`](lessons/L01-the-rover-waits-for-orders/slides-he.pdf) | Hebrew slide deck (18 slides, NotebookLM, patched) |
-| **9.2** Click the Rover | Lesson | [`teacher/L02-click-the-rover-notes.md`](teacher/L02-click-the-rover-notes.md) | Lesson plan (`%`, `+=` recognition, translation to the exam's object style) |
-|  | Exercise | [`lessons/L02-click-the-rover.md`](lessons/L02-click-the-rover.md) | Hebrew lab brief |
+|  | Lesson | [`lessons/L01-event-listener-response/slides-he.pdf`](lessons/L01-event-listener-response/slides-he.pdf) | Hebrew slide deck (18 slides, NotebookLM, patched) |
+| **9.2** Click the Turtle | Lesson | [`teacher/L02-click-the-turtle-notes.md`](teacher/L02-click-the-turtle-notes.md) | Lesson plan (`%`, `+=` recognition, translation to the exam's object style) |
+|  | Exercise | [`lessons/L02-click-the-turtle.md`](lessons/L02-click-the-turtle.md) | Hebrew lab brief |
 |  | Exercise | [`TurtleClick_Starter.py`](exercises/TurtleClick_Starter.py) | Warm-up: a click response without `(x, y)` |
 |  | Exercise | [`TurtleClick_Reference.py`](teacher/solutions/TurtleClick_Reference.py) | Solutions, one function per task |
-|  | Lesson | [`lessons/L02-click-the-rover/slides-he.pdf`](lessons/L02-click-the-rover/slides-he.pdf) | Hebrew slide deck (18 slides, NotebookLM, patched) |
+|  | Lesson | [`lessons/L02-click-the-turtle/slides-he.pdf`](lessons/L02-click-the-turtle/slides-he.pdf) | Hebrew slide deck (18 slides, NotebookLM, patched) |
 | **9.3** Click the Map | Lesson | [`teacher/L03-click-the-map-notes.md`](teacher/L03-click-the-map-notes.md) | Lesson plan (four-quarter colours, `btn=`, `wn.onclick` bridge) |
 |  | Exercise | [`lessons/L03-click-the-map.md`](lessons/L03-click-the-map.md) | Hebrew lab brief |
 |  | Exercise | [`ScreenClick_Starter.py`](exercises/ScreenClick_Starter.py) | Warm-up: `goto` draws a line |
@@ -81,17 +81,17 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 |  | Exercise | [`Keys_Starter.py`](exercises/Keys_Starter.py) | Warm-up: `turtle.listen()` missing |
 |  | Exercise | [`Keys_Reference.py`](teacher/solutions/Keys_Reference.py) | Solutions, one function per task |
 |  | Lesson | [`lessons/L04-drive-with-the-arrows/slides-he.pdf`](lessons/L04-drive-with-the-arrows/slides-he.pdf) | Hebrew slide deck (19 slides, NotebookLM, patched) |
-| **9.5** The Rover Moves by Itself | Lesson | [`teacher/L05-the-rover-moves-by-itself-notes.md`](teacher/L05-the-rover-moves-by-itself-notes.md) | Lesson plan |
-|  | Exercise | [`lessons/L05-the-rover-moves-by-itself.md`](lessons/L05-the-rover-moves-by-itself.md) | Hebrew lab brief |
+| **9.5** The Turtle Moves by Itself | Lesson | [`teacher/L05-turtle-moves-by-itself-notes.md`](teacher/L05-turtle-moves-by-itself-notes.md) | Lesson plan |
+|  | Exercise | [`lessons/L05-turtle-moves-by-itself.md`](lessons/L05-turtle-moves-by-itself.md) | Hebrew lab brief |
 |  | Exercise | [`Timer_Starter.py`](exercises/Timer_Starter.py) | Warm-up: `ontimer(animate(), 50)` |
 |  | Exercise | [`Timer_Reference.py`](teacher/solutions/Timer_Reference.py) | Solutions, one function per task |
-|  | Lesson | [`lessons/L05-the-rover-moves-by-itself/slides-he.pdf`](lessons/L05-the-rover-moves-by-itself/slides-he.pdf) | Hebrew slide deck (18 slides, NotebookLM, patched) |
-| **9.6** Mission Game | Lesson | [`teacher/L06-mission-game-notes.md`](teacher/L06-mission-game-notes.md) | Lesson plan (Checkpoint B includes an exam-style question) |
-|  | Exercise | [`lessons/L06-mission-game.md`](lessons/L06-mission-game.md) | Hebrew lab brief |
+|  | Lesson | [`lessons/L05-turtle-moves-by-itself/slides-he.pdf`](lessons/L05-turtle-moves-by-itself/slides-he.pdf) | Hebrew slide deck (18 slides, NotebookLM, patched) |
+| **9.6** Final Checkpoint | Lesson | [`teacher/L06-final-checkpoint-notes.md`](teacher/L06-final-checkpoint-notes.md) | Lesson plan (Checkpoint B includes an exam-style question) |
+|  | Exercise | [`lessons/L06-final-checkpoint.md`](lessons/L06-final-checkpoint.md) | Hebrew lab brief |
 |  | Exercise | [`Game_Starter.py`](exercises/Game_Starter.py) | The game skeleton (Left and Right work) |
 |  | Exercise | [`Game_Reference.py`](teacher/solutions/Game_Reference.py) | The full game |
 |  | Exercise | [`Checkpoint_B_Reference.py`](teacher/solutions/Checkpoint_B_Reference.py) | Checkpoint B question 3: Adi's squares, answers |
-|  | Lesson | [`lessons/L06-mission-game/slides-he.pdf`](lessons/L06-mission-game/slides-he.pdf) | Hebrew slide deck (15 slides, NotebookLM, patched) |
+|  | Lesson | [`lessons/L06-final-checkpoint/slides-he.pdf`](lessons/L06-final-checkpoint/slides-he.pdf) | Hebrew slide deck (15 slides, NotebookLM, patched) |
 
 ## Take-home pack
 

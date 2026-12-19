@@ -6,7 +6,7 @@ import turtle
 
 
 # Task 1: compound condition - move only with enough battery AND no obstacle
-def rover_move():
+def can_advance():
     battery = int(input("Battery: "))
     obstacle = input("Obstacle? yes/no: ")
     if battery >= 20 and obstacle == "no":
@@ -16,7 +16,7 @@ def rover_move():
 
 
 # Guided demo: the same decision with a nested if (shown by the teacher)
-def rover_move_nested():
+def can_advance_nested():
     battery = int(input("Battery: "))
     obstacle = input("Obstacle? yes/no: ")
     if battery >= 20:
@@ -131,8 +131,8 @@ def max_of_three():
         print("Largest:", c)
 
 
-# rover_move()
-# rover_move_nested()
+# can_advance()
+# can_advance_nested()
 # battery_color()
 # draw_shape()
 # ticket_price_nested()

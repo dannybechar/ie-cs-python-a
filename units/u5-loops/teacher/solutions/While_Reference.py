@@ -32,7 +32,7 @@ def sum_until_zero():
 
 
 # Task 3: how many trips before the battery drops below 20?
-def rover_trips():
+def battery_trips():
     battery = 100
     trips = 0
     while battery >= 20:
@@ -65,4 +65,4 @@ def digit_sum():
 # password()
 # sum_until_zero()
 # digit_sum()
-rover_trips()
+battery_trips()

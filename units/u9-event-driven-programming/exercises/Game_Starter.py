@@ -41,7 +41,7 @@ def move_right():
 # Step 1: write move_up() and move_down(), and connect them to the arrows
 # Step 2: write place_target(x, y) for a click on the screen
 # Step 3: write tick() - a 30-second timer that ends with Game over
-# Step 4: the rover must not move after the game is over
+# Step 4: the turtle must not move after the game is over
 
 
 turtle.shape("turtle")

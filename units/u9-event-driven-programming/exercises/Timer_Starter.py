@@ -1,4 +1,4 @@
-# Warm-up: the rover should move 5 steps every 50 milliseconds.
+# Warm-up: the turtle should move 5 steps every 50 milliseconds.
 # The program crashes with RecursionError. Why?
 import turtle
 

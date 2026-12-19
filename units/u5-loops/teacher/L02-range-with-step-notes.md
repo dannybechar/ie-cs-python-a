@@ -1,7 +1,7 @@
 # Unit 5.2 — Repetition and Loops
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: The Rover Draws in Steps — `range(start, stop, step)` and Turtle (Mission 12)
+### Topic: `range(start, stop, step)` and Turtle
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -69,7 +69,7 @@
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 12 |
+| 0–1 | Title: `range` with a step, and Turtle |
 | 1–5 | **Warm-up:** `for i in range(4): print(i + 10)` → predict |
 | 5–7 | Answer: 10, 11, 12, 13 (i is 0–3) |
 | 7–12 | `range(start, stop, step)`: `range(2, 11, 2)` → 2 4 6 8 10 + the table above |

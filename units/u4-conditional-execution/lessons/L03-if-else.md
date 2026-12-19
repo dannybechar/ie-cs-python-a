@@ -1,6 +1,6 @@
 # יחידה 4.3 – ביצוע מותנה
 
-כיתה ז׳ · Python A · **הרובר מחליט: if ו-if/else**
+כיתה ז׳ · Python A · **תנאי פשוט: if ו-if/else**
 
 **קוראים ← חוזים ← מריצים ← בודקים ← מתקנים**
 
@@ -38,7 +38,7 @@ print("Done")
 פתחו את `Decisions_Starter.py`. אל תריצו עדיין!
 
 ```python
-# Rover delivery: which branch runs?
+# Delivery discount: which branch runs?
 amount = 49
 
 if amount >= 50:

@@ -1,14 +1,14 @@
 # Unit 9.2 — Event-Driven Programming
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: Click the Rover — `onclick`, x and y, State between Clicks (Mission 27)
+### Topic: Click the Turtle — `onclick`, x and y, State between Clicks
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
 **Structure:** 45 min Knowledge + Guided Practice, then 45 min Lab  
 **Minutes (theory / practice):** 45 / 45  
 **Current tool:** Thonny  
-**Source of inspiration:** the teacher's draft `unit9_meeting2_turtle_click_final.pptx` (the listener warm-up, a click changes the color, clicking outside the rover, `stamp` on a click, the blue/orange toggle and its trace, the size toggle with `big = not big`, the code checklist kept; the two-turtle slide dropped, because the course uses one turtle in the main flow; `+=` shown only as recognition; the lab challenge is a module-to-object-style translation)  
+**Source of inspiration:** the teacher's draft `unit9_meeting2_turtle_click_final.pptx` (the listener warm-up, a click changes the color, clicking outside the turtle, `stamp` on a click, the blue/orange toggle and its trace, the size toggle with `big = not big`, the code checklist kept; the two-turtle slide dropped, because the course uses one turtle in the main flow; `+=` shown only as recognition; the lab challenge is a module-to-object-style translation)  
 **Tool-dependence rule:** Keep lesson content IDE-neutral. Any tool-specific instruction must be isolated and labeled **Tool Note – Thonny**.
 
 ---
@@ -18,7 +18,7 @@
 | Meeting | Focus | Theory / practice minutes |
 |---|---|---|
 | 9.1 | why event-driven: event → listener → response; the event loop; first click | 45 / 45 |
-| **9.2 (this)** | **clicking the rover: `turtle.onclick`, x and y, state kept between clicks** | 45 / 45 |
+| **9.2 (this)** | **clicking the turtle: `turtle.onclick`, x and y, state kept between clicks** | 45 / 45 |
 | 9.3 | clicking the screen: `turtle.onscreenclick`, `goto`, stamps, a click counter | 0 / 90 |
 | 9.4 | keyboard: `turtle.listen`, `turtle.onkey`, four directions, borders | 45 / 45 |
 | 9.5 | animation with a timer: `turtle.ontimer`, speed, bounce, stop and start | 45 / 45 |
@@ -40,14 +40,14 @@ Official topic and minutes: "mouse click events" — 45 theory + 45 practice.
 
 ## 3. Lesson Goal
 
-**`turtle.onclick` responds only to a click on the rover; a variable that must survive between clicks lives outside the function and is changed with `global`.**
+**`turtle.onclick` responds only to a click on the turtle; a variable that must survive between clicks lives outside the function and is changed with `global`.**
 
 ---
 
 ## 4. Core Mental Models
 
 - **The signature:** a click response always has `(x, y)`, even if it does not use them.
-- **Only the rover:** a click on an empty part of the window does nothing (that is 9.3).
+- **Only the turtle:** a click on an empty part of the window does nothing (that is 9.3).
 - **State:** `current`, `big` or a counter is kept outside the function; the response reads and changes it with `global` (Unit 8.4).
 - **`big = not big`** flips a Boolean (`not` is taught in Unit 4).
 - **Even or odd click:** `count % 2 == 0` (the `%` of Unit 3).
@@ -60,12 +60,12 @@ Official topic and minutes: "mouse click events" — 45 theory + 45 practice.
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 27 |
+| 0–1 | Title: Click the Turtle |
 | 1–4 | **Warm-up:** which line registers the listener, and which keeps the window listening? |
 | 4–6 | Answer: `turtle.onclick(...)` registers; `turtle.done()` keeps listening |
 | 6–13 | A click changes the color: `change_color(x, y)` |
-| 13–17 | **Try it:** click the rover, then an empty spot — what happens? |
-| 17–19 | Answer: only a click on the rover is caught |
+| 13–17 | **Try it:** click the turtle, then an empty spot — what happens? |
+| 17–19 | Answer: only a click on the turtle is caught |
 | 19–25 | Using x and y: print them, `stamp()` |
 | 25–32 | State between clicks: `current = "blue"`, `global current`, toggle |
 | 32–36 | **Trace:** three clicks from `blue` |
@@ -82,7 +82,7 @@ Starter: [`TurtleClick_Starter.py`](../exercises/TurtleClick_Starter.py). Refere
 ## 45–51 — Warm-up: an error at the click
 
 ```python
-# Warm-up: click the rover. It should turn red. Why is there an error?
+# Warm-up: click the turtle. It should turn red. Why is there an error?
 import turtle
 
 
@@ -144,7 +144,7 @@ Save As `G7_U9_M2_TurtleClick_<Name>.py`.
 
 ## 85–90 — Exit check
 
-1. What does `turtle.onclick` respond to? (a click on the rover)
+1. What does `turtle.onclick` respond to? (a click on the turtle)
 2. Why does the response get x and y? (the click event sends its coordinates)
 3. When is `global` needed? (to change an outside variable inside the response)
 
@@ -154,7 +154,7 @@ Save As `G7_U9_M2_TurtleClick_<Name>.py`.
 
 | Misconception | Correction |
 |---|---|
-| A click anywhere triggers `turtle.onclick` | Only a click on the rover |
+| A click anywhere triggers `turtle.onclick` | Only a click on the turtle |
 | The toggle variable can live inside the function | It would start again at every click |
 | Without `(x, y)` the function still works | Python sends two values: `TypeError` |
 | `player.onclick(f)` and `wn.onclick(f)` do the same | The character catches only a click on it; the screen (`wn`) catches a click anywhere (9.3) |

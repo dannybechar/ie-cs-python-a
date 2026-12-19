@@ -1,4 +1,4 @@
-# Rover delivery: which branch runs?
+# Delivery discount: which branch runs?
 amount = 49
 
 if amount >= 50:

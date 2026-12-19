@@ -60,7 +60,7 @@ print("Negative:", negative_count)
 
 כתבו פונקציה בשם `count_digits()` שקולטת טקסט וסופרת כמה ספרות יש בו. השתמשו ב-`for char in text` וב-`char.isnumeric()` מיחידה 6.
 
-בדקו עם `rover-42`.
+בדקו עם `item-42`.
 
 ## 5. מתעדים ושומרים
 

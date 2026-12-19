@@ -1,7 +1,7 @@
 # Unit 5.1 — Repetition and Loops
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: The Rover Repeats — Why Loops, `for` and `range` (Mission 11)
+### Topic: Why Loops — `for` and `range`
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -79,7 +79,7 @@ Official topics and minutes used: "why repetition" (45 theory) + 45 practice of 
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 11 |
+| 0–1 | Title: why loops — `for` and `range` |
 | 1–6 | **Warm-up:** print `Hello` five times — two ways. Which is easier to change to 100? |
 | 6–10 | Answer: five `print` lines vs `for i in range(5): print("Hello")`. Pseudo-code: "חזור 5 פעמים: הדפס Hello" |
 | 10–15 | Structure: `for i in range(4): print("Round", i)` then `print("Finished")` → `Round 0` … `Round 3`, `Finished` |

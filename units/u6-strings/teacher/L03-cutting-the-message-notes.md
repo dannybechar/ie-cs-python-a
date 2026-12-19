@@ -1,7 +1,7 @@
 # Unit 6.3 — Strings
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: Cutting the Message — Slicing (Mission 17)
+### Topic: Cutting the Message — Slicing
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -69,7 +69,7 @@ The ministry "hidden word from indexes" class game (deck #5) and the 15.2 slicin
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 17 |
+| 0–1 | Title: cutting the message, slicing |
 | 1–5 | **Warm-up:** `word = "computer"` — what is the difference between `word[2]` and `word[2:5]`? |
 | 5–7 | Answer: `m` (one character) vs `mpu` (a new string) |
 | 7–14 | `text[start:end:step]`; the `computer` table: `[0:3]` com, `[3:6]` put, `[1:7:2]` opt |
@@ -115,7 +115,7 @@ Read a word; print it without its first and last character (`word[1:-1]`). Test 
 
 ## 76–82 — Task 5 (optional): `palindrome()`
 
-Read a word; compare it with `word[::-1]`. Tests: `level` → `Palindrome`, `rover` → `Not palindrome`. This is the first task to drop when time is short; the minutes then go to Tasks 2–4.
+Read a word; compare it with `word[::-1]`. Tests: `level` → `Palindrome`, `piano` → `Not palindrome`. This is the first task to drop when time is short; the minutes then go to Tasks 2–4.
 
 ## 82–85 — Document and save
 
@@ -149,5 +149,5 @@ Save As `G7_U6_M3_Slicing_<Name>.py`.
 - Slice predictions and the trace table
 - Task 1 fix explained with "end is not included"
 - `trim()` and `ends()` with negative bounds
-- `palindrome()` (optional) tested with `level` and `rover`
+- `palindrome()` (optional) tested with `level` and `piano`
 - Exit check

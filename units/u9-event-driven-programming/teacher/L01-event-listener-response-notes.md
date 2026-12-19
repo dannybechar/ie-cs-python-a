@@ -1,7 +1,7 @@
 # Unit 9.1 — Event-Driven Programming
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: The Rover Waits for Orders — Event, Listener, Response (Mission 26)
+### Topic: Event, Listener, Response
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -18,7 +18,7 @@
 | Meeting | Focus | Theory / practice minutes |
 |---|---|---|
 | **9.1 (this)** | **why event-driven: event → listener → response; the event loop; first click** | 45 / 45 |
-| 9.2 | clicking the rover: `turtle.onclick`, x and y, state kept between clicks | 45 / 45 |
+| 9.2 | clicking the turtle: `turtle.onclick`, x and y, state kept between clicks | 45 / 45 |
 | 9.3 | clicking the screen: `turtle.onscreenclick`, `goto`, stamps, a click counter | 0 / 90 |
 | 9.4 | keyboard: `turtle.listen`, `turtle.onkey`, four directions, borders | 45 / 45 |
 | 9.5 | animation with a timer: `turtle.ontimer`, speed, bounce, stop and start | 45 / 45 |
@@ -60,7 +60,7 @@ def say_hello(x, y):         # the response function
 
 
 turtle.shape("turtle")
-turtle.onclick(say_hello)    # the listener: "when the rover is clicked, run say_hello"
+turtle.onclick(say_hello)    # the listener: "when the turtle is clicked, run say_hello"
 turtle.done()                # the event loop: keep the window open and listening (same as turtle.mainloop())
 ```
 
@@ -76,7 +76,7 @@ turtle.done()                # the event loop: keep the window open and listenin
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 26 |
+| 0–1 | Title: Event, Listener, Response |
 | 1–5 | **Warm-up:** list events in a game you know: a click, a key, time passing, a touch |
 | 5–7 | Answer: an event happens while the program runs; the program waits for it and responds |
 | 7–13 | Sequential program (`print`, `input`, `print`) vs a game — who decides the order? |
@@ -119,7 +119,7 @@ Print `Clicked` and the two coordinates.
 
 ## 61–71 — Task 2: `turn_and_move(x, y)`
 
-Every click on the rover: `right(90)`, `forward(50)`. After four clicks it is back where it started.
+Every click on the turtle: `right(90)`, `forward(50)`. After four clicks it is back where it started.
 
 ## 71–82 — Task 3 (challenge): `count_click(x, y)`
 

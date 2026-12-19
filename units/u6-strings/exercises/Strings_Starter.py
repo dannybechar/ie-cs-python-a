@@ -1,3 +1,3 @@
 # Warm-up: this should print the last letter. Why does it crash?
-word = "rover"
+word = "piano"
 print(word[len(word)])

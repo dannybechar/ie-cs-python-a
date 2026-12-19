@@ -1,7 +1,7 @@
 # Unit 4.3 — Conditional Execution
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: The Rover Decides: `if` and `if/else` (Mission 9)
+### Topic: `if` and `if/else` — the Simple Condition (תנאי פשוט)
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -73,7 +73,7 @@ Core workflow: **Read → Predict → Run → Check → Fix**
 ## 5. Core Mental Models
 
 ### The fork in the road
-The condition is the question from M1. `True` → the rover takes the `if` road. `False` → it takes the `else` road (or skips, if there is no `else`). Then both roads meet again.
+The condition is the question from M1. `True` → the program takes the `if` road. `False` → it takes the `else` road (or skips, if there is no `else`). Then both roads meet again.
 
 ### Indentation is the fence
 The indented lines under `if:` are **inside** the fence. The first unindented line is outside and always runs.
@@ -104,7 +104,7 @@ Students do not learn `:=`; tell them to read the "Maybe you meant `==`" part.
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 9, the rover decides |
+| 0–1 | Title: `if` / `if/else` — the simple condition |
 | 1–6 | **Warm-up (predict):** `is_teen = age >= 12 and age <= 18` for age 11, 12, 18, 19 → `False`, `True`, `True`, `False`. Boundaries are included because of `>=` / `<=` |
 | 6–11 | `if` structure: condition, colon, indented body; `print("Program finished")` is outside and always runs |
 | 11–15 | **Predict:** `temperature = 18`, `if temperature > 25:` → only `Current temperature: 18`. A false condition skips the body |
@@ -135,7 +135,7 @@ Times below are the Phase 5 plan: 5 + 8 + 8 + 8 + 5 + 5 + 2 + 4 = 45.
 ## 45–50 — Warm-up: delivery trace (question only, then run)
 
 ```python
-# Rover delivery: which branch runs?
+# Delivery discount: which branch runs?
 amount = 49
 
 if amount >= 50:

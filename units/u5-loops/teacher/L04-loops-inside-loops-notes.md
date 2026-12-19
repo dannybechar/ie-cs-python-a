@@ -1,7 +1,7 @@
 # Unit 5.4 — Repetition and Loops
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: Loops Inside Loops — Nesting, Rolling Execution and the Unit Checkpoint (Mission 14)
+### Topic: Loops Inside Loops — Nesting, Rolling Execution and the Unit Checkpoint
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -67,7 +67,7 @@ No `break`, no nesting deeper than two loops, no `backward` / `goto`. `+=` and `
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 14 |
+| 0–1 | Title: loops inside loops |
 | 1–4 | **Warm-up:** `count = 4`, `while count > 0: print(count); count = count - 2` |
 | 4–6 | Answer: 4, 2 — then `count` is 0, the condition is `False` |
 | 6–11 | Loop in a loop: `row` / `column` with `range(2)` each → `0 0`, `0 1`, `1 0`, `1 1` (trace table) |

@@ -1,4 +1,4 @@
-# Warm-up: the rover should jump to the click without drawing a line. Fix it.
+# Warm-up: the turtle should jump to the click without drawing a line. Fix it.
 import turtle
 
 

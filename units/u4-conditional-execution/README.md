@@ -26,8 +26,8 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 |---|---|---|---|
 | 1 (meeting 1) | **Unit 4.1 — Conditional Execution** · Boolean Expressions: Comparisons<br>[md](lessons/L01-comparisons.md) · [html](lessons/L01-comparisons.html) · [slides PDF](lessons/L01-comparisons/slides-he.pdf) (shared with 4.2) | 45 / 45 | Run-of-show approved; this lesson-number split not yet teacher-reviewed |
 | 2 (meeting 1) | **Unit 4.2 — Conditional Execution** · Boolean Expressions: Connectives (`and`/`or`/`not`)<br>[md](lessons/L02-connectives.md) · [html](lessons/L02-connectives.html) · [slides PDF](lessons/L01-comparisons/slides-he.pdf) (shared with 4.1) | taught within the same 45 / 45 as 4.1 | Run-of-show approved; this lesson-number split not yet teacher-reviewed |
-| 3 (meeting 2) | **Unit 4.3 — Conditional Execution** · The Rover Decides: `if` and `if/else`<br>[md](lessons/L03-the-rover-decides.md) · [html](lessons/L03-the-rover-decides.html) · [slides PDF](lessons/L03-the-rover-decides/slides-he.pdf) | 45 / 45 | Approved by the teacher |
-| 4 (meeting 3) | **Unit 4.4 — Conditional Execution** · The Rover at the Junction — Compound Conditions, Nesting, the Rolling Condition and Turtle<br>[md](lessons/L04-the-rover-at-the-junction.md) · [html](lessons/L04-the-rover-at-the-junction.html) · [slides PDF](lessons/L04-the-rover-at-the-junction/slides-he.pdf) | 0 / 90 | Approved by the teacher |
+| 3 (meeting 2) | **Unit 4.3 — Conditional Execution** · `if` and `if/else` — the Simple Condition<br>[md](lessons/L03-if-else.md) · [html](lessons/L03-if-else.html) · [slides PDF](lessons/L03-if-else/slides-he.pdf) | 45 / 45 | Approved by the teacher |
+| 4 (meeting 3) | **Unit 4.4 — Conditional Execution** · Compound Conditions, Nesting, the Rolling Condition and Turtle<br>[md](lessons/L04-compound-conditions.md) · [html](lessons/L04-compound-conditions.html) · [slides PDF](lessons/L04-compound-conditions/slides-he.pdf) | 0 / 90 | Approved by the teacher |
 
 The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-decks/`](../../tools/lesson-decks/README.md); they have not been reviewed by the teacher. GitHub shows `.html` as source: open a downloaded copy in a browser.
 
@@ -37,8 +37,8 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 |---|---|
 | [`teacher/L01-comparisons-notes.md`](teacher/L01-comparisons-notes.md) | Lesson notes: minute-by-minute plan — covers both 4.1 and 4.2 (one meeting) |
 | [`teacher/L02-connectives-notes.md`](teacher/L02-connectives-notes.md) | Thin stub pointing into `L01-comparisons-notes.md` for the 4.2-relevant sections; not yet its own full plan |
-| [`teacher/L03-the-rover-decides-notes.md`](teacher/L03-the-rover-decides-notes.md) | Lesson notes: minute-by-minute plan |
-| [`teacher/L04-the-rover-at-the-junction-notes.md`](teacher/L04-the-rover-at-the-junction-notes.md) | Lesson notes: minute-by-minute plan |
+| [`teacher/L03-if-else-notes.md`](teacher/L03-if-else-notes.md) | Lesson notes: minute-by-minute plan |
+| [`teacher/L04-compound-conditions-notes.md`](teacher/L04-compound-conditions-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L01-comparisons-lab-key-he.md`](teacher/L01-comparisons-lab-key-he.md) | Answer key and scoring for the 4.1 lab worksheet |
 | [`teacher/L02-connectives-lab-key-he.md`](teacher/L02-connectives-lab-key-he.md) | Answer key and scoring for the 4.2 lab worksheet |
 | [`teacher/solutions/`](teacher/solutions) | 5 reference solutions (`*_Reference.py` and extras) |
@@ -69,16 +69,16 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 |  | Lesson | [`lessons/L01-comparisons/slides-he.pdf`](lessons/L01-comparisons/slides-he.pdf) | Hebrew slide deck (23 slides, NotebookLM, patched); shared, not yet split between 4.1/4.2 |
 |  | Lesson | [`lessons/L01-comparisons/slides-draft-he.html`](lessons/L01-comparisons/slides-draft-he.html) (4.1) · [`lessons/L02-connectives/slides-draft-he.html`](lessons/L02-connectives/slides-draft-he.html) (4.2) | Draft presentation-style slide decks, animated, ministry-named; not yet teacher-reviewed |
 |  | Assessment | [`assessment/L01-comparisons-lab-he.docx`](assessment/L01-comparisons-lab-he.docx) (4.1, six questions) · [`assessment/L02-connectives-lab-he.docx`](assessment/L02-connectives-lab-he.docx) (4.2, five questions) | No printed time budget (at least 45 min of active work each, hand-in at the teacher's discretion) and no printed points (scoring is teacher-internal, in the key), plain A4 lab worksheets (Word `.docx`, no page-count requirement; no boxes/tables/ruled lines — only the headline and name/date fields are formatted; every title is pure Hebrew for correct right-to-left rendering); each question a Hebrew word-problem the student writes, runs and tests on the lab computer, then writes in the blank space below it — no debug/fix-the-code tasks; keys: [`teacher/L01-comparisons-lab-key-he.md`](teacher/L01-comparisons-lab-key-he.md) · [`teacher/L02-connectives-lab-key-he.md`](teacher/L02-connectives-lab-key-he.md) |
-| **4.3** The Rover Decides (if and if/else, digits with `//` and `%`, max of two) | Lesson | [`teacher/L03-the-rover-decides-notes.md`](teacher/L03-the-rover-decides-notes.md) | Lesson plan |
-|  | Exercise | [`lessons/L03-the-rover-decides.md`](lessons/L03-the-rover-decides.md) | Hebrew lab brief |
+| **4.3** `if` and `if/else`, digits with `//` and `%`, max of two | Lesson | [`teacher/L03-if-else-notes.md`](teacher/L03-if-else-notes.md) | Lesson plan |
+|  | Exercise | [`lessons/L03-if-else.md`](lessons/L03-if-else.md) | Hebrew lab brief |
 |  | Exercise | [`Decisions_Starter.py`](exercises/Decisions_Starter.py) | Delivery trace warm-up |
 |  | Exercise | [`ScoreBug_Starter.py`](exercises/ScoreBug_Starter.py) | Program with three kinds of bugs to fix one at a time |
 |  | Exercise | [`Decisions_Reference.py`](teacher/solutions/Decisions_Reference.py) | Solutions, one function per task |
 |  | Exercise | [`ScoreBug_Reference.py`](teacher/solutions/ScoreBug_Reference.py) | The fixed ScoreBug program (pairs with `ScoreBug_Starter.py`) |
-|  | Lesson | [`lessons/L03-the-rover-decides/slides-he.pdf`](lessons/L03-the-rover-decides/slides-he.pdf) | Hebrew slide deck (25 slides, NotebookLM, patched) |
-| **4.4** The Rover at the Junction (compound, nested and rolling `elif` conditions, Turtle) | Lesson | [`teacher/L04-the-rover-at-the-junction-notes.md`](teacher/L04-the-rover-at-the-junction-notes.md) | Lesson plan, including the checkpoint |
-|  | Exercise | [`lessons/L04-the-rover-at-the-junction.md`](lessons/L04-the-rover-at-the-junction.md) | Hebrew lab brief |
+|  | Lesson | [`lessons/L03-if-else/slides-he.pdf`](lessons/L03-if-else/slides-he.pdf) | Hebrew slide deck (25 slides, NotebookLM, patched) |
+| **4.4** Compound, nested and rolling `elif` conditions, Turtle | Lesson | [`teacher/L04-compound-conditions-notes.md`](teacher/L04-compound-conditions-notes.md) | Lesson plan, including the checkpoint |
+|  | Exercise | [`lessons/L04-compound-conditions.md`](lessons/L04-compound-conditions.md) | Hebrew lab brief |
 |  | Exercise | [`Shapes_Starter.py`](exercises/Shapes_Starter.py) | Draws both shapes; students add the conditions |
 |  | Exercise | [`Shapes_Reference.py`](teacher/solutions/Shapes_Reference.py) | The completed `Shapes_Starter.py` (pairs with it) |
 |  | Exercise | [`Conditions_Reference.py`](teacher/solutions/Conditions_Reference.py) | Solutions to all 4.4 tasks, one function per task |
-|  | Lesson | [`lessons/L04-the-rover-at-the-junction/slides-he.pdf`](lessons/L04-the-rover-at-the-junction/slides-he.pdf) | Hebrew slide deck (16 slides, NotebookLM, patched) |
+|  | Lesson | [`lessons/L04-compound-conditions/slides-he.pdf`](lessons/L04-compound-conditions/slides-he.pdf) | Hebrew slide deck (16 slides, NotebookLM, patched) |

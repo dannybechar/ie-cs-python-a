@@ -1,7 +1,7 @@
 # Unit 7.3 — Algorithmic Problems
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: Roll the Dice — Random Numbers, Simulations and the Unit Checkpoint (Mission 21)
+### Topic: Roll the Dice — Random Numbers, Simulations and the Unit Checkpoint
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -63,7 +63,7 @@ No `choice` or `seed` (not on the formula sheet); no `goto` (the random walk tur
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 21 |
+| 0–1 | Title: roll the dice |
 | 1–5 | **Warm-up:** `random.randint(1, 6)` — can we know what will be printed? What can we know? |
 | 5–7 | Answer: not the exact number; always a whole number from 1 to 6, 6 included |
 | 7–17 | `import random`; the table: `randint(1, 6)` dice, `randint(0, 1)` coin (short), `randint(10, 20)`; then **`randrange(1, 7)`** (7 excluded, like `range`) and **`random.random()`** (0 up to, not including, 1); the upper bound of `randint` is included |
@@ -73,7 +73,7 @@ No `choice` or `seed` (not on the formula sheet); no `goto` (the random walk tur
 | 29–36 | Guessing game: `while guess != secret`, hints, an attempts counter (5.3 + 7.1). Variant: only 3 attempts with `for i in range(3)` |
 | 36–41 | Simulation: 100 rolls, count the sixes |
 | 41–44 | **Predict:** what can we say about the simulation's output? Answer: a whole number from 0 to 100; it changes between runs |
-| 44–45 | Lab missions |
+| 44–45 | Lab tasks |
 
 ### Minute plan (sums to 90)
 
@@ -86,7 +86,7 @@ No `choice` or `seed` (not on the formula sheet); no `goto` (the random walk tur
 | Guessing game | 7 | 36 |
 | Simulation | 5 | 41 |
 | Prediction + answer | 3 | 44 |
-| Lab missions | 1 | 45 |
+| Lab tasks | 1 | 45 |
 | Task 1: `random_walk()` | 12 | 57 |
 | Checkpoint A (practical) | 16 | 73 |
 | Checkpoint B (theory) | 8 | 81 |

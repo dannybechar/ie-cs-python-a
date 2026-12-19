@@ -36,7 +36,7 @@ button:hover{border-color:var(--accent)}#pos{min-width:5em;text-align:center;col
 <main>
 <section class="slide">
 <h1>יחידה 4.4 – ביצוע מותנה</h1>
-<p>כיתה ז׳ · Python A · <strong>הרובר בצומת: תנאים מורכבים, קינון ו-Turtle</strong></p>
+<p>כיתה ז׳ · Python A · <strong>תנאי מורכב, קינון, תנאי מתגלגל ו-Turtle</strong></p>
 <p><strong>קוראים ← חוזים ← מריצים ← בודקים ← מתקנים</strong></p>
 <div class="alert important">
 <p><span class="t">IMPORTANT</span></p>
@@ -78,10 +78,10 @@ else:
 </div>
 </section>
 <section class="slide">
-<h2>1. משימה 1: האם הרובר זז?</h2>
+<h2>1. משימה 1: מתי מותר להתקדם?</h2>
 <div dir="rtl">
-<p>כתבו פונקציה (בבחינה: פעולה) בשם <code>rover_move()</code> שקולטת <code>battery</code> (מספר) ו-<code>obstacle</code> (<code>yes</code> או <code>no</code>). היא מדפיסה <code>Move forward</code> רק אם הסוללה לפחות 20 <strong>וגם</strong> אין מכשול. אחרת היא מדפיסה <code>Stop</code>.</p>
-<p>סיימתם מוקדם? כתבו גם <code>rover_move_nested()</code> שמחליטה אותו דבר עם <code>if</code> מקונן.</p>
+<p>כתבו פונקציה (בבחינה: פעולה) בשם <code>can_advance()</code> שקולטת <code>battery</code> (מספר) ו-<code>obstacle</code> (<code>yes</code> או <code>no</code>). היא מדפיסה <code>Move forward</code> רק אם הסוללה לפחות 20 <strong>וגם</strong> אין מכשול. אחרת היא מדפיסה <code>Stop</code>.</p>
+<p>סיימתם מוקדם? כתבו גם <code>can_advance_nested()</code> שמחליטה אותו דבר עם <code>if</code> מקונן.</p>
 </div>
 <div dir="rtl">
 <table>
@@ -118,7 +118,7 @@ else:
 </div>
 </section>
 <section class="slide">
-<h2>2. משימה 2: הרובר מצייר לפי בחירה</h2>
+<h2>2. משימה 2: ציור לפי בחירה</h2>
 <p>פתחו את <code>Shapes_Starter.py</code>. התוכנית מציירת גם ריבוע וגם משולש. הוסיפו תנאים והזחה:</p>
 <div dir="rtl">
 <ol>

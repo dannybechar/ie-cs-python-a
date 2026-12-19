@@ -1,6 +1,6 @@
 # יחידה 6.1 – מחרוזות
 
-כיתה ז׳ · Python A · **הודעה מהרובר: מחרוזות, אורך ואינדקסים**
+כיתה ז׳ · Python A · **מחרוזות: אורך ואינדקסים**
 
 **קוראים ← חוזים ← מריצים ← בודקים ← מתקנים**
 
@@ -39,7 +39,7 @@ print(word[-1])
 
 ```python
 # Warm-up: this should print the last letter. Why does it crash?
-word = "rover"
+word = "piano"
 print(word[len(word)])
 ```
 

@@ -1,7 +1,7 @@
 # Unit 5.3 — Repetition and Loops
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: Until the Job Is Done — the `while` Loop (Mission 13)
+### Topic: Until the Job Is Done — the `while` Loop
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -77,7 +77,7 @@ print("Finished")
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 13 |
+| 0–1 | Title: the `while` loop — until the job is done |
 | 1–4 | **Warm-up:** write a `for` that prints 3, 6, 9, 12 |
 | 4–6 | Answer: `range(3, 15, 3)` |
 | 6–12 | Pseudo-code "כל עוד … בצע" and the `while` structure (above) |
@@ -120,9 +120,9 @@ Ask `Password: ` again and again until the user types `python`; wrong tries prin
 
 Read numbers until 0 and print `Total: …`. Test 5, 8, −3, 0 → `Total: 10`. Test 0 alone → `Total: 0` (the loop never runs — a valid case to test).
 
-## 69–75 — Task 3: `rover_trips()`
+## 69–75 — Task 3: `battery_trips()`
 
-The battery starts at 100; every trip uses 15; the rover travels while the battery is at least 20. Print each trip and the total:
+The battery starts at 100; every trip uses 15; the trips continue while the battery is at least 20. Print each trip and the total:
 
 | Trip | Battery after |
 |---|---|

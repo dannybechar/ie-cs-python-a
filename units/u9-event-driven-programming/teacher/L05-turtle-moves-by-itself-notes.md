@@ -1,7 +1,7 @@
 # Unit 9.5 — Event-Driven Programming
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: The Rover Moves by Itself — Animation with a Timer (Mission 30)
+### Topic: The Turtle Moves by Itself — Animation with a Timer
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -18,7 +18,7 @@
 | Meeting | Focus | Theory / practice minutes |
 |---|---|---|
 | 9.1 | why event-driven: event → listener → response; the event loop; first click | 45 / 45 |
-| 9.2 | clicking the rover: `turtle.onclick`, x and y, state kept between clicks | 45 / 45 |
+| 9.2 | clicking the turtle: `turtle.onclick`, x and y, state kept between clicks | 45 / 45 |
 | 9.3 | clicking the screen: `turtle.onscreenclick`, `goto`, stamps, a click counter | 0 / 90 |
 | 9.4 | keyboard: `turtle.listen`, `turtle.onkey`, four directions, borders | 45 / 45 |
 | **9.5 (this)** | **animation with a timer: `turtle.ontimer`, speed, bounce, stop and start** | 45 / 45 |
@@ -71,7 +71,7 @@ turtle.done()
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 30 |
+| 0–1 | Title: The Turtle Moves by Itself |
 | 1–5 | **Warm-up:** how do many small, fast changes look like motion? |
 | 5–7 | Answer: change a little, show it, wait, repeat |
 | 7–15 | The step function and `turtle.ontimer(animate, 50)`; the first call starts it |
@@ -93,7 +93,7 @@ Starter: [`Timer_Starter.py`](../exercises/Timer_Starter.py). Reference: [`Timer
 ## 45–52 — Warm-up: RecursionError
 
 ```python
-# Warm-up: the rover should move 5 steps every 50 milliseconds.
+# Warm-up: the turtle should move 5 steps every 50 milliseconds.
 # The program crashes with RecursionError. Why?
 import turtle
 
@@ -116,7 +116,7 @@ Move with `dx`; flip at −200 and 200.
 
 ## 66–80 — Task 2: stop and start
 
-Space → `stop()`; `s` → `start()`, which starts a new chain only if the animation is stopped (otherwise two chains would run and the rover would move twice as fast).
+Space → `stop()`; `s` → `start()`, which starts a new chain only if the animation is stopped (otherwise two chains would run and the turtle would move twice as fast).
 
 Take-home: the ministry's four true/false items about the pong code (20.4 task 2 part B, e.g. what `ball.dx *= -1` does — `*=` is read as `ball.dx = ball.dx * -1`); see `exercises/ExtraPractice_Unit9.md`.
 

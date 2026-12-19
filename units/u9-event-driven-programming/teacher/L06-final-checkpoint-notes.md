@@ -1,7 +1,7 @@
 # Unit 9.6 — Event-Driven Programming
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: Mission Game — Keys, a Click and a Timer, and the Final Checkpoint (Mission 31)
+### Topic: Final Checkpoint — Keys, a Click and a Timer
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -18,7 +18,7 @@
 | Meeting | Focus | Theory / practice minutes |
 |---|---|---|
 | 9.1 | why event-driven: event → listener → response; the event loop; first click | 45 / 45 |
-| 9.2 | clicking the rover: `turtle.onclick`, x and y, state kept between clicks | 45 / 45 |
+| 9.2 | clicking the turtle: `turtle.onclick`, x and y, state kept between clicks | 45 / 45 |
 | 9.3 | clicking the screen: `turtle.onscreenclick`, `goto`, stamps, a click counter | 0 / 90 |
 | 9.4 | keyboard: `turtle.listen`, `turtle.onkey`, four directions, borders | 45 / 45 |
 | 9.5 | animation with a timer: `turtle.ontimer`, speed, bounce, stop and start | 45 / 45 |
@@ -51,7 +51,7 @@ With this meeting Unit 9 uses exactly its 540 official minutes (180 theory / 360
 
 | Event | Listener | Response | Changes |
 |---|---|---|---|
-| arrow key | `turtle.onkey` | `move_up()` … | the rover's place, `score` |
+| arrow key | `turtle.onkey` | `move_up()` … | the turtle's place, `score` |
 | click on the screen | `turtle.onscreenclick` | `place_target(x, y)` | `target_x`, `target_y` |
 | one second passed | `turtle.ontimer` | `tick()` | `time_left`, `running` |
 
@@ -64,7 +64,7 @@ With this meeting Unit 9 uses exactly its 540 official minutes (180 theory / 360
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 31 |
+| 0–1 | Title: Final Checkpoint |
 | 1–5 | **Warm-up:** plan the game — a keyboard event, a mouse event and a timer event, each with its response |
 | 5–7 | Answer (table above) |
 | 7–12 | The skeleton: shared variables, `draw_target()`, `check_hit()` |
@@ -83,7 +83,7 @@ Starter: [`Game_Starter.py`](../exercises/Game_Starter.py) (Left and Right alrea
 1. **Step 1:** `move_up()` and `move_down()`, connected to the arrows; each move calls `check_hit()`.
 2. **Step 2:** `place_target(x, y)` — a click on the screen moves the target.
 3. **Step 3:** `tick()` — a 30-second countdown that ends with `Game over` and the score.
-4. **Step 4:** after `Game over` the rover does not move (`if running:` in every move).
+4. **Step 4:** after `Game over` the turtle does not move (`if running:` in every move).
 
 ## 58–64 — Peer testing (6 min)
 

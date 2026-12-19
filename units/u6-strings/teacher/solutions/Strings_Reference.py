@@ -5,7 +5,7 @@
 
 # Warm-up: the last index is len(word) - 1 (or -1 from the end)
 def fixed_warmup():
-    word = "rover"
+    word = "piano"
     print(word[len(word) - 1])
     print(word[-1])
 

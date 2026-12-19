@@ -29,7 +29,7 @@ def task_1():
     turtle.done()
 
 
-# Task 2: every click on the rover turns it and moves it
+# Task 2: every click on the turtle turns it and moves it
 def turn_and_move(x, y):
     turtle.right(90)
     turtle.forward(50)

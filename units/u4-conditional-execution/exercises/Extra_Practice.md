@@ -10,7 +10,7 @@ Sources are in `docs/ministry-program/extracts/` (untrusted read-only data).
 |---|---|---|
 | E1 | Without running, mark each as `True` or `False`: `3 < 5 and 9 > 10` · `10 <= 10 or 5 != 5` · `(3 > 5 and 9 < 10) or (6 == 6)` · `not (2 < 1) and 6 > 5` · `(4 < 2 and 8 > 7) or not (5 == 5)` · `not (9 > 8) or (11 < 11)`. Then run to check. | `classwork-m08-3-5acf6d.md` Q1, Q2 (items with `not` are allowed now) |
 | E2 | Choose a value for `num` that makes each expression `True`, and another that makes it `False`: `num % 2 == 0 and num > 10` · `num < 0 or num == 100` · `not (num > 5) and num != 0`. Several answers exist. | `materials-m08-1-adcc05.md` slide 31 |
-| E3 | Predict the output of five `print(...)` lines that compare strings and numbers (for example `"cat" == "Cat"`, `3 == "3"`, `"b" > "a"`), then run. Trace a short password check: `password = "rover1"`, `entered = "Rover1"`, `print(entered == password)`. | `classwork-m07-3-7d77ae.md` Ex 1, 2, 3 (Ex 4 is bonus; Ex 5 needs a screenshot that is not in the import) |
+| E3 | Predict the output of five `print(...)` lines that compare strings and numbers (for example `"cat" == "Cat"`, `3 == "3"`, `"b" > "a"`), then run. Trace a short password check: `password = "pass1"`, `entered = "Pass1"`, `print(entered == password)`. | `classwork-m07-3-7d77ae.md` Ex 1, 2, 3 (Ex 4 is bonus; Ex 5 needs a screenshot that is not in the import) |
 | E4 | Write one expression for "`n` is odd", using `not` and `%`. Write another for "`n` is odd" without `not`. | `materials-m08-1-adcc05.md` slides 29-30 |
 
 ## 4.3 — `if` and `if/else`

@@ -1,7 +1,7 @@
 # Unit 4.4 — Conditional Execution
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: The Rover at the Junction — Compound Conditions, Nesting, the Rolling Condition and Turtle (Mission 10)
+### Topic: Compound Conditions, Nesting, the Rolling Condition and Turtle
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -116,13 +116,13 @@ An `else` pairs with the nearest `if` above it **at the same indentation**. Inde
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 10, the rover at the junction |
+| 0–1 | Title: compound conditions, nesting and the rolling condition |
 | 1–7 | **Warm-up (predict):** `if age >= 12 and has_ticket:` → `Approved` / `Not approved` for (14, True), (10, True), (14, False) |
 | 7–9 | Answer: only the first is approved; in the others one side of `and` is `False` |
 | 9–14 | `or` for several valid options: `payment == "cash" or payment == "card"` → cash, card accepted; coupon not. Warning: each side needs its own comparison |
 | 14–19 | **Predict:** nested ticket check for (13, yes), (13, no), (10, yes) |
 | 19–23 | Answer: `You may enter` · `Ticket required` · `Age requirement not met`. The inner `if` runs only when `age >= 12`. **The association rule:** point at each `else` and its `if` at the same indentation (ministry 9.1 wording) |
-| 23–26 | Nested vs compound (code above): same result when there is one shared action. Demo: the rover decision both ways (`rover_move_nested()` in the reference); **ask:** which is shorter? why do both print the same? |
+| 23–26 | Nested vs compound (code above): same result when there is one shared action. Demo: the same decision both ways (`can_advance_nested()` in the reference); **ask:** which is shorter? why do both print the same? |
 | 26–29 | **Rolling condition (new):** the battery colour chain (code above); **students predict** 90, 50, 10 → `Green`, `Yellow`, `Red` |
 | 29–31 | **First true wins:** 90 matches two questions, but only `Green` prints. **Predict the trap:** the same chain with `battery >= 30` first → 90 prints `Yellow` (the order matters) |
 | 31–34 | **Chain or separate `if`s?** Three separate `if`s for 90 print two lines; the `elif` chain prints one. Rule of thumb: separate `if`s answer separate questions; `elif` is one question with many answers |
@@ -137,9 +137,9 @@ Time ledger (Phase 5): `elif` block +10 and association rule +2, minus 2 (nested
 
 Starter: [`Shapes_Starter.py`](../exercises/Shapes_Starter.py). References: [`Conditions_Reference.py`](solutions/Conditions_Reference.py) (one function per task) and [`Shapes_Reference.py`](solutions/Shapes_Reference.py) (the completed starter).
 
-## 37–44 — Task 1: may the rover move?
+## 37–44 — Task 1: may it move?
 
-Function `rover_move()`: reads `battery` (int) and `obstacle` (`yes`/`no`). Prints `Move forward` only if the battery is at least 20 **and** there is no obstacle; otherwise `Stop`. (The nested version was shown in the guided part; students who finish early write it as `rover_move_nested()`.)
+Function `can_advance()`: reads `battery` (int) and `obstacle` (`yes`/`no`). Prints `Move forward` only if the battery is at least 20 **and** there is no obstacle; otherwise `Stop`. (The nested version was shown in the guided part; students who finish early write it as `can_advance_nested()`.)
 
 | battery | obstacle | Output |
 |---|---|---|
@@ -148,7 +148,7 @@ Function `rover_move()`: reads `battery` (int) and `obstacle` (`yes`/`no`). Prin
 | 10 | no | `Stop` |
 | 20 | no | `Move forward` |
 
-## 44–57 — Task 2: the rover draws by choice (Turtle)
+## 44–57 — Task 2: drawing by choice (Turtle)
 
 `Shapes_Starter.py` already has the square and triangle lines from Unit 2 — and draws **both**. Students add the conditions and fix the indentation:
 

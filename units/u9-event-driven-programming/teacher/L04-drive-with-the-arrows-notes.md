@@ -1,7 +1,7 @@
 # Unit 9.4 — Event-Driven Programming
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: Drive with the Arrows — Keyboard Events (Mission 29)
+### Topic: Drive with the Arrows — Keyboard Events
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -18,7 +18,7 @@
 | Meeting | Focus | Theory / practice minutes |
 |---|---|---|
 | 9.1 | why event-driven: event → listener → response; the event loop; first click | 45 / 45 |
-| 9.2 | clicking the rover: `turtle.onclick`, x and y, state kept between clicks | 45 / 45 |
+| 9.2 | clicking the turtle: `turtle.onclick`, x and y, state kept between clicks | 45 / 45 |
 | 9.3 | clicking the screen: `turtle.onscreenclick`, `goto`, stamps, a click counter | 0 / 90 |
 | **9.4 (this)** | **keyboard: `turtle.listen`, `turtle.onkey`, four directions, borders** | 45 / 45 |
 | 9.5 | animation with a timer: `turtle.ontimer`, speed, bounce, stop and start | 45 / 45 |
@@ -58,7 +58,7 @@ Official topic and minutes: "keyboard events" — 45 theory + 45 of its 90 pract
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 29 |
+| 0–1 | Title: Drive with the Arrows |
 | 1–5 | **Warm-up:** `def up():` or `def up(x, y):` for a key? Why? |
 | 5–7 | Answer: `def up():` — a key sends no coordinates |
 | 7–15 | `turtle.listen()` and `turtle.onkey(up, "Up")` |

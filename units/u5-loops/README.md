@@ -24,8 +24,8 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 
 | # | Lesson (Hebrew lab brief as `.md`; HTML deck; slide PDF) | Level (theory / practice min) | Review status |
 |---|---|---|---|
-| 1 | **Unit 5.1 — Repetition and Loops** · The Rover Repeats — Why Loops, `for` and `range`<br>[md](lessons/L01-the-rover-repeats.md) · [html](lessons/L01-the-rover-repeats.html) · [slides PDF](lessons/L01-the-rover-repeats/slides-he.pdf) | 45 / 45 | Approved by the teacher |
-| 2 | **Unit 5.2 — Repetition and Loops** · The Rover Draws in Steps — `range(start, stop, step)` and Turtle<br>[md](lessons/L02-the-rover-draws-in-steps.md) · [html](lessons/L02-the-rover-draws-in-steps.html) · [slides PDF](lessons/L02-the-rover-draws-in-steps/slides-he.pdf) | 0 / 90 | Approved by the teacher |
+| 1 | **Unit 5.1 — Repetition and Loops** · Why Loops — `for` and `range`<br>[md](lessons/L01-for-loops.md) · [html](lessons/L01-for-loops.html) · [slides PDF](lessons/L01-for-loops/slides-he.pdf) | 45 / 45 | Approved by the teacher |
+| 2 | **Unit 5.2 — Repetition and Loops** · `range(start, stop, step)` and Turtle<br>[md](lessons/L02-range-with-step.md) · [html](lessons/L02-range-with-step.html) · [slides PDF](lessons/L02-range-with-step/slides-he.pdf) | 0 / 90 | Approved by the teacher |
 | 3 | **Unit 5.3 — Repetition and Loops** · Until the Job Is Done — the `while` Loop<br>[md](lessons/L03-until-the-job-is-done.md) · [html](lessons/L03-until-the-job-is-done.html) · [slides PDF](lessons/L03-until-the-job-is-done/slides-he.pdf) | 45 / 45 | Approved by the teacher |
 | 4 | **Unit 5.4 — Repetition and Loops** · Loops Inside Loops — Nesting, Rolling Execution and the Unit Checkpoint<br>[md](lessons/L04-loops-inside-loops.md) · [html](lessons/L04-loops-inside-loops.html) · [slides PDF](lessons/L04-loops-inside-loops/slides-he.pdf) | 0 / 90 | Approved by the teacher |
 
@@ -35,8 +35,8 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 
 | File | What it is |
 |---|---|
-| [`teacher/L01-the-rover-repeats-notes.md`](teacher/L01-the-rover-repeats-notes.md) | Lesson notes: minute-by-minute plan |
-| [`teacher/L02-the-rover-draws-in-steps-notes.md`](teacher/L02-the-rover-draws-in-steps-notes.md) | Lesson notes: minute-by-minute plan |
+| [`teacher/L01-for-loops-notes.md`](teacher/L01-for-loops-notes.md) | Lesson notes: minute-by-minute plan |
+| [`teacher/L02-range-with-step-notes.md`](teacher/L02-range-with-step-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L03-until-the-job-is-done-notes.md`](teacher/L03-until-the-job-is-done-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L04-loops-inside-loops-notes.md`](teacher/L04-loops-inside-loops-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/solutions/`](teacher/solutions) | 4 reference solutions (`*_Reference.py` and extras) |
@@ -57,16 +57,16 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 | Meeting | Type | File | What it is |
 |---|---|---|---|
 | **Unit** | Strategy | [`unit-strategy.md`](unit-strategy.md) | Official scope, topics, hours and the meeting breakdown |
-| **5.1** The Rover Repeats | Lesson | [`teacher/L01-the-rover-repeats-notes.md`](teacher/L01-the-rover-repeats-notes.md) | Lesson plan (includes `+=` as recognition) |
-|  | Exercise | [`lessons/L01-the-rover-repeats.md`](lessons/L01-the-rover-repeats.md) | Hebrew lab brief |
+| **5.1** Why Loops | Lesson | [`teacher/L01-for-loops-notes.md`](teacher/L01-for-loops-notes.md) | Lesson plan (includes `+=` as recognition) |
+|  | Exercise | [`lessons/L01-for-loops.md`](lessons/L01-for-loops.md) | Hebrew lab brief |
 |  | Exercise | [`Loops_Starter.py`](exercises/Loops_Starter.py) | Warm-up: `print` outside the loop |
 |  | Exercise | [`Loops_Reference.py`](teacher/solutions/Loops_Reference.py) | Solutions, one function per task, plus the `+=` form |
-|  | Lesson | [`lessons/L01-the-rover-repeats/slides-he.pdf`](lessons/L01-the-rover-repeats/slides-he.pdf) | Hebrew slide deck (20 slides, NotebookLM, patched) |
-| **5.2** The Rover Draws in Steps | Lesson | [`teacher/L02-the-rover-draws-in-steps-notes.md`](teacher/L02-the-rover-draws-in-steps-notes.md) | Lesson plan (includes the `end` block and `for` + `if %`) |
-|  | Exercise | [`lessons/L02-the-rover-draws-in-steps.md`](lessons/L02-the-rover-draws-in-steps.md) | Hebrew lab brief |
+|  | Lesson | [`lessons/L01-for-loops/slides-he.pdf`](lessons/L01-for-loops/slides-he.pdf) | Hebrew slide deck (20 slides, NotebookLM, patched) |
+| **5.2** `range` with a Step | Lesson | [`teacher/L02-range-with-step-notes.md`](teacher/L02-range-with-step-notes.md) | Lesson plan (includes the `end` block and `for` + `if %`) |
+|  | Exercise | [`lessons/L02-range-with-step.md`](lessons/L02-range-with-step.md) | Hebrew lab brief |
 |  | Exercise | [`Ranges_Starter.py`](exercises/Ranges_Starter.py) | Task 1: a `range` boundary bug |
 |  | Exercise | [`Ranges_Reference.py`](teacher/solutions/Ranges_Reference.py) | Solutions, one function per task, plus `end`, multiples, 7-boom, one-line countdown |
-|  | Lesson | [`lessons/L02-the-rover-draws-in-steps/slides-he.pdf`](lessons/L02-the-rover-draws-in-steps/slides-he.pdf) | Hebrew slide deck (17 slides, NotebookLM, patched) |
+|  | Lesson | [`lessons/L02-range-with-step/slides-he.pdf`](lessons/L02-range-with-step/slides-he.pdf) | Hebrew slide deck (17 slides, NotebookLM, patched) |
 | **5.3** Until the Job Is Done | Lesson | [`teacher/L03-until-the-job-is-done-notes.md`](teacher/L03-until-the-job-is-done-notes.md) | Lesson plan (includes the finite/endless drill and `digit_sum()`) |
 |  | Exercise | [`lessons/L03-until-the-job-is-done.md`](lessons/L03-until-the-job-is-done.md) | Hebrew lab brief |
 |  | Exercise | [`While_Starter.py`](exercises/While_Starter.py) | Warm-up: a loop with no update |

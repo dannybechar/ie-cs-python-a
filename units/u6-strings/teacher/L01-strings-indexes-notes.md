@@ -1,7 +1,7 @@
 # Unit 6.1 — Strings
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: The Rover's Message — Strings, `len` and Indexes (Mission 15)
+### Topic: Strings — `len` and Indexes
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -79,7 +79,7 @@ Operators (6.2), slicing (6.3) and string operations (6.4) come later. The minis
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 15 |
+| 0–1 | Title: strings, `len` and indexes |
 | 1–5 | **Warm-up:** which are strings — `25`, `"25"`, `"Python"`, `""`? |
 | 5–7 | Answer: `"25"`, `"Python"` and `""` are `str`; `25` is `int` |
 | 7–13 | The `str` type: `city = "Haifa"`, `print(type(city))` → `<class 'str'>`; `"I'm learning Python"` |
@@ -103,11 +103,11 @@ Starter: [`Strings_Starter.py`](../exercises/Strings_Starter.py). Reference: [`S
 
 ```python
 # Warm-up: this should print the last letter. Why does it crash?
-word = "rover"
+word = "piano"
 print(word[len(word)])
 ```
 
-Predict, run → `IndexError: string index out of range`. `len(word)` is 5, but the last index is 4. Fix: `word[len(word) - 1]` → `r`.
+Predict, run → `IndexError: string index out of range`. `len(word)` is 5, but the last index is 4. Fix: `word[len(word) - 1]` → `o`.
 
 ## 52–60 — Task 1: `initials()`
 

@@ -1,4 +1,4 @@
-# Task 2: the rover draws the shape the user chooses
+# Task 2: draw the shape the user chooses
 import turtle
 
 

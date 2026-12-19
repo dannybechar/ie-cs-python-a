@@ -5,7 +5,7 @@ Source: [`python-a.pdf`](../../docs/ministry-source/python-a.pdf) Unit 4. Framin
 
 **Build status:** ✅ complete — all 3 meetings built and approved by the teacher; Phase 5 alignment with the ministry program applied (rolling condition `elif`, `not`, digits, max of two, exam items). Inspired by the teacher's raw decks (`chapter4_session1–3`).
 
-The three meeting decks (`m1–lessons/L03-the-rover-at-the-junction/slides-he.pdf`) are from before Phase 5 and are pending a patch (see the README).
+The three meeting decks (`m1–lessons/L04-compound-conditions/slides-he.pdf`) are from before Phase 5 and are pending a patch (see the README).
 
 ## Official topics and hours
 
@@ -31,7 +31,7 @@ Also listed for this chapter: the overview (p.3–4) lists logical conditions, s
 
 Beyond the PDF list, taken from the ministry Classroom folder (meetings 7–9, exam preparation 17–18): `not` (m1, 5 min), digit extraction with `// 10` and `% 10` (m2, 3 min; deferred from Unit 3), the larger of two numbers (m2), exam-style tracing items (m1 warm-up, m3 checkpoint B).
 
-## Unit 4.1 — Knowledge + Lab: the rover's sensors
+## Unit 4.1 — Knowledge + Lab: comparisons and connectives
 
 > "4.1" here is the **meeting** number (meeting 1 of 3; the time ledger below is per meeting). The student-facing lesson pages split this meeting's content into two lesson-numbered pages, `lessons/L01-comparisons.md` (lesson 4.1) and `lessons/L02-connectives.md` (lesson 4.2) — both taught in this one 90-minute meeting, nothing here changes.
 

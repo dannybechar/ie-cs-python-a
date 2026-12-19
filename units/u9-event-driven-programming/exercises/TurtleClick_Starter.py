@@ -1,4 +1,4 @@
-# Warm-up: click the rover. It should turn red. Why is there an error?
+# Warm-up: click the turtle. It should turn red. Why is there an error?
 import turtle
 
 

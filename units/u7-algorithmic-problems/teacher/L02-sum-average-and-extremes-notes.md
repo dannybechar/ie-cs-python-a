@@ -1,7 +1,7 @@
 # Unit 7.2 — Algorithmic Problems
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: Sum, Average and Extremes — Accumulator, Minimum and Maximum (Mission 20)
+### Topic: Sum, Average and Extremes — Accumulator, Minimum and Maximum
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -66,7 +66,7 @@ No lists. `min()` / `max()` are not used for the stream of inputs: the pattern i
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 20 |
+| 0–1 | Title: sum, average and extremes |
 | 1–5 | **Warm-up:** `a = a + 1` and `b = b + value` over `range(1, 4)` — which is a counter, which an accumulator? |
 | 5–7 | Answer: `a` counter → 3; `b` accumulator → 6 |
 | 7–13 | Accumulator trace table: `range(1, 5)` → total 1, 3, 6, 10 |
@@ -76,7 +76,7 @@ No lists. `min()` / `max()` are not used for the stream of inputs: the pattern i
 | 22–29 | Maximum: read the first number before the loop, then 4 more; the six success-circle questions as a checklist for planning |
 | 29–32 | **Students:** why not `maximum = 0`? Find an input where it fails |
 | 32–34 | Answer: −5, −2, −9, −7, −3 → 0 is printed, but 0 is not in the data |
-| 34–35 | Lab missions |
+| 34–35 | Lab tasks |
 
 ### Minute plan (sums to 90)
 
@@ -89,7 +89,7 @@ No lists. `min()` / `max()` are not used for the stream of inputs: the pattern i
 | Prediction + answer | 2 | 22 |
 | Maximum + success circle | 7 | 29 |
 | `maximum = 0` counter-example + answer | 5 | 34 |
-| Lab missions | 1 | 35 |
+| Lab tasks | 1 | 35 |
 | Warm-up: why 5? | 6 | 41 |
 | Task 1: `donations()` (`while`, sentinel) | 15 | 56 |
 | Task 2: `min_max()` | 12 | 68 |

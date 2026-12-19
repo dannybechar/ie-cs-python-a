@@ -1,7 +1,7 @@
 # Unit 8.2 — Functions with Parameters
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: Building Blocks — Functions without Parameters, `main()` and Turtle (Mission 23)
+### Topic: Building Blocks — Functions without Parameters, `main()` and Turtle
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -62,7 +62,7 @@ No parameters yet: every size is fixed inside the function — that limit is the
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 23 |
+| 0–1 | Title: building blocks |
 | 1–4 | **Warm-up:** `first()` prints A, `second()` prints B; calls `second()`, `first()`, `second()` |
 | 4–6 | Answer: B, A, B — the calls decide the order, not the definitions |
 | 6–12 | Split a program: `show_header()`, `show_menu()`, `main()` (and the same program with plain module-level calls, ministry style) |

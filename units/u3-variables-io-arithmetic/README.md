@@ -25,7 +25,7 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 
 | # | Lesson (Hebrew lab brief as `.md`; HTML deck; slide PDF) | Level (theory / practice min) | Review status |
 |---|---|---|---|
-| 1 | **Unit 3.1 — Variables, Input/Output & Arithmetic** · The Rover's Memory<br>[md](lessons/L01-the-rovers-memory.md) · [html](lessons/L01-the-rovers-memory.html) · [slides PDF](lessons/L01-the-rovers-memory/slides-he.pdf) | 45 / 45 | Approved by the teacher |
+| 1 | **Unit 3.1 — Variables, Input/Output & Arithmetic** · Variables, Types and Input<br>[md](lessons/L01-variables-io.md) · [html](lessons/L01-variables-io.html) · [slides PDF](lessons/L01-variables-io/slides-he.pdf) | 45 / 45 | Approved by the teacher |
 | 2 | **Unit 3.2 — Variables, Input/Output & Arithmetic** · From Input to Result<br>[md](lessons/L02-from-input-to-result.md) · [html](lessons/L02-from-input-to-result.html) · [slides PDF](lessons/L02-from-input-to-result/slides-he.pdf) · [30-min deck (5 slides)](lessons/L02-from-input-to-result/consolidation-deck-he.html) | 0 / 90 | Approved by the teacher |
 
 The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-decks/`](../../tools/lesson-decks/README.md); they have not been reviewed by the teacher. GitHub shows `.html` as source: open a downloaded copy in a browser.
@@ -34,7 +34,7 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 
 | File | What it is |
 |---|---|
-| [`teacher/L01-the-rovers-memory-notes.md`](teacher/L01-the-rovers-memory-notes.md) | Lesson notes: minute-by-minute plan |
+| [`teacher/L01-variables-io-notes.md`](teacher/L01-variables-io-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L02-from-input-to-result-notes.md`](teacher/L02-from-input-to-result-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L02-from-input-to-result-recap-he.md`](teacher/L02-from-input-to-result-recap-he.md) | Hebrew recap script |
 | [`teacher/L02-from-input-to-result-run-of-show-he.md`](teacher/L02-from-input-to-result-run-of-show-he.md) | Run of show with slide numbers |
@@ -92,12 +92,12 @@ The **mock test** ([`assessment/u3-mock-test-students-he.pdf`](assessment/u3-moc
 | Meeting | Type | File | What it is |
 |---|---|---|---|
 | **Unit** | Strategy | [`unit-strategy.md`](unit-strategy.md) | Official scope, topics, hours and the meeting breakdown |
-| **3.1** The Rover's Memory | Lesson | [`teacher/L01-the-rovers-memory-notes.md`](teacher/L01-the-rovers-memory-notes.md) | Lesson plan: variables as boxes, reassignment and trace tables, four types, friendly output, input and conversion |
-|  | Exercise | [`lessons/L01-the-rovers-memory.md`](lessons/L01-the-rovers-memory.md) | Hebrew lab brief: rover log, mission card, types detective, turtle square |
-|  | Exercise | [`lessons/L01-the-rovers-memory/lab-sheet-he.pdf`](lessons/L01-the-rovers-memory/lab-sheet-he.pdf) | Printable student lab sheet, one sheet both sides, large print, 3 tasks (about 20 minutes: what students can finish): `//` and `%`, swap, packing calculator, plus a star task. Two question types only: run the code, write the output and explain why; write code that does X |
-|  | Exercise | [`Variables_Starter.py`](exercises/Variables_Starter.py) | Rover log for the trace-table warm-up. This is the only starter of 3.1: tasks 1-3 are written from scratch |
-|  | Exercise | [`Variables_Reference.py`](teacher/solutions/Variables_Reference.py) | Solutions, one function per item: the rover log, the warm-up extras (multiple assignment, conversion) and tasks 1-3 |
-|  | Lesson | [`lessons/L01-the-rovers-memory/slides-he.pdf`](lessons/L01-the-rovers-memory/slides-he.pdf) | Hebrew slides (22 slides, made in NotebookLM from 15; 7 question/answer slides added, footers added) |
+| **3.1** Variables, Types and Input | Lesson | [`teacher/L01-variables-io-notes.md`](teacher/L01-variables-io-notes.md) | Lesson plan: variables as boxes, reassignment and trace tables, four types, friendly output, input and conversion |
+|  | Exercise | [`lessons/L01-variables-io.md`](lessons/L01-variables-io.md) | Hebrew lab brief: landing log, ID card, types detective, turtle square |
+|  | Exercise | [`lessons/L01-variables-io/lab-sheet-he.pdf`](lessons/L01-variables-io/lab-sheet-he.pdf) | Printable student lab sheet, one sheet both sides, large print, 3 tasks (about 20 minutes: what students can finish): `//` and `%`, swap, packing calculator, plus a star task. Two question types only: run the code, write the output and explain why; write code that does X |
+|  | Exercise | [`Variables_Starter.py`](exercises/Variables_Starter.py) | Landing log for the trace-table warm-up. This is the only starter of 3.1: tasks 1-3 are written from scratch |
+|  | Exercise | [`Variables_Reference.py`](teacher/solutions/Variables_Reference.py) | Solutions, one function per item: the landing log, the warm-up extras (multiple assignment, conversion) and tasks 1-3 |
+|  | Lesson | [`lessons/L01-variables-io/slides-he.pdf`](lessons/L01-variables-io/slides-he.pdf) | Hebrew slides (22 slides, made in NotebookLM from 15; 7 question/answer slides added, footers added) |
 | **3.2** From Input to Result | Lesson | [`teacher/L02-from-input-to-result-notes.md`](teacher/L02-from-input-to-result-notes.md) | Lesson plan |
 |  | Lesson | [`lessons/L02-from-input-to-result/slides-he.pdf`](lessons/L02-from-input-to-result/slides-he.pdf) | Hebrew slides (22 slides, made in NotebookLM; slides 5, 10, 13, 15, 16 corrected, exit answer 22 added). Since the ministry alignment: skip slides 2-3 and 12-13, use the add-on deck |
 |  | Lesson | [`lessons/L02-from-input-to-result/addon-slides-he.pdf`](lessons/L02-from-input-to-result/addon-slides-he.pdf) | 8 add-on slides for 15 Nov (the most that fit): 3.1 recap, `**`, swap, self-update (white background, question slide then answer slide) |
@@ -115,6 +115,6 @@ The **mock test** ([`assessment/u3-mock-test-students-he.pdf`](assessment/u3-moc
 
 | Starter (`exercises/`) | Reference (`solutions/`) |
 |---|---|
-| `Variables_Starter.py` (rover log) | `Variables_Reference.py` (`rover_log()` is the same code; also the extras and tasks 1-3) |
+| `Variables_Starter.py` (landing log) | `Variables_Reference.py` (`landing_log()` is the same code; also the extras and tasks 1-3) |
 | `Arithmetic_Starter.py` | `Arithmetic_Reference.py` |
 | `Packing_Starter.py` | `Packing_Reference.py` |

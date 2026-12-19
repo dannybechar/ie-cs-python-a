@@ -1,7 +1,7 @@
 # Unit 3.1 — Variables, Input/Output & Arithmetic
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: The Rover's Memory (Mission 5)
+### Topic: Variables, Types and Input
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -30,7 +30,7 @@ From the Ministry program, Chapter 3 (python-a.pdf p.8):
 
 | Official goal / concept | Covered here |
 |---|---|
-| 1. A basic program with at least one variable (without calculations) | ✅ the rover log, the mission card |
+| 1. A basic program with at least one variable (without calculations) | ✅ the landing log, the ID card |
 | 2. Receive input into a variable and display its value (without further operations) | ✅ `input` → variable → `print` |
 | 3. Choose the variable type that fits the algorithm, initialize and assign a value | ✅ int / float / str / bool, the types detective |
 | 4. Basic calculations on input values | ➡️ Meeting 2 |
@@ -43,7 +43,7 @@ From the Ministry program, Chapter 3 (python-a.pdf p.8):
 
 Official topics and minutes used: "variables and data types" (45 theory + 45 practice); input/output is practiced here and again in M2.
 
-Also closes the Unit 1 gap **compound output** (several values in one `print`): `print("Mission card:", name, "and", rover)`.
+Also closes the Unit 1 gap **compound output** (several values in one `print`): `print("ID card:", name, "and", pet)`.
 
 ### Deliberate exclusions
 
@@ -105,7 +105,7 @@ Even when the user types `12`, `input()` gives the text `"12"`. To get a number:
 
 ## 5a. The class deck
 
-[`../lessons/L01-the-rovers-memory/slides-he.pdf`](../lessons/L01-the-rovers-memory/slides-he.pdf) — 22 slides. Every prediction question is on its own slide, followed by its answer:
+[`../lessons/L01-variables-io/slides-he.pdf`](../lessons/L01-variables-io/slides-he.pdf) — 22 slides. Every prediction question is on its own slide, followed by its answer:
 
 | Slides | Section | Timing below |
 |---|---|---|
@@ -116,9 +116,9 @@ Even when the user types `12`, `input()` gives the text `"12"`. To get a number:
 | 12 | Friendly output | 25–32 |
 | 13–15 | Input · "type 12 — what prints?" · answer + `int` / `float` | 32–40 |
 | 16 | `ValueError` | 40–45 |
-| 17–18 | Rover log (empty table) · answer with types | 45–52 |
+| 17–18 | Landing log (empty table) · answer with types | 45–52 |
 | — | Multiple assignment, conversion of a stored variable, "purpose" prompt (no slides: board / live in the editor) | 52–57 |
-| 19 | Tasks 1 and 2 (mission card, types detective) | 57–75 |
+| 19 | Tasks 1 and 2 (ID card, types detective) | 57–75 |
 | 20 | Task 3 + document and save | 75–87 |
 | 21–22 | Exit check · answer | 87–90 |
 
@@ -135,10 +135,10 @@ The deck predates the Phase 5 changes: the names round (two extra names), the ca
 | Friendly output | 7 | 32 |
 | Input and conversion | 8 | 40 |
 | `ValueError` + transition | 5 | 45 |
-| Warm-up: rover log (trace) | 7 | 52 |
+| Warm-up: landing log (trace) | 7 | 52 |
 | Multiple assignment | 2 | 54 |
 | Converting a stored variable + "purpose" | 3 | 57 |
-| Task 1: mission card | 10 | 67 |
+| Task 1: ID card | 10 | 67 |
 | Task 2: types detective (3 questions) | 8 | 75 |
 | Task 3: turtle square | 10 | 85 |
 | Document and save | 2 | 87 |
@@ -182,7 +182,7 @@ Naming rules, with a quick "legal or not?" round (students answer, then run):
 | Name | Legal? | Why |
 |---|---|---|
 | `fuel` | ✅ | |
-| `rover_name` | ✅ | `_` instead of a space |
+| `item_name` | ✅ | `_` instead of a space |
 | `2fuel` | ❌ | `SyntaxError: invalid decimal literal` — can't start with a digit |
 | `my fuel` | ❌ | `SyntaxError: invalid syntax` — no spaces |
 | `my-fuel` | ❌ | `SyntaxError: cannot assign to expression here...` — Python reads `-` as minus; no special characters (`-`, `!`, `#`, `?`) |
@@ -292,9 +292,9 @@ Explain the lab: one file, one function per task (like Unit 2 Meeting 2), predic
 
 # 7. Second 45 Minutes — Lab
 
-Starter file: [`Variables_Starter.py`](../exercises/Variables_Starter.py) (the rover-log warm-up only). Reference: [`Variables_Reference.py`](solutions/Variables_Reference.py) (the rover-log warm-up, the extras and the three function tasks).
+Starter file: [`Variables_Starter.py`](../exercises/Variables_Starter.py) (the landing-log warm-up only). Reference: [`Variables_Reference.py`](solutions/Variables_Reference.py) (the landing-log warm-up, the extras and the three function tasks).
 
-## 45–52 min — Warm-up: the rover log (trace table)
+## 45–52 min — Warm-up: the landing log (trace table)
 
 ```python
 planet = "Mars"
@@ -327,7 +327,7 @@ Types: `planet` str · `distance` int · `speed` float · `landed` bool.
 
 ## 52–54 min — Multiple assignment
 
-Continue the rover log. Several variables can be assigned in one line; the values go to the names in order:
+Continue the landing log. Several variables can be assigned in one line; the values go to the names in order:
 
 ```python
 fuel, speed = 80, 3.5
@@ -367,14 +367,14 @@ print(number_float)
 
 Type `34` → `34.0`. Answer: it reads a whole number and shows it as a decimal number.
 
-## 57–67 min — Task 1: Mission card
+## 57–67 min — Task 1: ID card
 
-A function `mission_card()` that asks for the student's name and their rover's name, and prints:
+A function `id_card()` that asks for the student's name and their pet's name, and prints:
 
 ```text
-Commander: Dana
-Rover: Curiosity
-Mission card: Dana and Curiosity
+Owner: Dana
+Pet: Rex
+ID card: Dana and Rex
 ```
 
 The last line uses several values in one `print`.
@@ -440,7 +440,7 @@ print("y:", y)
 - Naming round: rule (חוק) against convention (מוסכמה)
 - Card sort into the four types
 - Multiple assignment and conversion of a stored variable, with the "purpose of the code" answer
-- `mission_card()` with friendly output and several values in one `print`
+- `id_card()` with friendly output and several values in one `print`
 - `types_detective()` with the right conversion for each input (three questions; the fourth is an extra)
 - `turtle_square()` driven by one variable (or its prediction, if shown as a demo)
 - Exit check: output and types
@@ -453,4 +453,4 @@ The official theoretical assessment ("trace a simple program") is practiced in t
 
 **Support:** a printed trace-table template; type cards with pictures (box of whole numbers / decimal ruler / text bubble / on-off switch).
 
-**Extension (no new syntax):** add a `bool` question to the mission card, e.g. `ready = True`, and print it; or ask for the turtle's pen size as a second variable.
+**Extension (no new syntax):** add a `bool` question to the ID card, e.g. `ready = True`, and print it; or ask for the turtle's pen size as a second variable.

@@ -4,8 +4,8 @@
 import turtle
 
 
-# Warm-up: the rover log (same code as Variables_Starter.py)
-def rover_log():
+# Warm-up: the landing log (same code as Variables_Starter.py)
+def landing_log():
     planet = "Mars"
     distance = 225
     speed = 3.5
@@ -32,13 +32,13 @@ def warmup_extras():
     print(number_float)
 
 
-# Task 1: mission card - text input, friendly output, several values in one print
-def mission_card():
+# Task 1: ID card - text input, friendly output, several values in one print
+def id_card():
     name = input("What is your name? ")
-    rover = input("What is your rover's name? ")
-    print("Commander:", name)
-    print("Rover:", rover)
-    print("Mission card:", name, "and", rover)
+    pet = input("What is your pet's name? ")
+    print("Owner:", name)
+    print("Pet:", pet)
+    print("ID card:", name, "and", pet)
 
 
 # Task 2: types detective - choose the right type for each input
@@ -69,8 +69,8 @@ def turtle_square():
     turtle.done()
 
 
-# rover_log()
+# landing_log()
 # warmup_extras()
-# mission_card()
+# id_card()
 # types_detective()
 turtle_square()

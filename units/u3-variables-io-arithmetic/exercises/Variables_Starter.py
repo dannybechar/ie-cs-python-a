@@ -1,4 +1,4 @@
-# Rover log: four variables, four types
+# Landing log: four variables, four types
 planet = "Mars"
 distance = 225
 speed = 3.5

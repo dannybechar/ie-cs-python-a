@@ -70,14 +70,14 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 |  | Exercise | [`lessons/L01-first-moves.md`](lessons/L01-first-moves.md) | Hebrew lab brief |
 |  | Exercise | [`TurtleFirstMoves_Starter.py`](exercises/TurtleFirstMoves_Starter.py) | Starter file |
 |  | Exercise | [`TurtleFirstMoves_Reference.py`](teacher/solutions/TurtleFirstMoves_Reference.py) | Solutions, one function per task |
-|  | Lesson | [`lessons/L01-first-moves/slides-he.pdf`](lessons/L01-first-moves/slides-he.pdf) | Hebrew slides (23 slides, rover theme, made in NotebookLM; slides 8, 12, 14, 17, 19 corrected and exit check 22–23 added) |
+|  | Lesson | [`lessons/L01-first-moves/slides-he.pdf`](lessons/L01-first-moves/slides-he.pdf) | Hebrew slides (23 slides, made in NotebookLM; predates the ministry-naming standard, not regenerated; slides 8, 12, 14, 17, 19 corrected and exit check 22–23 added) |
 | **2.2** Pen, Appearance and Stamps | Lesson | [`teacher/L02-pen-appearance-and-stamps-notes.md`](teacher/L02-pen-appearance-and-stamps-notes.md) | Lesson plan: three short demos, each followed by a task; one function per task |
 |  | Exercise | [`lessons/L02-pen-appearance-and-stamps.md`](lessons/L02-pen-appearance-and-stamps.md) | Hebrew lab brief |
 |  | Exercise | [`TurtlePenStamp_Starter.py`](exercises/TurtlePenStamp_Starter.py) | Starter file (warm-up as a function) |
 |  | Exercise | [`TurtlePenStamp_Reference.py`](teacher/solutions/TurtlePenStamp_Reference.py) | Solutions, one function per task |
 |  | Lesson | [`lessons/L02-pen-appearance-and-stamps/slides-he.pdf`](lessons/L02-pen-appearance-and-stamps/slides-he.pdf) | Hebrew slides (15 slides, made in NotebookLM; slides 2, 6, 10, 15 corrected) |
 | **2.3** Geometry Challenge | Lesson | [`teacher/L03-geometry-challenge-notes.md`](teacher/L03-geometry-challenge-notes.md) | Lesson plan |
-|  | Lesson | [`lessons/L03-geometry-challenge/slides-he.pdf`](lessons/L03-geometry-challenge/slides-he.pdf) | Hebrew slides (18 slides, rover theme, made in NotebookLM; slides 8, 9, 17 corrected) |
+|  | Lesson | [`lessons/L03-geometry-challenge/slides-he.pdf`](lessons/L03-geometry-challenge/slides-he.pdf) | Hebrew slides (18 slides, made in NotebookLM; predates the ministry-naming standard, not regenerated; slides 8, 9, 17 corrected) |
 |  | Exercise | [`lessons/L03-geometry-challenge.md`](lessons/L03-geometry-challenge.md) | Hebrew lab brief |
 |  | Exercise | [`lessons/L03-geometry-challenge/exit-check-he.png`](lessons/L03-geometry-challenge/exit-check-he.png) | Exit check |
 |  | Exercise | [`GeometryChallenge_Starter.py`](exercises/GeometryChallenge_Starter.py) | Starter file |

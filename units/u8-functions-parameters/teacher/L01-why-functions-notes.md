@@ -1,7 +1,7 @@
 # Unit 8.1 — Functions with Parameters
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: Why Functions? — Define, Call and Split a Program (Mission 22)
+### Topic: Why Functions? — Define, Call and Split a Program
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -69,7 +69,7 @@ No parameters yet (8.3) and no `return` yet: in this meeting every function acts
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 22 |
+| 0–1 | Title: why functions? |
 | 1–5 | **Warm-up:** six `print` lines with a repeated frame — what repeats? Give the action a name |
 | 5–7 | Answer: the star line repeats → one function `show_line()` |
 | 7–14 | Why functions: reuse, one place to fix, test parts alone; `show_line()` called twice. **Bridge (1–2 min, inside the 7 min):** "פונקציה = פעולה בחומרי משרד החינוך" |

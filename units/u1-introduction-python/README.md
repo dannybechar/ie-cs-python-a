@@ -52,7 +52,7 @@ Unit scope and meeting breakdown: [`unit-strategy.md`](unit-strategy.md)
 | Meeting | Type | File | What it is |
 |---|---|---|---|
 | **Unit** | Strategy | [`unit-strategy.md`](unit-strategy.md) | Official scope, topics, hours and the meeting breakdown |
-| **1.1** My First Program (Missions 1+2) | Lesson | [`teacher/L01-my-first-program-notes.md`](teacher/L01-my-first-program-notes.md) | Lesson plan following the 20 slides, timing, misconceptions, assessment evidence |
+| **1.1** My First Program | Lesson | [`teacher/L01-my-first-program-notes.md`](teacher/L01-my-first-program-notes.md) | Lesson plan following the 20 slides, timing, misconceptions, assessment evidence |
 |  | Lesson | [`lessons/L01-my-first-program/slides-he.pdf`](lessons/L01-my-first-program/slides-he.pdf) | Hebrew slides taught in class (20 slides, space-mission theme, made in NotebookLM; slides 14, 15, 18 code-corrected) |
 |  | Exercise | [`lessons/L01-my-first-program.md`](lessons/L01-my-first-program.md) | Hebrew lab brief: countdown, errors, `cheer()`, inside/outside, launch challenge, exit mission |
 |  | Exercise | [`Rocket_Starter.py`](exercises/Rocket_Starter.py) | Backup countdown for the launch challenge, if a student's `rocket.py` is missing |

@@ -10,7 +10,7 @@
 5. תסריט החזרה: `L02-from-input-to-result-recap-he.md`.
 7. **מצגת איחוד של 5 שקופיות (30 דקות) שמכסה את `input()` ואת האופרטורים החישוביים:** `../lessons/L02-from-input-to-result/consolidation-deck-he.html`, הערות ותשובות: `L02-consolidation-deck-notes-he.md`. אפשר ללמד איתה את דקות 3–44 במקום הטבלה למטה.
 8. **מעבדה של 20 דקות לפני הבוחן** (דף A4 אחד, שתי שאלות "הריצו", משימת קוד אחת וכוכב): `../lessons/L02-from-input-to-result/lab20-sheet-he.html`, מפתח: `L02-lab20-key-he.md`.
-6. תסריט הוראת `input()` לראשונה (דקות 3–11): `L02-input-first-teaching-he.md`. שקופיות 13–16 במצגת של 3.1: `../lessons/L01-the-rovers-memory/slides-he.pdf`.
+6. תסריט הוראת `input()` לראשונה (דקות 3–11): `L02-input-first-teaching-he.md`. שקופיות 13–16 במצגת של 3.1: `../lessons/L01-variables-io/slides-he.pdf`.
 
 > בכל שקופית שאלה: קודם מנחשים, ורק אז מריצים. **שקופיות ראשיות 2–3 (ציון) ו-12–13 (צב) מדלגים עליהן**: הראשונות מוחלפות בחזרה, והשניות בוטלו מהתוכנית.
 

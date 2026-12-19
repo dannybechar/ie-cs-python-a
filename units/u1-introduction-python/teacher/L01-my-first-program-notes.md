@@ -1,7 +1,7 @@
 # Unit 1.1 — Introduction to Python
 
 ## Grade 7 / Python A · Lesson Strategy v5
-### Topic: My First Program (Missions 1+2)
+### Topic: My First Program
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -29,7 +29,7 @@ From the Ministry program, Chapter 1 (python-a.pdf p.6), with installing and tou
 
 Do not introduce variables, `input()`, arithmetic, conditions, loops, parameters, `return`, or formal scope.
 
-Compound output (several values in one `print`) is covered in [Unit 3.1](../../u3-variables-io-arithmetic/teacher/L01-the-rovers-memory-notes.md).
+Compound output (several values in one `print`) is covered in [Unit 3.1](../../u3-variables-io-arithmetic/teacher/L01-variables-io-notes.md).
 
 ---
 
@@ -38,8 +38,8 @@ Compound output (several values in one `print`) is covered in [Unit 3.1](../../u
 **Read → Predict → Run → Check → Modify → Comment → Save** (קוראים ← חוזים ← מריצים ← בודקים ← משנים ← מתעדים ← שומרים)
 
 Two missions:
-- **Mission 1 — launch control training:** programs run top to bottom; `print`; comments; reading errors.
-- **Mission 2 — building our own commands:** functions, define → call → execute, indentation.
+- **Launch control training:** programs run top to bottom; `print`; comments; reading errors.
+- **Building our own commands:** functions, define → call → execute, indentation.
 
 ---
 

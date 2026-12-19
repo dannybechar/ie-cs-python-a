@@ -1,7 +1,7 @@
 # Unit 8.3 — Functions with Parameters
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: Send a Value — Parameters and Arguments (Mission 24)
+### Topic: Send a Value — Parameters and Arguments
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -72,7 +72,7 @@ greet("Noam")
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 24 |
+| 0–1 | Title: send a value |
 | 1–5 | **Warm-up:** `greet()` always prints `Hello Dana` — how do we greet Noam without a second function? |
 | 5–7 | Answer: `def greet(name):` |
 | 7–15 | Parameter and argument: `greet("Dana")`, `greet("Noam")`. **Bridge (1 min, inside the 8):** "במבחן קוראים לשניהם 'פרמטר' או 'ערך'"; the function = "פעולה" |

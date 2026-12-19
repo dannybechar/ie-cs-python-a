@@ -21,7 +21,7 @@ Also listed for this chapter in the program overview (p.3–5):
 
 - The algorithm concept (python-a.pdf goal 7) → m1 ✅ (added; addendum for taught classes)
 - Simple output (`print`), with `\n` and `\t` → m1 ✅
-- Compound output (הוראות פלט מורכבות — several values in one `print`) → [Unit 3.1](../u3-variables-io-arithmetic/teacher/L01-the-rovers-memory-notes.md) ✅
+- Compound output (הוראות פלט מורכבות — several values in one `print`) → [Unit 3.1](../u3-variables-io-arithmetic/teacher/L01-variables-io-notes.md) ✅
 - Conventions: documentation, indentation → m1 ✅; file names → Unit 0 ✅
 - Function (פונקציה / פעולה) structure and call; function with no parameters and no return value → m1 ✅
 

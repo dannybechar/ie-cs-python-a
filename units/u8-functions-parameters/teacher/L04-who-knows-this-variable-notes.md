@@ -1,7 +1,7 @@
 # Unit 8.4 — Functions with Parameters
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: Who Knows This Variable? — Scope, `global` and the Unit Checkpoint (Mission 25)
+### Topic: Who Knows This Variable? — Scope, `global` and the Unit Checkpoint
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -71,7 +71,7 @@ No `nonlocal`. `global` is used only for shared state such as a counter or a gro
 
 | Clock | Activity |
 |---|---|
-| 0–1 | Title: Mission 25 |
+| 0–1 | Title: who knows this variable? |
 | 1–4 | **Warm-up:** `make_number()` sets `x = 10` and prints it; then `print(x)` outside |
 | 4–6 | Answer: 10, then `NameError` — `x` is local |
 | 6–11 | Same name: `value = 100` outside, `value = 20` inside → `Inside: 20`, `Outside: 100` |

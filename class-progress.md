@@ -21,7 +21,7 @@ Teaching order from [`docs/plan-to-mafmar-2027-03-15.md`](docs/plan-to-mafmar-20
 | — | Oct 11 | 1.1 Introduction to Python | ✅ | ✅ | |
 | — | Oct 18 – Nov 1 | 2.1, 2.2, 2.3 Turtle & Graphics | ✅ | ✅ | |
 | — | Oct 29 / Nov 6 | **Unit 2 written test** | ✅ Form B | ✅ Form A | Grade 8 mean 94.6, Grade 7 mean 90 (range 65–100); details in [`tools/unit-test-builder/README.md`](tools/unit-test-builder/README.md) |
-| — | Nov 8 | 3.1 Variables, Input/Output & Arithmetic | ✅ | ✅ | Pre-alignment version. Lab sheet: [`lab-sheet-he.pdf`](units/u3-variables-io-arithmetic/lessons/L01-the-rovers-memory/lab-sheet-he.pdf) |
+| — | Nov 8 | 3.1 Variables, Input/Output & Arithmetic | ✅ | ✅ | Pre-alignment version. Lab sheet: [`lab-sheet-he.pdf`](units/u3-variables-io-arithmetic/lessons/L01-variables-io/lab-sheet-he.pdf) |
 | P1 | Nov 22 | 3.2 Input/Output & Arithmetic (lecture part) | ✅ | ✅ | `input()`, `* / - + // %`, types bool/int/float/char/string taught. Lab and Q1 quiz NOT done (24 Nov report) |
 | P1b | Nov 29 | Unit 3 review, lab, **Q1 quiz** (inside the lab) | ✅ | ✅ | Added 24 Nov; lab sheet [`lab-sheet-he.pdf`](units/u3-variables-io-arithmetic/lessons/L02-from-input-to-result/lab-sheet-he.pdf); quiz in [`assessment/`](units/u3-variables-io-arithmetic/assessment) |
 | P2 | ~~Nov 29~~ Dec 13 | 4.1 Boolean expressions — comparisons | ✅ | ✅ | Moved a week (24 Nov); only 4.1 was covered — 4.2 did not fit and moved to P2b |

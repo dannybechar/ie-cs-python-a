@@ -114,7 +114,7 @@ def qrow(left, right):
 
 
 # ---------------------------------------------------------------- Lab 3.1
-M1 = head("מעבדה 3.1 · הזיכרון של הרובר", "משתנים, טיפוסים וקלט · פייתון א׳ · זמן: 45 דקות")
+M1 = head("מעבדה 3.1 · משתנים וקלט", "משתנים, טיפוסים וקלט · פייתון א׳ · זמן: 45 דקות")
 M1 += """
 <div class="box"><b>במעבדה יש שני סוגי משימות:</b><ul>
 <li><b>הרצה והסבר:</b> מקלידים את הקוד (או פותחים את הקובץ), מריצים, כותבים מה הודפס, ו<b>מסבירים למה</b> זה מה שהודפס.</li>
@@ -123,7 +123,7 @@ M1 += """
 <div class="hint">בכל משימה: משמאל הקוד, ומימין התיבה לתשובות. הקלט מחכה בחלון Shell: לוחצים שם, מקלידים ולוחצים Enter. כותבים בעיפרון.</div></div>
 """
 M1 += part("חלק א׳ · הרצה והסבר")
-M1 += sec(1, "יומן הרובר", 4, "פתחו את <code>Variables_Starter.py</code> והריצו." + qrow(
+M1 += sec(1, "יומן הנחיתה", 4, "פתחו את <code>Variables_Starter.py</code> והריצו." + qrow(
     code('''planet = "Mars"
 distance = 225
 speed = 3.5
@@ -167,10 +167,10 @@ turtle.forward(side)
 turtle.done()'''),
     ans("מה ציירתם בכל הרצה?", 30) + ans("הסבירו: מה השתנה בציור בין ההרצות ומה נשאר זהה? כמה שורות בקוד שיניתם, ולמה?", 36)))
 M1 += part("חלק ב׳ · כתיבת קוד")
-M1 += sec(5, "כרטיס משימה", 6, """
-כתבו פונקציה <code>mission_card()</code> ששואלת מה שמכם ומה שם הרובר שלכם, ומדפיסה כרטיס. רמז: בשורה האחרונה יש כמה ערכים ב-<code>print</code> אחד, מופרדים בפסיקים.""" + qrow(
+M1 += sec(5, "כרטיס זיהוי", 6, """
+כתבו פונקציה <code>id_card()</code> ששואלת מה שמכם ומה שם חיית המחמד שלכם, ומדפיסה כרטיס. רמז: בשורה האחרונה יש כמה ערכים ב-<code>print</code> אחד, מופרדים בפסיקים.""" + qrow(
     empty(96),
-    '<div class="al">הפלט הנדרש, עם הקלט שלכם במקום Dana ו-Curiosity, הוא:</div><pre>Commander: Dana\nRover: Curiosity\nMission card: Dana and Curiosity</pre>'
+    '<div class="al">הפלט הנדרש, עם הקלט שלכם במקום Dana ו-Rex, הוא:</div><pre>Owner: Dana\nPet: Rex\nID card: Dana and Rex</pre>'
     + ans("מה הודפס בהרצה שלכם?", 34)))
 M1 += sec(6, "בלש הטיפוסים", 8, """
 כתבו פונקציה <code>types_detective()</code> ששואלת: גיל, גובה במטרים, עיר ומספר אחים ואחיות. שמרו כל תשובה <b>בטיפוס המתאים</b> (<code>int</code> / <code>float</code> / <code>str</code>) ו<b>הדפיסו כל ערך עם הטיפוס שלו</b>, למשל: <code>print("Age:", age, type(age))</code>""" + qrow(
@@ -179,7 +179,7 @@ M1 += sec(6, "בלש הטיפוסים", 8, """
     + '<div class="hint">מעל כל פונקציה כתבו הערה (<code>#</code>) שמסבירה מה היא עושה. שמרו: <code>File &gt; Save As</code> ← <code>U3_M1_Variables_&lt;Name&gt;.py</code></div>')
 
 # ---------------------------------------------------------------- Lab 3.2
-M2 = '<div class="big">' + head("מעבדה 3.2 · מחשבון הרובר", "מהקלט לתוצאה · פייתון א׳ · זמן: 45 דקות")
+M2 = '<div class="big">' + head("מעבדה 3.2 · מחשבון האריזות", "מהקלט לתוצאה · פייתון א׳ · זמן: 45 דקות")
 M2 += """
 <div class="box"><b>שני סוגי משימות:</b> <b>הרצה והסבר</b> (מריצים, כותבים מה הודפס ולמה) ו<b>כתיבת קוד</b> (כותבים קוד שעושה מה שמבקשים). משמאל הקוד, ומימין התשובות.<br>
 <code>//</code> = כמה קבוצות שלמות · <code>%</code> = כמה נשאר</div>
@@ -216,17 +216,17 @@ M2 += """
 KEY = """
 <div class="top"><div><h1>מפתח למורה · מעבדות 3.1 ו-3.2</h1><div class="sub">תוצאות צפויות, הסברים מצופים ותזמון. לא להפיץ לתלמידים.</div></div></div>
 <div class="k">
-<h2>מעבדה 3.1 · הזיכרון של הרובר</h2>
+<h2>מעבדה 3.1 · משתנים וקלט</h2>
 <table><tr><th>משימה</th><th>דקות</th><th>מה אמור להיות מודפס · ההסבר המצופה</th></tr>
-<tr><td>1. יומן הרובר<br>(הרצה)</td><td>4</td><td class="t">חמש שורות: <code>Planet: Mars</code>, <code>Distance: 225</code>, <code>Speed: 3.5</code>, <code>Landed: False</code>, <code>Landed: True</code>. הסבר: בקופסה <code>landed</code> יש ערך אחד בכל רגע; ההשמה <code>landed = True</code> החליפה את <code>False</code>, והוא נעלם. ההדפסה השנייה קוראת את הערך החדש.</td></tr>
+<tr><td>1. יומן הנחיתה<br>(הרצה)</td><td>4</td><td class="t">חמש שורות: <code>Planet: Mars</code>, <code>Distance: 225</code>, <code>Speed: 3.5</code>, <code>Landed: False</code>, <code>Landed: True</code>. הסבר: בקופסה <code>landed</code> יש ערך אחד בכל רגע; ההשמה <code>landed = True</code> החליפה את <code>False</code>, והוא נעלם. ההדפסה השנייה קוראת את הערך החדש.</td></tr>
 <tr><td>2. מרכאות וטיפוסים<br>(הרצה)</td><td>6</td><td class="t">קוד ראשון: <code>80</code> ואחריו <code>fuel</code>. הסבר: בלי מרכאות פייתון מדפיסה את הערך שבתוך המשתנה; עם מרכאות זה טקסט, והיא מדפיסה את האותיות עצמן. קוד שני: <code>&lt;class 'int'&gt;</code>, <code>&lt;class 'str'&gt;</code>, <code>&lt;class 'float'&gt;</code>, <code>&lt;class 'bool'&gt;</code>, <code>&lt;class 'str'&gt;</code>. הסבר: מה שבתוך מרכאות הוא טקסט (<code>str</code>), גם אם נראה כמו מספר או כמו <code>True</code>; מספר בלי מרכאות הוא <code>int</code>, ועם נקודה עשרונית <code>float</code>; רק <code>True</code> בלי מרכאות הוא <code>bool</code>.</td></tr>
 <tr><td>3. קלט<br>(הרצה)</td><td>5</td><td class="t">בלי המרה: <code>&lt;class 'str'&gt;</code>. עם <code>int(...)</code> והקלט 12: <code>&lt;class 'int'&gt;</code>. עם <code>abc</code>: <code>ValueError: invalid literal for int() with base 10: 'abc'</code>. הסבר: <code>input</code> תמיד מחזירה טקסט, גם כשמקלידים מספר; <code>int()</code> ממירה טקסט שנראה כמו מספר שלם, ולא יכולה להמיר <code>abc</code>.</td></tr>
 <tr><td>4. צב<br>(הרצה)</td><td>5</td><td class="t">הקלט 50: צורת L קטנה (קו ימינה ואז קו למטה, שניהם באורך 50). הקלט 120: אותה צורה בגודל גדול יותר. הסבר: אורך שני הקווים נקבע מהמשתנה <code>side</code>, והזווית (90) קבועה בקוד, ולכן הצורה נשארת והגודל משתנה. <b>0 שורות</b> בקוד השתנו, כי רק הקלט שונה. (הכנה לריבוע בהדגמה: ארבע צלעות באותו <code>side</code>.)</td></tr>
-<tr><td>5. כרטיס משימה<br>(קוד)</td><td>6</td><td class="t"><code>def mission_card():</code> ובתוכה <code>name = input(...)</code>, <code>rover = input(...)</code>, <code>print("Commander:", name)</code>, <code>print("Rover:", rover)</code>, <code>print("Mission card:", name, "and", rover)</code>. טעות נפוצה: מרכאות סביב <code>name</code> (מדפיס את המילה name).</td></tr>
+<tr><td>5. כרטיס זיהוי<br>(קוד)</td><td>6</td><td class="t"><code>def id_card():</code> ובתוכה <code>name = input(...)</code>, <code>pet = input(...)</code>, <code>print("Owner:", name)</code>, <code>print("Pet:", pet)</code>, <code>print("ID card:", name, "and", pet)</code>. טעות נפוצה: מרכאות סביב <code>name</code> (מדפיס את המילה name).</td></tr>
 <tr><td>6. בלש הטיפוסים<br>(קוד)</td><td>8</td><td class="t">גיל ואחים: <code>int(input(...))</code>; גובה: <code>float(input(...))</code>; עיר: <code>input(...)</code>; ארבע הדפסות בצורה <code>print("Age:", age, type(age))</code>. הסבר: גובה הוא <code>float</code> כי הוא יכול להיות עם שבר (1.65); מספר אחים תמיד שלם. טעות נפוצה: <code>int</code> על גובה עשרוני (<code>ValueError</code>).</td></tr></table>
 <div>סה״כ בערך 35 דקות של משימות ומרווח של כ-10 דקות להקלדה ולהסברים. אם הכיתה מתעכבת: לדלג על משימה 4 (ולעשות אותה בהדגמה), ולא לוותר על משימות 5 ו-6. הפתרון המלא של <code>turtle_square()</code> (ארבע צלעות) נמצא ב-<code>solutions/Variables_Reference.py</code>.</div>
 
-<h2>מעבדה 3.2 · מחשבון הרובר</h2>
+<h2>מעבדה 3.2 · מחשבון האריזות</h2>
 <table><tr><th>משימה</th><th>דקות</th><th>מה אמור להיות מודפס · ההסבר המצופה</th></tr>
 <tr><td>1. קבוצות שלמות ושארית<br>(הרצה)</td><td>4</td><td class="t"><code>Full groups: 3</code>, <code>Left over: 2</code>. הסבר: 17 = 3 קבוצות של 5 (15) ועוד 2 שנשארו; <code>//</code> נותן את מספר הקבוצות השלמות ו-<code>%</code> את מה שנשאר. ב-Python <code>%</code> הוא שארית, לא אחוזים.</td></tr>
 <tr><td>2. החלפה<br>(הרצה + קוד)</td><td>7</td><td class="t">הרצה ראשונה: <code>9 9</code>. הסבר: אחרי <code>a = b</code> שני המשתנים שווים 9, והערך הישן של <code>a</code> (4) כבר נמחק, ולכן <code>b = a</code> מעתיקה 9. תיקון: <code>temp = a</code>, <code>a = b</code>, <code>b = temp</code>; יודפס <code>9 4</code>. (עדכון עצמי <code>score = score + 1</code> ← 11 לא בדף: מוצג בשקופית 7 של התוספת.)</td></tr>

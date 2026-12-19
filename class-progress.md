@@ -4,12 +4,12 @@ Where each class is in the course. Updated by the teacher's say-so after each le
 
 Status: ✅ taught · ▶ next · ⏳ planned. The two classes are at the same point.
 
-## Where we are (12 Dec 2026)
+## Where we are (19 Dec 2026)
 
 - **Exam:** the mafmar Python A exam is **Monday 15 Mar 2027**. Approved dated plan: [`docs/plan-to-mafmar-2027-03-15.md`](docs/plan-to-mafmar-2027-03-15.md); scope: [`docs/ministry-source/focus-python-a-tashpaz-he.pdf`](docs/ministry-source/focus-python-a-tashpaz-he.pdf). Exam-first order: Units 6 and 9, most of 8, and 5.3, 5.4, 7.3 move to after the exam.
-- **Done (both grades, identical):** Unit 0, Unit 1, **Unit 2 including its written test**, and **Unit 3 in full**: 3.1 (Sun 8 Nov, pre-alignment version), 3.2 lecture (Sun 22 Nov: `input()`/output, `* / - + // %`, types bool/int/float/char/string), and the Unit 3 review + lab + **Q1 quiz** (Sun 29 Nov, P1b). **`input()` was NOT taught in 3.1** (teacher, 20 Nov); first taught in 3.2.
-- **Next, Sun 13 Dec (P2):** **4.1 + 4.2 Boolean expressions, `and`/`or`/`not`** (one 90-minute meeting, split into two lesson-numbered pages: 4.1 comparisons, 4.2 connectives — same meeting, same date, no schedule change). Sun 6 Dec was skipped (Hanukkah), so this meeting moved from 29 Nov to 13 Dec. The plan has no flex slot left, so [`docs/plan-to-mafmar-2027-03-15.md`](docs/plan-to-mafmar-2027-03-15.md) and the dates below for meetings after it must still be re-planned (not done yet); those dates in the progress table are the OLD ones.
-- **Then (old dates, to be shifted one meeting):** 4.1+4.2 (was 29 Nov, now 13 Dec), 4.3 (was 13 Dec), 4.4 (was 20 Dec, no Turtle part, includes `elif`), 5.1–5.2, 7.1–7.2 and exam-scope functions, per the plan. Decks for Unit 4 onward still show pre-alignment content and need trimming ([`docs/ministry-program/deck-sheet-backlog.md`](docs/ministry-program/deck-sheet-backlog.md)).
+- **Done (both grades, identical):** Unit 0, Unit 1, **Unit 2 including its written test**, **Unit 3 in full**: 3.1 (Sun 8 Nov, pre-alignment version), 3.2 lecture (Sun 22 Nov: `input()`/output, `* / - + // %`, types bool/int/float/char/string), and the Unit 3 review + lab + **Q1 quiz** (Sun 29 Nov, P1b), and **4.1 Boolean expressions — comparisons** (Sun 13 Dec, P2; only 4.1 was covered in that meeting, not 4.2 as originally planned). **`input()` was NOT taught in 3.1** (teacher, 20 Nov); first taught in 3.2.
+- **Next, Sun 20 Dec (P2b):** **4.2 Boolean expressions — `and`/`or`/`not` (connectives).** Split off from P2 (19 Dec correction): 4.1 alone filled the 13 Dec meeting, so 4.2 moved to its own meeting. The plan has no flex slot left, so [`docs/plan-to-mafmar-2027-03-15.md`](docs/plan-to-mafmar-2027-03-15.md) and the dates below for meetings after P2b must still be re-planned (not done yet); those dates in the progress table are the OLD ones.
+- **Then (old dates, now slipped two meetings):** 4.3 (was 13 Dec), 4.4 (was 20 Dec, no Turtle part, includes `elif`), 5.1–5.2, 7.1–7.2 and exam-scope functions, per the plan. Decks for Unit 4 onward still show pre-alignment content and need trimming ([`docs/ministry-program/deck-sheet-backlog.md`](docs/ministry-program/deck-sheet-backlog.md)).
 
 ## Progress table
 
@@ -24,7 +24,8 @@ Teaching order from [`docs/plan-to-mafmar-2027-03-15.md`](docs/plan-to-mafmar-20
 | — | Nov 8 | 3.1 Variables, Input/Output & Arithmetic | ✅ | ✅ | Pre-alignment version. Lab sheet: [`lab-sheet-he.pdf`](units/u3-variables-io-arithmetic/lessons/L01-the-rovers-memory/lab-sheet-he.pdf) |
 | P1 | Nov 22 | 3.2 Input/Output & Arithmetic (lecture part) | ✅ | ✅ | `input()`, `* / - + // %`, types bool/int/float/char/string taught. Lab and Q1 quiz NOT done (24 Nov report) |
 | P1b | Nov 29 | Unit 3 review, lab, **Q1 quiz** (inside the lab) | ✅ | ✅ | Added 24 Nov; lab sheet [`lab-sheet-he.pdf`](units/u3-variables-io-arithmetic/lessons/L02-from-input-to-result/lab-sheet-he.pdf); quiz in [`assessment/`](units/u3-variables-io-arithmetic/assessment) |
-| P2 | ~~Nov 29~~ Dec 13 | 4.1 + 4.2 Boolean expressions, `and`/`or`/`not` (one meeting, two lesson pages) | ▶ | ▶ | Moved a week (24 Nov); rows below still show the old dates until re-planned |
+| P2 | ~~Nov 29~~ Dec 13 | 4.1 Boolean expressions — comparisons | ✅ | ✅ | Moved a week (24 Nov); only 4.1 was covered — 4.2 did not fit and moved to P2b |
+| P2b | Dec 20 | 4.2 Boolean expressions — `and`/`or`/`not` (connectives) | ▶ | ▶ | Added 19 Dec, split off from P2; rows below still show the old dates until re-planned |
 | P3 | Dec 13 | 4.3 `if`, `if/else` | ⏳ | ⏳ | |
 | P4 | Dec 20 | 4.4 compound conditions, `elif` | ⏳ | ⏳ | No Turtle, no `not` |
 | P5 | Dec 27 | **Q2 quiz** (Unit 4) + 5.1 `for` | ⏳ | ⏳ | |
@@ -54,7 +55,7 @@ Per the focus document. ✅ taught · ⏳ planned (plan ID) · — not on the ex
 | 3 | Variables, types, assignment | ✅ 3.1, 3.2 (types incl. char) | | Q1 (P1b) |
 | 3 | `input`, input → calculation → output | ✅ 3.2 lecture (22 Nov), lab practice (29 Nov) | | T1 (P7) |
 | 3 | Arithmetic operators, `%` and `//` | ✅ 3.1, 3.2, lab practice (29 Nov) | | Q1 (P1b) |
-| 4 | Boolean conditions, `and`/`or` | | ⏳ P2 | Q2 (P5) |
+| 4 | Boolean conditions, `and`/`or` | ✅ 4.1 comparisons (13 Dec) | ⏳ 4.2 connectives (P2b) | Q2 (P5) |
 | 4 | `if`, `if/else`, compound conditions, `elif` | | ⏳ P3, P4 | Q2 (P5), T1 |
 | 5 | `for` with a fixed count, `range` | | ⏳ P5, P6 | T1 |
 | 7 | Counter | | ⏳ P8 | Q3 (P10) |

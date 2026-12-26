@@ -15,6 +15,7 @@ Governing rules for the whole repository. They are summarised here and kept wher
 | Tone in Hebrew materials: no "מלכודת" (trap); neutral heads-up wording instead | below |
 | Time budget: every lesson states Duration and Structure; unit minutes stay within official minutes (1 academic hour = 45 min) | [`course-map.md`](../../course-map.md) |
 | Unit layout and teacher-only rule | [`units/README.md`](../../units/README.md) |
+| Every lesson opens with a recap slide and closes with a written exit ticket | below |
 | Presentation slide-deck standard (MOE-styled, animated) | below |
 
 ## Formal (ministry) naming for lesson material
@@ -25,14 +26,24 @@ A standing rule as of 2026-12-12: a lesson's **file/folder slug and subtitle** (
 
 A standing rule (user correction, 2026-11-28): never use the word **"מלכודת"** (trap) in Hebrew student- or teacher-facing material — decks (both the generated lesson `.html` and a hand-built presentation deck), lab sheets, quizzes, teacher keys. Use neutral "heads up" / "watch for" phrasing instead to flag a tricky or error-prone point: **"שימו לב"** (pay attention), "נקודה שדורשת תשומת לב" (a point that needs attention), "נקודה רגישה" (a sensitive/tricky point). No reason was given beyond the wording itself — treat it as a repo-wide tone preference, not a one-off fix to the Unit 3 material it was first caught in.
 
+## Every lesson opens with a recap, closes with a written exit ticket
+
+A standing rule, stated directly by the user (2026-12-26): every lesson page `lessons/L<NN>-<slug>.md` must open with a 5-10 minute **recap** of the previous lesson's material and close with a written **exit ticket** — students write the answers in their own notebooks, not just a spoken self-check.
+
+- **Recap:** its own unnumbered `## ` section near the top (after the opening alerts, before the lesson's own reference/warm-up content for the *new* topic). Source it only from already-approved content — the previous lesson's own core facts/takeaway sentences, or (better) an already-approved warm-up/predict activity from that lesson's teacher notes that was never split into its own student-facing slide. Never invent new recap content. A blank predict-table (student fills in, no answer printed) matches this repo's other warm-ups.
+- **Exit ticket:** its own final `## ` section (not folded into the "document and save" section), explicitly instructing `כתבו במחברת` (write in your notebook). Reuse the lesson's existing self-check questions if they already cover the main points — don't invent new ones, just change the framing from spoken to written. Where the lesson already has one defining `[!IMPORTANT]`-style sentence, restate it verbatim as the one point to remember.
+- If the lesson has a board-answers file (see below), add a reveal entry for the recap's predict-table and the exit ticket, keyed to their exact heading text, so the teacher can confirm answers live.
+- **Rollout:** applied first to Unit 4.3 (`units/u4-conditional-execution/lessons/L03-if-else.md`), 2026-12-26. Not yet retrofitted to the ~32 other lesson pages already in the repo — a separate, larger undertaking; confirm scope before doing more than one or two at a time.
+
 ## Lesson deck standard (HTML)
 
 Every lesson page `lessons/L<NN>-<slug>.md` has a generated `L<NN>-<slug>.html` beside it (same stem).
 
 - One self-contained file: inline CSS and JavaScript, no external fonts, scripts or images; works offline from a double-click.
-- One idea per slide (split at each `##` heading); Previous and Next buttons; keyboard navigation (in these right-to-left decks the left arrow, space and Page Down go forward, the right arrow and Page Up go back).
-- Readable in light and dark (`prefers-color-scheme`) and on a phone (no horizontal scrolling); printing gives one slide per page.
-- Student-safe: built only from the student lesson page, never from `teacher/`; any section headed Solution, Answer, Key or Teacher (also in Hebrew) is dropped.
+- Board-style card deck (2026-12-26 redesign): one idea per slide (split at each `##` heading), each slide an animated fade/slide-in card; Previous and Next buttons; keyboard navigation (in these right-to-left decks the left arrow and Page Down go forward, the right arrow and Page Up go back; Space, Enter or `r` toggles the current slide's reveal panel, same as the exam-board decks).
+- Readable in light and dark (`prefers-color-scheme`) and on a phone (no horizontal scrolling); printing gives one slide per page, with every reveal button/panel force-hidden in print (`@media print{.reveal-btn,.ans{display:none!important}}`) so a printed copy never carries answer content.
+- Student-safe by default: the slide content itself is built only from the student lesson page, never from `teacher/`; any section headed Solution, Answer, Key or Teacher (also in Hebrew) is dropped.
+- **Optional reveal panel, sourced only from a teacher-only sibling file (added 2026-12-26):** if `units/<unit>/teacher/L<NN>-<slug>-board-answers.md` exists, `tools/lesson-decks/build_decks.py` attaches its content as a hidden, reveal-on-keypress panel to the matching slide, keyed by matching `## ` heading text exactly. This makes the generated deck double as the teacher's own in-class projector board (like the `מבחן לדוגמה` reference example), while the lesson `.md`/handout stays exactly as answer-free as before — a lesson with no such file renders with no reveal panels at all, unchanged from before this feature existed. Never author this file's content from scratch for a lesson; pull it from that lesson's own already-approved `teacher/L<NN>-<slug>-notes.md` (and lab key, where one exists), so the board never shows anything the teacher hasn't already approved. Reference: `units/u4-conditional-execution/teacher/L03-if-else-board-answers.md`.
 - Start with `<!doctype html>`, `<meta charset="utf-8">` and a viewport meta; the `<title>` is the lesson's title.
 - No PDF or PowerPoint is *produced* for lessons. The NotebookLM slide decks are existing approved Hebrew PDFs kept in `lessons/L<NN>-<slug>/slides-he.pdf`; the patch workflow is in [`tools/deck-patch-kit/`](../../tools/deck-patch-kit/README.md).
 
@@ -40,7 +51,7 @@ GitHub shows `.html` files as source, not as a rendered page: open a downloaded 
 
 ## Presentation slide-deck standard (MOE-styled, animated)
 
-A separate standard from the one above. The generated `L<NN>-<slug>.html` is a student-safe handout, one idea per heading, built mechanically from the lesson page — it is **not** a presentation deck. A hand-built, in-class presentation deck (what a teacher actually projects) is a different artifact, worked out in the 2026-12-12 session that produced `units/u4-conditional-execution/lessons/L01-comparisons/slides-draft-he.html` and `L02-connectives/slides-draft-he.html` (originally one file under the old `L01-boolean-expressions` lesson, later split — see "Split a dense lesson into two decks" below); those files are the reference example for every rule below.
+A separate standard from the one above. The generated `L<NN>-<slug>.html` is a mechanically-built, one-idea-per-heading deck (board-style, animated, with an optional teacher-only reveal panel per slide, since 2026-12-26 — see "Lesson deck standard (HTML)" above) — it is still **not** the same artifact as a hand-built, in-class presentation deck: those are designed slide-by-slide (hook/recap/goals opening, interactive widgets, a deliberate reveal-drama/pacing choice per slide), not generated from the lesson page's own headings. A hand-built, in-class presentation deck (what a teacher actually projects) is a different artifact, worked out in the 2026-12-12 session that produced `units/u4-conditional-execution/lessons/L01-comparisons/slides-draft-he.html` and `L02-connectives/slides-draft-he.html` (originally one file under the old `L01-boolean-expressions` lesson, later split — see "Split a dense lesson into two decks" below); those files are the reference example for every rule below.
 
 **Where it lives.** Beside the lesson's NotebookLM deck, as `lessons/L{NN}-{slug}/slides-draft-he.html`, while it is unreviewed. Link it from the unit's `CONTENTS.md` row and README marked "draft, not yet teacher-reviewed" (same pattern as Unit 3's 29 Nov alternative package). Once the teacher approves it, drop "draft" from the filename, update those links, and agree with the teacher whether it replaces or supplements `slides-he.pdf`.
 

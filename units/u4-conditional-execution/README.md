@@ -41,6 +41,8 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 | [`teacher/L04-compound-conditions-notes.md`](teacher/L04-compound-conditions-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L01-comparisons-lab-key-he.md`](teacher/L01-comparisons-lab-key-he.md) | Answer key and scoring for the 4.1 lab worksheet |
 | [`teacher/L02-connectives-lab-key-he.md`](teacher/L02-connectives-lab-key-he.md) | Answer key and scoring for the 4.2 lab worksheet |
+| [`teacher/L03-if-else-lab-key-he.md`](teacher/L03-if-else-lab-key-he.md) | Answer key and scoring for the 4.3 lab worksheet |
+| [`teacher/L03-if-else-board-answers.md`](teacher/L03-if-else-board-answers.md) | Reveal content for `lessons/L03-if-else.html`'s in-class board mode (keypress/click to reveal); sourced from the notes above, never printed or shown to students |
 | [`teacher/solutions/`](teacher/solutions) | 5 reference solutions (`*_Reference.py` and extras) |
 
 ## Status and open checks
@@ -76,6 +78,7 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 |  | Exercise | [`Decisions_Reference.py`](teacher/solutions/Decisions_Reference.py) | Solutions, one function per task |
 |  | Exercise | [`ScoreBug_Reference.py`](teacher/solutions/ScoreBug_Reference.py) | The fixed ScoreBug program (pairs with `ScoreBug_Starter.py`) |
 |  | Lesson | [`lessons/L03-if-else/slides-he.pdf`](lessons/L03-if-else/slides-he.pdf) | Hebrew slide deck (25 slides, NotebookLM, patched) |
+|  | Assessment | [`assessment/L03-if-else-lab-he.docx`](assessment/L03-if-else-lab-he.docx) (four questions) | Same plain layout/format as the 4.1/4.2 labs (no boxes/tables/ruled lines, no printed time budget or points, write-new-code-only questions); the approved plan's "find the bugs" `ScoreBug` task is a teacher-led board demo, not a hand-in question; key: [`teacher/L03-if-else-lab-key-he.md`](teacher/L03-if-else-lab-key-he.md) |
 | **4.4** Compound, nested and rolling `elif` conditions, Turtle | Lesson | [`teacher/L04-compound-conditions-notes.md`](teacher/L04-compound-conditions-notes.md) | Lesson plan, including the checkpoint |
 |  | Exercise | [`lessons/L04-compound-conditions.md`](lessons/L04-compound-conditions.md) | Hebrew lab brief |
 |  | Exercise | [`Shapes_Starter.py`](exercises/Shapes_Starter.py) | Draws both shapes; students add the conditions |

@@ -6,7 +6,10 @@
 
 The Markdown lesson page (the student-facing Hebrew lab brief) is the source of truth; the HTML is generated.
 Rules (docs/standards/README.md): one inline file, no external resources, light/dark, phone layout,
-one slide per printed page, student-safe (sections headed Solution / Answer / Key / Teacher are dropped).
+one slide per printed page, student-safe (sections headed Solution / Answer / Key / Teacher are dropped),
+board-style card deck with animated transitions and a reveal-on-keypress answer panel per slide, sourced
+*only* from an optional, teacher-only sibling answers file (never printed, never built from the lesson
+page itself) -- see "load_board_answers" below.
 """
 import html
 import re
@@ -19,15 +22,22 @@ ROOT = Path(__file__).resolve().parents[2]
 TEACHER_HEADING = re.compile(r"(?i)\b(solutions?|answers?|answer key|key|teacher)\b|פתרון|תשובה|תשובות|מפתח|למורה|הערת מורה")
 
 CSS = """
-:root{--bg:#f6f7fb;--card:#fff;--fg:#1d2433;--muted:#5a6478;--accent:#1f5fbf;--line:#d7dcea;--code:#eef1f8;--note:#e8f0ff;--tip:#e6f6ec;--warn:#fff3d6}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10141c;--card:#171d29;--fg:#e8ecf5;--muted:#9aa5bd;--accent:#7fb0ff;--line:#2a3347;--code:#0e121a;--note:#16233d;--tip:#12301f;--warn:#3a2f10}}
+:root{--bg:#f9fafb;--card:#fff;--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--accent-soft:#eff6ff;
+--code:#f3f4f6;--note:#eff6ff;--tip:#ecfdf5;--warn:#fffbeb;--ans-bg:#ecfdf5;--ans-fg:#047857;--ans-line:#a7f3d0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10141c;--card:#171d29;--fg:#e8ecf5;--muted:#9aa5bd;
+--line:#2a3347;--accent:#7fb0ff;--accent-soft:#1b2940;--code:#0e121a;--note:#16233d;--tip:#12301f;--warn:#3a2f10;
+--ans-bg:#0f2a21;--ans-fg:#6ee7b7;--ans-line:#1f4a3a}}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--fg);font:18px/1.6 "Segoe UI",Arial,sans-serif}
+body{background:var(--bg);color:var(--fg);font:18px/1.6 "Segoe UI","Heebo",Arial,sans-serif}
 .deck{display:flex;flex-direction:column;height:100%}
-main{flex:1;min-height:0;display:flex;justify-content:center;padding:16px}
-.slide{display:none;width:100%;max-width:980px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;overflow:auto}
-.slide.on{display:block}
-h1{font-size:2em;margin:.2em 0}h2{font-size:1.45em;margin:.1em 0 .6em;color:var(--accent)}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:16px}
+.stage{position:relative;width:100%;max-width:980px;height:100%;max-height:820px}
+.slide{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:14px;
+box-shadow:0 1px 3px rgba(17,24,39,.08);overflow:auto;padding:22px 30px;opacity:0;pointer-events:none;
+transition:opacity .25s ease,transform .25s ease;transform:translateY(6px)}
+.slide.on{opacity:1;pointer-events:auto;transform:translateY(0)}
+h1{font-size:2em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .6em;padding-bottom:.3em;color:var(--fg);border-bottom:3px solid var(--accent)}
 table{border-collapse:collapse;width:100%;margin:.6em 0}th,td{border:1px solid var(--line);padding:6px 10px;text-align:start;unicode-bidi:plaintext}
 th{background:var(--code)}
 pre{direction:ltr;text-align:left;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow:auto;font-size:.92em}
@@ -36,22 +46,42 @@ pre code{background:none;padding:0}
 .alert{border-inline-start:5px solid var(--accent);background:var(--note);border-radius:8px;padding:6px 14px;margin:.8em 0}
 .alert.tip{background:var(--tip)}.alert.warning,.alert.caution{background:var(--warn)}
 .alert .t{font-weight:700;display:block;color:var(--muted);font-size:.8em;letter-spacing:.04em}
-nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
-button{font:inherit;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
-button:hover{border-color:var(--accent)}#pos{min-width:5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+.reveal-btn{display:block;margin:.9em 0 .3em;font:inherit;font-size:.85em;font-weight:700;padding:7px 18px;
+border-radius:8px;border:1px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer}
+.reveal-btn:hover{background:var(--accent-soft)}
+.ans{display:none;border:1px solid var(--ans-line);background:var(--ans-bg);border-radius:10px;padding:10px 16px;margin:.4em 0}
+.ans.shown{display:block}
+.ans .tag{display:inline-block;font-size:.72em;font-weight:800;color:var(--ans-fg);background:var(--card);
+border:1px solid var(--ans-line);border-radius:999px;padding:1px 10px;margin-bottom:.4em}
+.ans p:first-of-type{margin-top:0}
+.ans pre,.ans table{background:var(--card)}
+nav{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:14px;padding:9px 16px;
+border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit}
+nav button{padding:8px 20px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+nav button:hover{border-color:var(--accent);color:var(--accent)}
+#pos{min-width:5.5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-weight:600}
+#hint{font-size:.78em;color:var(--muted)}
 @media (max-width:600px){body{font-size:16px}.slide{padding:14px}main{padding:8px}}
-@media print{html,body{height:auto}body{background:#fff;color:#000;font-size:14pt}nav{display:none}.deck,main{display:block;padding:0}
-.slide{display:block!important;max-width:none;border:0;border-radius:0;padding:0;overflow:visible;page-break-after:always;break-after:page}
-.slide:last-child{page-break-after:auto}.alert,pre,th,code{background:#fff!important;border:1px solid #999}}
+@media print{html,body{height:auto}body{background:#fff;color:#000;font-size:14pt}nav{display:none}.deck,main,.stage{display:block;padding:0;max-height:none}
+.slide{position:static;display:block!important;opacity:1!important;transform:none!important;max-width:none;border:0;border-radius:0;
+padding:0;overflow:visible;page-break-after:always;break-after:page}
+.slide:last-child{page-break-after:auto}.alert,pre,th,code{background:#fff!important;border:1px solid #999}
+.reveal-btn,.ans{display:none!important}}
 """
 
 JS = """
 (function(){var s=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=document.getElementById('pos');
 function show(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach(function(e,k){e.classList.toggle('on',k===i)});s[i].scrollTop=0;
 pos.textContent=(i+1)+' / '+s.length;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
-document.getElementById('prev').onclick=function(){show(i-1)};document.getElementById('next').onclick=function(){show(i+1)};
+function advance(){show(i+1)}function back(){show(i-1)}
+function toggleReveal(){var box=s[i].querySelector('.ans');if(!box)return;box.classList.toggle('shown')}
+document.getElementById('prev').onclick=back;document.getElementById('next').onclick=advance;
+document.addEventListener('click',function(e){if(e.target.classList.contains('reveal-btn'))toggleReveal()});
 document.addEventListener('keydown',function(e){var k=e.key;
-if(k==='ArrowLeft'||k===' '||k==='PageDown'){e.preventDefault();show(i+1)}else if(k==='ArrowRight'||k==='PageUp'){e.preventDefault();show(i-1)}});
+if(k==='ArrowLeft'||k==='PageDown'){e.preventDefault();advance()}
+else if(k==='ArrowRight'||k==='PageUp'){e.preventDefault();back()}
+else if(k===' '||k==='Enter'||k==='r'||k==='R'){e.preventDefault();toggleReveal()}});
 var h=parseInt((location.hash||'').slice(1),10);show(h>0?h-1:0)})();
 """
 
@@ -117,22 +147,49 @@ def render(md_text):
     return out
 
 
+def load_board_answers(md_path):
+    """Load the optional teacher-only reveal content for a lesson's board deck.
+
+    Lives at units/<unit>/teacher/<stem>-board-answers.md, keyed by the exact '## ' heading text
+    it answers. The file's own leading text (title, notes to the teacher) is documentation, not a
+    reveal for the lesson's intro slide, so only its '## ' sections are used. Returns {} if absent --
+    a lesson with no such file renders with no reveal panels, same as before this feature existed.
+    """
+    path = md_path.parents[1] / "teacher" / (md_path.stem + "-board-answers.md")
+    if not path.exists():
+        return {}
+    _, sections = split_sections(path.read_text(encoding="utf-8"))
+    return dict(sections)
+
+
+def reveal_html(answer_md):
+    return (
+        '<button class="reveal-btn" type="button">הצג תשובה</button>'
+        '<div class="ans"><span class="tag">תשובה</span>%s</div>' % render(answer_md)
+    )
+
+
 def build(md_path):
     text = md_path.read_text(encoding="utf-8")
     intro, sections = split_sections(text)
     m = re.search(r"^# (.+)$", intro, re.M)
     title = m.group(1).strip() if m else md_path.stem
+    answers = load_board_answers(md_path)
     slides = [render(intro)]
     for heading, body in sections:
         if TEACHER_HEADING.search(heading):
             continue
-        slides.append(render("## %s\n\n%s" % (heading, body)))
+        slide = render("## %s\n\n%s" % (heading, body))
+        if heading in answers:
+            slide += reveal_html(answers[heading])
+        slides.append(slide)
     body = "\n".join('<section class="slide">\n%s\n</section>' % s for s in slides)
     return (
         '<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-        "<title>%s</title>\n<style>%s</style>\n</head>\n<body>\n<div class=\"deck\">\n<main>\n%s\n</main>\n"
+        "<title>%s</title>\n<style>%s</style>\n</head>\n<body>\n<div class=\"deck\">\n<main><div class=\"stage\">\n%s\n</div></main>\n"
         '<nav><button id="prev" type="button">הקודם</button><span id="pos"></span>'
+        '<span id="hint">רווח/Enter להצגת תשובה &middot; &#8592; &#8594; לדפדוף</span>'
         '<button id="next" type="button">הבא</button></nav>\n</div>\n<script>%s</script>\n</body>\n</html>\n'
         % (html.escape(title), CSS, body, JS)
     )

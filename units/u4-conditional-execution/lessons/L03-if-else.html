@@ -27,6 +27,8 @@ pre code{background:none;padding:0}
 .alert{border-inline-start:5px solid var(--accent);background:var(--note);border-radius:8px;padding:6px 14px;margin:.8em 0}
 .alert.tip{background:var(--tip)}.alert.warning,.alert.caution{background:var(--warn)}
 .alert .t{font-weight:700;display:block;color:var(--muted);font-size:.8em;letter-spacing:.04em}
+.quiz-row{display:flex;gap:20px;align-items:flex-start}
+.quiz-row>.qcol{flex:1;min-width:0}
 .reveal-btn{display:block;margin:.9em 0 .3em;font:inherit;font-size:.85em;font-weight:700;padding:7px 18px;
 border-radius:8px;border:1px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer}
 .reveal-btn:hover{background:var(--accent-soft)}
@@ -43,12 +45,12 @@ nav button{padding:8px 20px;border-radius:8px;border:1px solid var(--line);backg
 nav button:hover{border-color:var(--accent);color:var(--accent)}
 #pos{min-width:5.5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-weight:600}
 #hint{font-size:.78em;color:var(--muted)}
-@media (max-width:600px){body{font-size:16px}.slide{padding:14px}main{padding:8px}}
+@media (max-width:600px){body{font-size:16px}.slide{padding:14px}main{padding:8px}.quiz-row{flex-direction:column}}
 @media print{html,body{height:auto}body{background:#fff;color:#000;font-size:14pt}nav{display:none}.deck,main,.stage{display:block;padding:0;max-height:none}
 .slide{position:static;display:block!important;opacity:1!important;transform:none!important;max-width:none;border:0;border-radius:0;
 padding:0;overflow:visible;page-break-after:always;break-after:page}
 .slide:last-child{page-break-after:auto}.alert,pre,th,code{background:#fff!important;border:1px solid #999}
-.reveal-btn,.ans{display:none!important}}
+.quiz-row{display:block!important}.ans-col{display:none!important}}
 </style>
 </head>
 <body>
@@ -62,10 +64,13 @@ padding:0;overflow:visible;page-break-after:always;break-after:page}
 <p><span class="t">IMPORTANT</span></p>
 <p>התשובה לשאלה (<code>True</code> או <code>False</code>) קובעת אילו שורות ירוצו.</p>
 </div>
+<div class="alert note">
+<p><span class="t">NOTE</span></p>
+<p>היום ללא מחשבים: המורה מריץ/ה כל תוכנית על המחשב. אתם חוזים לפני כל הרצה, וכותבים תשובות במחברת.</p>
+</div>
 </section>
 <section class="slide">
-<h2>חזרה: השוואות וקשרים לוגיים (4.1–4.2)</h2>
-<div dir="rtl">
+<h2>חזרה: השוואות וקשרים לוגיים (4.1–4.2)</h2><div class="quiz-row"><div class="qcol"><div dir="rtl">
 <ul>
 <li>אופרטורי יחס (4.1): <code>== != &gt; &lt; &gt;= &lt;=</code>. התוצאה תמיד <code>True</code> או <code>False</code>.</li>
 <li>קשרים לוגיים (4.2): <code>and</code> אמת רק כששני הצדדים אמת. <code>or</code> אמת כשלפחות צד אחד אמת. <code>not</code> הופך את התשובה.</li>
@@ -93,7 +98,7 @@ padding:0;overflow:visible;page-break-after:always;break-after:page}
 </tr>
 </tbody>
 </table>
-</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><table>
+</div></div><div class="qcol ans-col"><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><table>
 <thead>
 <tr>
 <th><code>age</code></th>
@@ -113,11 +118,10 @@ padding:0;overflow:visible;page-break-after:always;break-after:page}
 </tr>
 </tbody>
 </table>
-<p>הגבולות (12 ו-18) נכללים בגלל <code>&gt;=</code>/<code>&lt;=</code>.</p></div>
+<p>הגבולות (12 ו-18) נכללים בגלל <code>&gt;=</code>/<code>&lt;=</code>.</p></div></div></div>
 </section>
 <section class="slide">
-<h2>1. חימום: טבלת מעקב</h2>
-<p>פתחו את <code>Decisions_Starter.py</code>. אל תריצו עדיין!</p>
+<h2>1. חימום: טבלת מעקב</h2><div class="quiz-row"><div class="qcol"><p>המורה יריץ את התוכנית הבאה על המחשב, שורה אחר שורה. לפני כן — חזו: השלימו את הטבלה.</p>
 <pre><code class="language-python"># Delivery discount: which branch runs?
 amount = 49
 
@@ -128,7 +132,6 @@ else:
 
 print(&quot;Order saved&quot;)
 </code></pre>
-<p>השלימו את הטבלה. אחר כך שנו את <code>amount</code> והריצו כל מקרה.</p>
 <div dir="rtl">
 <table>
 <thead>
@@ -156,7 +159,8 @@ print(&quot;Order saved&quot;)
 </tr>
 </tbody>
 </table>
-</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><table>
+</div>
+<p>המורה ישנה את <code>amount</code> ל-50 ול-80 ויריץ שוב. בדקו מול התחזית שלכם.</p></div><div class="qcol ans-col"><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><table>
 <thead>
 <tr>
 <th><code>amount</code></th>
@@ -182,22 +186,20 @@ print(&quot;Order saved&quot;)
 </tr>
 </tbody>
 </table>
-<p>50 נכלל כי התנאי הוא <code>&gt;=</code>.</p></div>
+<p>50 נכלל כי התנאי הוא <code>&gt;=</code>.</p></div></div></div>
 </section>
 <section class="slide">
-<h2>2. משימה 1: עובר או לא</h2>
-<p>כתבו קוד שקולט ציון (<code>input</code>, המירו למספר) ומדפיס <code>Passed</code> אם הציון 60 ומעלה, ואחרת <code>Try again</code>.</p>
-<p>בדקו את הגבול: 59, 60 ו-61. חזו לפני כל הרצה.</p><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><pre><code class="language-python">score = int(input(&quot;Score: &quot;))
+<h2>2. משימה 1: עובר או לא</h2><div class="quiz-row"><div class="qcol"><p>תלמיד עובר רק אם הציון 60 ומעלה; אחרת הוא מתבקש לנסות שוב.</p>
+<p>חזו (כתבו במחברת): מה תדפיס התוכנית לכל ציון — 59? 60? 61? המורה ירוץ את התוכנית ותבדקו מול התחזית שלכם.</p></div><div class="qcol ans-col"><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><pre><code class="language-python">score = int(input(&quot;Score: &quot;))
 if score &gt;= 60:
     print(&quot;Passed&quot;)
 else:
     print(&quot;Try again&quot;)
 </code></pre>
-<p>בדיקת גבול: 59 → <code>Try again</code>, 60 → <code>Passed</code>, 61 → <code>Passed</code>.</p></div>
+<p>בדיקת גבול: 59 → <code>Try again</code>, 60 → <code>Passed</code>, 61 → <code>Passed</code>.</p></div></div></div>
 </section>
 <section class="slide">
-<h2>3. משימה 2: מצאו את הבאגים</h2>
-<p>פתחו את <code>ScoreBug_Starter.py</code>:</p>
+<h2>3. משימה 2: מצאו את הבאגים</h2><div class="quiz-row"><div class="qcol"><p>המורה יריץ את הקוד הבא על המחשב, שורה אחר שורה:</p>
 <pre><code class="language-python"># Fix ONE bug per run, then run again.
 score = int(input(&quot;Score: &quot;))
 if score = 100
@@ -207,12 +209,12 @@ print(&quot;Not perfect&quot;)
 </code></pre>
 <div dir="rtl">
 <ol>
-<li>מריצים וקוראים את הודעת השגיאה.</li>
-<li>מתקנים באג <strong>אחד</strong> בלבד, ומריצים שוב.</li>
+<li>המורה מריץ/ה וקורא/ת את הודעת השגיאה. כתבו אותה במחברת.</li>
+<li>יחד מזהים ומתקנים באג <strong>אחד</strong> בלבד; המורה מריץ/ה שוב.</li>
 <li>חוזרים על זה עד שהתוכנית עובדת. כמה הודעות שגיאה שונות קיבלתם?</li>
-<li>מעתיקים את הקוד המתוקן לקובץ שלכם. בודקים עם 100 ועם 99.</li>
+<li>העתיקו את הקוד המתוקן הסופי למחברת. מה הפלט עם 100? עם 99?</li>
 </ol>
-</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p>הודעות השגיאה מופיעות בדיוק בסדר הזה — מתקנים אחת בכל הרצה:</p>
+</div></div><div class="qcol ans-col"><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p>הודעות השגיאה מופיעות בדיוק בסדר הזה — מתקנים אחת בכל הרצה:</p>
 <ol>
 <li><code>if score = 100</code> ← <code>SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?</code> → תיקון ל-<code>==</code></li>
 <li><code>if score == 100</code> (בלי <code>:</code>) ← <code>SyntaxError: expected ':'</code> → מוסיפים <code>:</code></li>
@@ -224,35 +226,30 @@ if score == 100:
     print(&quot;Perfect&quot;)
 else:
     print(&quot;Not perfect&quot;)
-</code></pre></div>
+</code></pre></div></div></div>
 </section>
 <section class="slide">
-<h2>4. משימה 3: מסננת קלט</h2>
-<p>כתבו קוד שקולט את רמת הסוללה ומדפיס <code>Valid battery</code> אם היא בין 0 ל-100, כולל. אחרת הוא מדפיס <code>Invalid battery</code>.</p>
-<p>בדקו עם מינוס 5, עם 0, עם 57, עם 100 ועם 101.</p><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><pre><code class="language-python">battery = int(input(&quot;Battery: &quot;))
+<h2>4. משימה 3: מסננת קלט</h2><div class="quiz-row"><div class="qcol"><p>רמת סוללה תקינה היא בין 0 ל-100, כולל.</p>
+<p>חזו (כתבו במחברת): מה תדפיס התוכנית לכל רמה — מינוס 5? 0? 57? 100? 101? המורה ירוץ את התוכנית ותבדקו.</p></div><div class="qcol ans-col"><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><pre><code class="language-python">battery = int(input(&quot;Battery: &quot;))
 if battery &gt;= 0 and battery &lt;= 100:
     print(&quot;Valid battery&quot;)
 else:
     print(&quot;Invalid battery&quot;)
 </code></pre>
-<p>בדיקות: ‑5 → <code>Invalid battery</code>, 0 → <code>Valid battery</code>, 57 → <code>Valid battery</code>, 100 → <code>Valid battery</code>, 101 → <code>Invalid battery</code>.</p></div>
+<p>בדיקות: ‑5 → <code>Invalid battery</code>, 0 → <code>Valid battery</code>, 57 → <code>Valid battery</code>, 100 → <code>Valid battery</code>, 101 → <code>Invalid battery</code>.</p></div></div></div>
 </section>
 <section class="slide">
-<h2>5. משימה 4: הגדול משניים</h2>
-<p>כתבו קוד שקולט שני מספרים שלמים ומדפיס <code>Largest: ...</code> עם הגדול מביניהם.</p>
-<p>בדקו עם (3, 8), עם (9, 2) ועם (5, 5). מה מודפס כששניהם שווים? האם זה משנה?</p><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><pre><code class="language-python">first = int(input(&quot;First: &quot;))
+<h2>5. משימה 4: הגדול משניים</h2><div class="quiz-row"><div class="qcol"><p>חזו (כתבו במחברת): תוכנית מוצאת ומדפיסה את הגדול משני מספרים. מה היא תדפיס לזוגות (3, 8), (9, 2) ו-(5, 5)? מה קורה כששניהם שווים — האם זה משנה?</p></div><div class="qcol ans-col"><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><pre><code class="language-python">first = int(input(&quot;First: &quot;))
 second = int(input(&quot;Second: &quot;))
 if first &gt;= second:
     print(&quot;Largest:&quot;, first)
 else:
     print(&quot;Largest:&quot;, second)
 </code></pre>
-<p>בדיקות: (3, 8) → <code>Largest: 8</code>, (9, 2) → <code>Largest: 9</code>, (5, 5) → <code>Largest: 5</code>. כששניהם שווים, התנאי <code>&gt;=</code> עדיין נכון, אז מודפס הערך (הזהה) של שניהם — זה לא משנה הלכה למעשה איזה משתנה "ניצח".</p></div>
+<p>בדיקות: (3, 8) → <code>Largest: 8</code>, (9, 2) → <code>Largest: 9</code>, (5, 5) → <code>Largest: 5</code>. כששניהם שווים, התנאי <code>&gt;=</code> עדיין נכון, אז מודפס הערך (הזהה) של שניהם — זה לא משנה הלכה למעשה איזה משתנה "ניצח".</p></div></div></div>
 </section>
 <section class="slide">
-<h2>6. משימה 5 (אתגר): ספרות</h2>
-<p>כתבו קוד שקולט מספר דו-ספרתי (10 עד 99). אם המספר זוגי הוא מדפיס <code>Sum: ...</code> (סכום שתי הספרות). אם הוא אי-זוגי הוא מדפיס <code>Product: ...</code> (מכפלת שתי הספרות).</p>
-<p>בדקו עם 24, עם 35, עם 10 ועם 99.</p><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><pre><code class="language-python">number = int(input(&quot;Two-digit number: &quot;))
+<h2>6. משימה 5 (אתגר): ספרות</h2><div class="quiz-row"><div class="qcol"><p>חזו (כתבו במחברת): תוכנית בודקת מספר דו-ספרתי (10 עד 99) — אם הוא זוגי היא מדפיסה את סכום שתי הספרות, ואם אי-זוגי את מכפלתן. מה תדפיס לכל מספר — 24? 35? 10? 99?</p></div><div class="qcol ans-col"><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><pre><code class="language-python">number = int(input(&quot;Two-digit number: &quot;))
 tens = number // 10
 ones = number % 10
 if number % 2 == 0:
@@ -260,12 +257,7 @@ if number % 2 == 0:
 else:
     print(&quot;Product:&quot;, tens * ones)
 </code></pre>
-<p>בדיקות: 24 → <code>Sum: 6</code>, 35 → <code>Product: 15</code>, 10 → <code>Sum: 1</code>, 99 → <code>Product: 81</code>.</p></div>
-</section>
-<section class="slide">
-<h2>7. מתעדים ושומרים</h2>
-<p>מעל כל קטע קוד — הערה קצרה שאומרת איזו משימה זאת. בודקים ומריצים לפני שעוברים למשימה הבאה.</p>
-<p>שומרים: <code>File › Save As</code> ← <code>G7_U4_M2_Decisions_&lt;Name&gt;.py</code></p>
+<p>בדיקות: 24 → <code>Sum: 6</code>, 35 → <code>Product: 15</code>, 10 → <code>Sum: 1</code>, 99 → <code>Product: 81</code>.</p></div></div></div>
 </section>
 <section class="slide">
 <h2>דף עזר</h2>
@@ -293,8 +285,7 @@ print(&quot;Done&quot;)
 </div>
 </section>
 <section class="slide">
-<h2>בדיקת יציאה: כתבו במחברת</h2>
-<div dir="rtl">
+<h2>בדיקת יציאה: כתבו במחברת</h2><div class="quiz-row"><div class="qcol"><div dir="rtl">
 <p>כתבו במחברת תשובה לכל שאלה, במשפט אחד:</p>
 <ol>
 <li>מתי גוף ה-<code>if</code> רץ?</li>
@@ -302,11 +293,11 @@ print(&quot;Done&quot;)
 <li>כמה מסלולים של <code>if/else</code> רצים בהרצה אחת?</li>
 </ol>
 <p>הנקודה המרכזית של היום: <strong>התשובה לשאלה (<code>True</code> או <code>False</code>) קובעת אילו שורות ירוצו.</strong></p>
-</div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><ol>
+</div></div><div class="qcol ans-col"><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><ol>
 <li>מתי גוף ה-<code>if</code> רץ? — כשהתנאי <code>True</code>.</li>
 <li>מה מסמנת ההזחה? — אילו שורות שייכות לגוף ה-<code>if</code>/ה-<code>else</code>.</li>
 <li>כמה מסלולים של <code>if/else</code> רצים בהרצה אחת? — בדיוק אחד.</li>
-</ol></div>
+</ol></div></div></div>
 </section>
 </div></main>
 <nav><button id="prev" type="button">הקודם</button><span id="pos"></span><span id="hint">רווח/Enter להצגת תשובה &middot; &#8592; &#8594; לדפדוף</span><button id="next" type="button">הבא</button></nav>

@@ -43,6 +43,8 @@ pre code{background:none;padding:0}
 .alert{border-inline-start:5px solid var(--accent);background:var(--note);border-radius:8px;padding:6px 14px;margin:.8em 0}
 .alert.tip{background:var(--tip)}.alert.warning,.alert.caution{background:var(--warn)}
 .alert .t{font-weight:700;display:block;color:var(--muted);font-size:.8em;letter-spacing:.04em}
+.quiz-row{display:flex;gap:20px;align-items:flex-start}
+.quiz-row>.qcol{flex:1;min-width:0}
 .reveal-btn{display:block;margin:.9em 0 .3em;font:inherit;font-size:.85em;font-weight:700;padding:7px 18px;
 border-radius:8px;border:1px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer}
 .reveal-btn:hover{background:var(--accent-soft)}
@@ -59,12 +61,12 @@ nav button{padding:8px 20px;border-radius:8px;border:1px solid var(--line);backg
 nav button:hover{border-color:var(--accent);color:var(--accent)}
 #pos{min-width:5.5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-weight:600}
 #hint{font-size:.78em;color:var(--muted)}
-@media (max-width:600px){body{font-size:16px}.slide{padding:14px}main{padding:8px}}
+@media (max-width:600px){body{font-size:16px}.slide{padding:14px}main{padding:8px}.quiz-row{flex-direction:column}}
 @media print{html,body{height:auto}body{background:#fff;color:#000;font-size:14pt}nav{display:none}.deck,main,.stage{display:block;padding:0;max-height:none}
 .slide{position:static;display:block!important;opacity:1!important;transform:none!important;max-width:none;border:0;border-radius:0;
 padding:0;overflow:visible;page-break-after:always;break-after:page}
 .slide:last-child{page-break-after:auto}.alert,pre,th,code{background:#fff!important;border:1px solid #999}
-.reveal-btn,.ans{display:none!important}}
+.quiz-row{display:block!important}.ans-col{display:none!important}}
 """
 
 JS = """
@@ -161,9 +163,12 @@ def load_board_answers(md_path):
 
 def reveal_html(answer_md):
     return (
-        '<button class="reveal-btn" type="button">הצג תשובה</button>'
-        '<div class="ans"><span class="tag">תשובה</span>%s</div>' % render(answer_md)
+        '<div class="qcol ans-col"><button class="reveal-btn" type="button">הצג תשובה</button>'
+        '<div class="ans"><span class="tag">תשובה</span>%s</div></div>' % render(answer_md)
     )
+
+
+HEADING_RE = re.compile(r"(<h2[^>]*>.*?</h2>)\s*(.*)", re.S)
 
 
 def build(md_path):
@@ -176,9 +181,13 @@ def build(md_path):
     for heading, body in sections:
         if TEACHER_HEADING.search(heading):
             continue
-        slide = render("## %s\n\n%s" % (heading, body))
+        full = render("## %s\n\n%s" % (heading, body))
         if heading in answers:
-            slide += reveal_html(answers[heading])
+            hm = HEADING_RE.match(full)
+            h2_html, rest_html = hm.groups() if hm else ("", full)
+            slide = h2_html + '<div class="quiz-row"><div class="qcol">%s</div>%s</div>' % (rest_html, reveal_html(answers[heading]))
+        else:
+            slide = full
         slides.append(slide)
     body = "\n".join('<section class="slide">\n%s\n</section>' % s for s in slides)
     return (

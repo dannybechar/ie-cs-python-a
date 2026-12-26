@@ -6,6 +6,8 @@ Headings below must match `lessons/L03-if-else.md`'s own `## ` headings exactly 
 
 **Correction (2026-12-26):** the teacher flagged that the lesson page asked students to wrap each task in a `def`-named function, even though students have not reliably retained `def`/function syntax since its brief intro in 1.1 — this overrides that part of the originally-approved plan. Every task below is now plain top-level code (`input()`/`if`/`else`, no `def`); function practice returns when Unit 8 covers it properly. The reference sheet ("דף עזר") also moved from the lesson's opening to just before the exit ticket — it's review/cheat-sheet material, more useful before a test than as the first thing shown during first-exposure teaching.
 
+**Correction 2 (2026-12-26, same day):** the class will not be in the computer lab tomorrow. Every task on the lesson page was reworded from "write code that..." to "predict what this program will print for test values ..." — the teacher demonstrates by running the code on their own machine (projected), students predict first and write answers in their notebook, then the teacher runs it and the class checks. The code blocks below are unchanged (they were already the hidden reveal answer, now doing double duty as what the teacher actually projects/types); only the lesson page's *visible* task wording changed, not this file's content.
+
 ## חזרה: השוואות וקשרים לוגיים (4.1–4.2)
 
 | `age` | 11 | 12 | 18 | 19 |

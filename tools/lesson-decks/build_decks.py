@@ -22,11 +22,8 @@ ROOT = Path(__file__).resolve().parents[2]
 TEACHER_HEADING = re.compile(r"(?i)\b(solutions?|answers?|answer key|key|teacher)\b|פתרון|תשובה|תשובות|מפתח|למורה|הערת מורה")
 
 CSS = """
-:root{--bg:#f9fafb;--card:#fff;--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--accent-soft:#eff6ff;
+:root{color-scheme:light;--bg:#f9fafb;--card:#fff;--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--accent-soft:#eff6ff;
 --code:#f3f4f6;--note:#eff6ff;--tip:#ecfdf5;--warn:#fffbeb;--ans-bg:#ecfdf5;--ans-fg:#047857;--ans-line:#a7f3d0}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10141c;--card:#171d29;--fg:#e8ecf5;--muted:#9aa5bd;
---line:#2a3347;--accent:#7fb0ff;--accent-soft:#1b2940;--code:#0e121a;--note:#16233d;--tip:#12301f;--warn:#3a2f10;
---ans-bg:#0f2a21;--ans-fg:#6ee7b7;--ans-line:#1f4a3a}}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--fg);font:18px/1.6 "Segoe UI","Heebo",Arial,sans-serif}
 .deck{display:flex;flex-direction:column;height:100%}
@@ -187,6 +184,7 @@ def build(md_path):
     return (
         '<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        '<meta name="color-scheme" content="light only">\n'
         "<title>%s</title>\n<style>%s</style>\n</head>\n<body>\n<div class=\"deck\">\n<main><div class=\"stage\">\n%s\n</div></main>\n"
         '<nav><button id="prev" type="button">הקודם</button><span id="pos"></span>'
         '<span id="hint">רווח/Enter להצגת תשובה &middot; &#8592; &#8594; לדפדוף</span>'

@@ -116,31 +116,6 @@ padding:0;overflow:visible;page-break-after:always;break-after:page}
 <p>הגבולות (12 ו-18) נכללים בגלל <code>&gt;=</code>/<code>&lt;=</code>.</p></div>
 </section>
 <section class="slide">
-<h2>דף עזר</h2>
-<pre><code class="language-python">number = int(input(&quot;Number: &quot;))
-if number % 2 == 0:
-    print(&quot;Even&quot;)
-else:
-    print(&quot;Odd&quot;)
-print(&quot;Done&quot;)
-</code></pre>
-<div dir="rtl">
-<ul>
-<li>אחרי התנאי — נקודתיים <code>:</code></li>
-<li>גוף ה-<code>if</code> וגוף ה-<code>else</code> — מוזחים (4 רווחים).</li>
-<li>בכל הרצה רץ <strong>מסלול אחד בדיוק</strong>: <code>if</code> או <code>else</code>.</li>
-<li>השורה <code>print("Done")</code> לא מוזחת, ולכן היא רצה תמיד.</li>
-<li>ספרת העשרות של מספר דו-ספרתי: <code>number // 10</code>. ספרת האחדות: <code>number % 10</code>.</li>
-<li>"אי-זוגי" אפשר לכתוב גם <code>not (number % 2 == 0)</code>.</li>
-<li>תנאי עם שני מסלולים נקרא <strong>תנאי פשוט</strong>. בבחינה קוראים לפונקציה <strong>פעולה</strong>.</li>
-</ul>
-</div>
-<div class="alert tip">
-<p><span class="t">TIP</span></p>
-<p>שגיאה? קוראים את ההודעה, מתקנים דבר אחד, ומריצים שוב.</p>
-</div>
-</section>
-<section class="slide">
 <h2>1. חימום: טבלת מעקב</h2>
 <p>פתחו את <code>Decisions_Starter.py</code>. אל תריצו עדיין!</p>
 <pre><code class="language-python"># Delivery discount: which branch runs?
@@ -211,13 +186,12 @@ print(&quot;Order saved&quot;)
 </section>
 <section class="slide">
 <h2>2. משימה 1: עובר או לא</h2>
-<p>כתבו פונקציה בשם <code>grade_check()</code> שקולטת ציון ומדפיסה <code>Passed</code> אם הציון 60 ומעלה, ואחרת <code>Try again</code>.</p>
-<p>בדקו את הגבול: 59, 60 ו-61. חזו לפני כל הרצה.</p><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><pre><code class="language-python">def grade_check():
-    score = int(input(&quot;Score: &quot;))
-    if score &gt;= 60:
-        print(&quot;Passed&quot;)
-    else:
-        print(&quot;Try again&quot;)
+<p>כתבו קוד שקולט ציון (<code>input</code>, המירו למספר) ומדפיס <code>Passed</code> אם הציון 60 ומעלה, ואחרת <code>Try again</code>.</p>
+<p>בדקו את הגבול: 59, 60 ו-61. חזו לפני כל הרצה.</p><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><pre><code class="language-python">score = int(input(&quot;Score: &quot;))
+if score &gt;= 60:
+    print(&quot;Passed&quot;)
+else:
+    print(&quot;Try again&quot;)
 </code></pre>
 <p>בדיקת גבול: 59 → <code>Try again</code>, 60 → <code>Passed</code>, 61 → <code>Passed</code>.</p></div>
 </section>
@@ -236,7 +210,7 @@ print(&quot;Not perfect&quot;)
 <li>מריצים וקוראים את הודעת השגיאה.</li>
 <li>מתקנים באג <strong>אחד</strong> בלבד, ומריצים שוב.</li>
 <li>חוזרים על זה עד שהתוכנית עובדת. כמה הודעות שגיאה שונות קיבלתם?</li>
-<li>מעתיקים את הקוד המתוקן לפונקציה בשם <code>perfect_check()</code> בקובץ שלכם. בודקים עם 100 ועם 99.</li>
+<li>מעתיקים את הקוד המתוקן לקובץ שלכם. בודקים עם 100 ועם 99.</li>
 </ol>
 </div><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><p>הודעות השגיאה מופיעות בדיוק בסדר הזה — מתקנים אחת בכל הרצה:</p>
 <ol>
@@ -254,47 +228,69 @@ else:
 </section>
 <section class="slide">
 <h2>4. משימה 3: מסננת קלט</h2>
-<p>כתבו פונקציה בשם <code>battery_filter()</code> שקולטת את רמת הסוללה ומדפיסה <code>Valid battery</code> אם היא בין 0 ל-100, כולל. אחרת היא מדפיסה <code>Invalid battery</code>.</p>
-<p>בדקו עם מינוס 5, עם 0, עם 57, עם 100 ועם 101.</p><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><pre><code class="language-python">def battery_filter():
-    battery = int(input(&quot;Battery: &quot;))
-    if battery &gt;= 0 and battery &lt;= 100:
-        print(&quot;Valid battery&quot;)
-    else:
-        print(&quot;Invalid battery&quot;)
+<p>כתבו קוד שקולט את רמת הסוללה ומדפיס <code>Valid battery</code> אם היא בין 0 ל-100, כולל. אחרת הוא מדפיס <code>Invalid battery</code>.</p>
+<p>בדקו עם מינוס 5, עם 0, עם 57, עם 100 ועם 101.</p><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><pre><code class="language-python">battery = int(input(&quot;Battery: &quot;))
+if battery &gt;= 0 and battery &lt;= 100:
+    print(&quot;Valid battery&quot;)
+else:
+    print(&quot;Invalid battery&quot;)
 </code></pre>
 <p>בדיקות: ‑5 → <code>Invalid battery</code>, 0 → <code>Valid battery</code>, 57 → <code>Valid battery</code>, 100 → <code>Valid battery</code>, 101 → <code>Invalid battery</code>.</p></div>
 </section>
 <section class="slide">
 <h2>5. משימה 4: הגדול משניים</h2>
-<p>כתבו פונקציה בשם <code>max_of_two()</code> שקולטת שני מספרים שלמים ומדפיסה <code>Largest: ...</code> עם הגדול מביניהם.</p>
-<p>בדקו עם (3, 8), עם (9, 2) ועם (5, 5). מה מודפס כששניהם שווים? האם זה משנה?</p><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><pre><code class="language-python">def max_of_two():
-    first = int(input(&quot;First: &quot;))
-    second = int(input(&quot;Second: &quot;))
-    if first &gt;= second:
-        print(&quot;Largest:&quot;, first)
-    else:
-        print(&quot;Largest:&quot;, second)
+<p>כתבו קוד שקולט שני מספרים שלמים ומדפיס <code>Largest: ...</code> עם הגדול מביניהם.</p>
+<p>בדקו עם (3, 8), עם (9, 2) ועם (5, 5). מה מודפס כששניהם שווים? האם זה משנה?</p><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><pre><code class="language-python">first = int(input(&quot;First: &quot;))
+second = int(input(&quot;Second: &quot;))
+if first &gt;= second:
+    print(&quot;Largest:&quot;, first)
+else:
+    print(&quot;Largest:&quot;, second)
 </code></pre>
 <p>בדיקות: (3, 8) → <code>Largest: 8</code>, (9, 2) → <code>Largest: 9</code>, (5, 5) → <code>Largest: 5</code>. כששניהם שווים, התנאי <code>&gt;=</code> עדיין נכון, אז מודפס הערך (הזהה) של שניהם — זה לא משנה הלכה למעשה איזה משתנה "ניצח".</p></div>
 </section>
 <section class="slide">
 <h2>6. משימה 5 (אתגר): ספרות</h2>
-<p>כתבו פונקציה בשם <code>digits_check()</code> שקולטת מספר דו-ספרתי (10 עד 99). אם המספר זוגי היא מדפיסה <code>Sum: ...</code> (סכום שתי הספרות). אם הוא אי-זוגי היא מדפיסה <code>Product: ...</code> (מכפלת שתי הספרות).</p>
-<p>בדקו עם 24, עם 35, עם 10 ועם 99.</p><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><pre><code class="language-python">def digits_check():
-    number = int(input(&quot;Two-digit number: &quot;))
-    tens = number // 10
-    ones = number % 10
-    if number % 2 == 0:
-        print(&quot;Sum:&quot;, tens + ones)
-    else:
-        print(&quot;Product:&quot;, tens * ones)
+<p>כתבו קוד שקולט מספר דו-ספרתי (10 עד 99). אם המספר זוגי הוא מדפיס <code>Sum: ...</code> (סכום שתי הספרות). אם הוא אי-זוגי הוא מדפיס <code>Product: ...</code> (מכפלת שתי הספרות).</p>
+<p>בדקו עם 24, עם 35, עם 10 ועם 99.</p><button class="reveal-btn" type="button">הצג תשובה</button><div class="ans"><span class="tag">תשובה</span><pre><code class="language-python">number = int(input(&quot;Two-digit number: &quot;))
+tens = number // 10
+ones = number % 10
+if number % 2 == 0:
+    print(&quot;Sum:&quot;, tens + ones)
+else:
+    print(&quot;Product:&quot;, tens * ones)
 </code></pre>
 <p>בדיקות: 24 → <code>Sum: 6</code>, 35 → <code>Product: 15</code>, 10 → <code>Sum: 1</code>, 99 → <code>Product: 81</code>.</p></div>
 </section>
 <section class="slide">
 <h2>7. מתעדים ושומרים</h2>
-<p>מעל כל פונקציה — הערה. רק זימון אחד פעיל.</p>
+<p>מעל כל קטע קוד — הערה קצרה שאומרת איזו משימה זאת. בודקים ומריצים לפני שעוברים למשימה הבאה.</p>
 <p>שומרים: <code>File › Save As</code> ← <code>G7_U4_M2_Decisions_&lt;Name&gt;.py</code></p>
+</section>
+<section class="slide">
+<h2>דף עזר</h2>
+<pre><code class="language-python">number = int(input(&quot;Number: &quot;))
+if number % 2 == 0:
+    print(&quot;Even&quot;)
+else:
+    print(&quot;Odd&quot;)
+print(&quot;Done&quot;)
+</code></pre>
+<div dir="rtl">
+<ul>
+<li>אחרי התנאי — נקודתיים <code>:</code></li>
+<li>גוף ה-<code>if</code> וגוף ה-<code>else</code> — מוזחים (4 רווחים).</li>
+<li>בכל הרצה רץ <strong>מסלול אחד בדיוק</strong>: <code>if</code> או <code>else</code>.</li>
+<li>השורה <code>print("Done")</code> לא מוזחת, ולכן היא רצה תמיד.</li>
+<li>ספרת העשרות של מספר דו-ספרתי: <code>number // 10</code>. ספרת האחדות: <code>number % 10</code>.</li>
+<li>"אי-זוגי" אפשר לכתוב גם <code>not (number % 2 == 0)</code>.</li>
+<li>תנאי עם שני מסלולים נקרא <strong>תנאי פשוט</strong>. בבחינה קוראים לפונקציה <strong>פעולה</strong>.</li>
+</ul>
+</div>
+<div class="alert tip">
+<p><span class="t">TIP</span></p>
+<p>שגיאה? קוראים את ההודעה, מתקנים דבר אחד, ומריצים שוב.</p>
+</div>
 </section>
 <section class="slide">
 <h2>בדיקת יציאה: כתבו במחברת</h2>

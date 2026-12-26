@@ -11,6 +11,8 @@
 **Source of inspiration:** the teacher's draft `chapter4_session2_if_else_ready_v2.pptx` (warm-up, examples, error lab and delivery trace kept; lab time added; digits, `not` and max of two added after the Phase 5 audit; the discount challenge moved to the take-home pack)  
 **Tool-dependence rule:** Keep lesson content IDE-neutral. Any tool-specific instruction must be isolated and labeled **Tool Note – Thonny**.
 
+**Correction (2026-12-26):** every task below that describes a "function" (`grade_check()`, `perfect_check()`, `battery_filter()`, `max_of_two()`, `digits_check()`) is now taught and assessed as **plain top-level code** instead — the teacher found students have not reliably retained `def`/function syntax since its brief intro in 1.1, so this plan's original "one function per task, reinforcing Unit 1" design (still reflected in `solutions/Decisions_Reference.py`, kept as the teacher's own reference) is not how the lesson page or lab now ask students to write it. The task content, test values and minute timings below are unchanged — only the "wrap it in a function named X()" framing is dropped from what students are asked to produce. The lesson page's reference sheet ("דף עזר") also moved from its opening position to just before the exit ticket, per the same correction: it's review/cheat-sheet material, more useful before a test than as the first thing students see.
+
 ---
 
 ## 1. Position in Unit 4

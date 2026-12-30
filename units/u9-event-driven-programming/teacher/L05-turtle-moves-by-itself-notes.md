@@ -3,7 +3,7 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: The Turtle Moves by Itself — Animation with a Timer
 
-> **Taught on Sun 13 Jun 2027 (post-exam schedule, confirmed 2026-12-30), standalone meeting, full 90 minutes.**
+> **Taught on Sun 13 Jun 2027 (post-exam schedule, re-mapped 2026-12-30 the same day once 20 Jun was confirmed not a normal teaching day), sharing its meeting with a trimmed 9.6 (final checkpoint) afterward. 9.5 keeps the larger share of the 90 minutes since the timer-based animation mechanism is genuinely new, not review. See `course-map.md`'s post-exam mapping table.**
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  

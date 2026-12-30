@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מבחן T2 – כל החומר הנבחן</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--fg:#1d2433;--muted:#5a6478;--accent:#1f5fbf;--line:#9aa5bd;--code:#eef1f8}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:18px/1.45 "Segoe UI",Arial,sans-serif;max-width:900px;margin:0 auto;padding:18px}
+h1{font-size:1.4em;text-align:center;margin:.2em 0}
+.meta{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:16px;font-size:.95em}
+.meta span{border-bottom:1px solid var(--muted);padding:0 4px 2px}
+.q{border:2px solid var(--line);border-radius:10px;margin:0 0 18px;padding:10px 16px;break-inside:avoid}
+.q h2{font-size:1.05em;color:var(--accent);margin:0 0 6px;display:flex;justify-content:space-between}
+table{border-collapse:collapse;margin:.4em 0;width:100%}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+th{background:var(--code)}
+pre{direction:ltr;text-align:left;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:.3em 0;font:.95em/1.35 Consolas,"Courier New",monospace}
+code{direction:ltr;unicode-bidi:isolate;background:var(--code);border-radius:4px;padding:0 4px;font-family:Consolas,"Courier New",monospace}
+.blank{border:1px dashed var(--muted);border-radius:6px;min-height:28px;margin:4px 0}
+.inline{border-bottom:1px solid var(--muted);display:inline-block;min-width:3em}
+@media print{body{font-size:13pt}.q{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<h1>מבחן T2 – כל החומר הנבחן (יחידות 3, 4, 5, 7 ופונקציות)</h1>
+<div class="meta"><span>שם: ________________</span><span>כיתה: ______</span><span>60 דקות · בלי מחשב · 60 נקודות</span></div>
+
+<div class="q">
+<h2><span>שאלה 1 — טיפוסים</span><span>4 נק׳</span></h2>
+<p>כתבו את הטיפוס של כל ערך: <code>int</code> · <code>float</code> · <code>str</code> · <code>bool</code>.</p>
+<table><tr><th><code>12</code></th><th><code>"12"</code></th><th><code>4.0</code></th><th><code>False</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 2 — סדר פעולות</span><span>4 נק׳</span></h2>
+<p>כתבו מה התוכנית מדפיסה בכל שורה:</p>
+<table>
+<tr><td style="text-align:start"><code>print(20 - 3 * 4 + 10 // 3)</code></td><td class="blank"></td></tr>
+<tr><td style="text-align:start"><code>print(45 % 7 * 2 - 3)</code></td><td class="blank"></td></tr>
+</table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 3 — אריזה</span><span>5 נק׳</span></h2>
+<p>במחסן יש 53 ממתקים, ואורזים 6 ממתקים בכל קופסה. מחיר קופסה הוא 15 ש״ח, ובנוסף על כל קופסה יש 2 ש״ח דמי משלוח.</p>
+<p><b>א.</b> כתבו שורה שמחשבת את <code>boxes</code>, מספר הקופסאות המלאות, וכתבו את ערכו: <span class="inline">&nbsp;</span></p>
+<p><b>ב.</b> כתבו שורה שמחשבת את <code>left</code>, מספר הממתקים שנשארו מחוץ לקופסה, וכתבו את ערכו: <span class="inline">&nbsp;</span></p>
+<p><b>ג.</b> כתבו ביטוי <b>אחד</b> לעלות הכוללת (מחיר + דמי משלוח, על כל קופסה), וכתבו את ערכו: <span class="inline">&nbsp;</span></p>
+</div>
+
+<div class="q">
+<h2><span>שאלה 4 — השוואות</span><span>4 נק׳</span></h2>
+<p>נתון <code>x = 18</code>. כתבו <code>True</code> או <code>False</code> לכל ביטוי:</p>
+<table><tr><th><code>x &gt; 20</code></th><th><code>x &lt; 20</code></th><th><code>x == 18</code></th><th><code>x != 10</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 5 — תנאי מורכב</span><span>5 נק׳</span></h2>
+<p>נתון <code>age = 16</code>, <code>has_pass = False</code>. כתבו <code>True</code> או <code>False</code> לכל ביטוי:</p>
+<table><tr><th><code>age &gt;= 13 and age &lt;= 17</code></th><th><code>age &lt; 10 or has_pass == True</code></th><th><code>not has_pass</code></th><th><code>age &gt;= 18 and has_pass == False</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 6 — תנאי מתגלגל</span><span>6 נק׳</span></h2>
+<pre>if grade >= 90:
+    print("A")
+elif grade >= 75:
+    print("B")
+elif grade >= 60:
+    print("C")
+else:
+    print("D")</pre>
+<p>מה מודפס עבור כל ערך של <code>grade</code>?</p>
+<table><tr><th><code>95</code></th><th><code>75</code></th><th><code>60</code></th><th><code>40</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 7 — range עם צעד</span><span>6 נק׳</span></h2>
+<p>כתבו את הרשימה המלאה של הערכים שמודפסים על ידי כל שורה:</p>
+<table>
+<tr><td style="text-align:start"><code>for n in range(3, 16, 4): print(n)</code></td><td class="blank"></td></tr>
+<tr><td style="text-align:start"><code>for n in range(12, 0, -3): print(n)</code></td><td class="blank"></td></tr>
+</table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 8 — מונה, צובר, מינימום, מקסימום</span><span>6 נק׳</span></h2>
+<p>חמישה ערכי קלט לפי הסדר: 12, -4, 7, -9, 20. אחרי שכל חמשת הערכים נקלטו —</p>
+<table><tr><th>סכום (total)</th><th>כמות (count)</th><th>מינימום</th><th>מקסימום</th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 9 — סדר זימון פונקציות</span><span>6 נק׳</span></h2>
+<pre>def show_b():
+    print("B")
+
+
+def show_a():
+    print("A")
+
+
+def main():
+    show_a()
+    show_b()
+    show_a()
+
+
+main()</pre>
+<p>מה מודפס, לפי הסדר? (שימו לב: סדר ההדפסה נקבע על ידי הזימונים, לא על ידי סדר ההגדרות בקובץ.)</p>
+<div class="blank" style="min-height:50px"></div>
+</div>
+
+<div class="q">
+<h2><span>שאלה 10 — כתיבת קוד: סינון</span><span>6 נק׳</span></h2>
+<p>כתבו קוד שקולט 6 מספרים (אחד בכל פעם) ומדפיס כמה מהם זוגיים, וכן את סכום המספרים האי-זוגיים.</p>
+<div class="blank" style="min-height:90px"></div>
+</div>
+
+<div class="q">
+<h2><span>שאלה 11 — כתיבת קוד: פונקציה</span><span>8 נק׳</span></h2>
+<p>כתבו פונקציה בשם <code>print_table()</code>, עם הערה מעליה, שקולטת מספר <code>n</code> (בתוך הפונקציה, עם <code>input()</code>) ומדפיסה את לוח הכפל שלו מ-1 עד 10 (10 שורות: <code>n * 1</code> עד <code>n * 10</code> והתוצאה). זמנו אותה פעם אחת. בדקו עם <code>n = 4</code> — השורה הראשונה צריכה להיות <code>4 * 1 = 4</code> והאחרונה <code>4 * 10 = 40</code>.</p>
+<div class="blank" style="min-height:110px"></div>
+</div>
+
+</body>
+</html>

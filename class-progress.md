@@ -33,7 +33,7 @@ Teaching order from [`docs/plan-to-mafmar-2027-03-15.md`](docs/plan-to-mafmar-20
 | P7 | Jan 31 | T1 feedback + 7.1 counter | ⏳ | ⏳ | Built 30 Dec: Task 3 dropped (Unit 6 dependency), lab+key added |
 | P8 | Feb 7 | 7.2 accumulator, average, min/max | ⏳ | ⏳ | Built 30 Dec: donations task rebuilt without `while` (Unit 5.3 dependency) |
 | P9 | Feb 14 | **Q3 quiz** (Unit 7) + functions in exam scope (new addendum lesson) | ⏳ | ⏳ | Built 30 Dec: new L00 addendum lesson (no while/Turtle/8.2 edits), Q3 quiz+key written |
-| P10 | Feb 21 | Mixed lab + **T2 test** (all chapters, 60 min) | ⏳ | ⏳ | |
+| P10 | Feb 21 | Mixed lab + **T2 test** (all chapters, 60 min) | ⏳ | ⏳ | Built 30 Dec: mock T2 (no usable past exam found) + lab + key written |
 | P11 | Feb 28 | T2 feedback, gap closing (former flex slot, reused again) | ⏳ | ⏳ | |
 | P12 | Mar 7 | **R1** half-exam rehearsal (45 min) + immediate review, same meeting | ⏳ | ⏳ | Re-planned 30 Dec: shortened from a full 90-min rehearsal to recover a slot |
 | P13 | Mar 14 | **R2** half-exam rehearsal (45 min) + review, aids sheet, logistics, same meeting; no new material | ⏳ | ⏳ | Re-planned 30 Dec: likewise shortened |

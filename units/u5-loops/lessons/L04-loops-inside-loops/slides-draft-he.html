@@ -229,7 +229,7 @@ while count > 0:
         print("X", end="")
     print("End")</div>
     <div class="qa"><p class="q">כמה פעמים יודפס <code>X</code>, וכמה פעמים <code>End</code>?</p><p class="frag a">→ <code>X</code>: 2 × 3 = 6 פעמים. <code>End</code>: 2 פעמים (פעם אחת לכל סבב חיצוני)</p></div>
-    <p class="frag bullet">מספר ההרצות של הגוף הפנימי: סבבים חיצוניים × סבבים פנימיים.</p>
+    <p class="frag bullet">מספר ההרצות של הגוף הפנימי: סבבים חיצוניים × סבבים פנימיים — <strong>כאשר הטווח הפנימי קבוע</strong> בכל סבב.</p>
   </div>
 </section>
 
@@ -273,14 +273,14 @@ for round in range(5):
   <div class="banner"><h2>כתבו במחברת</h2></div>
   <div class="body">
     <div class="codebox">for student in range(3):
-    score = scores[student]
+    score = int(input("Score: "))
     if score >= 90:
         print("Super")
     elif score >= 78:
         print("Good")
     else:
         print("Fail")</div>
-    <div class="qa"><p class="q">אם <code>scores</code> הוא <code>85, 50, 92</code> — מה יודפס, שורה אחר שורה?</p><p class="frag a">→ <code>Good</code> (85) <code>Fail</code> (50) <code>Super</code> (92)</p></div>
+    <div class="qa"><p class="q">אם מקלידים ברצף 85, ואז 50, ואז 92 — מה יודפס, שורה אחר שורה?</p><p class="frag a">→ <code>Good</code> (85) <code>Fail</code> (50) <code>Super</code> (92)</p></div>
     <p class="frag bullet">בכל סבב רק ענף <strong>אחד</strong> מהשרשרת <code>if</code>/<code>elif</code>/<code>else</code> רץ — הראשון שמתקיים.</p>
   </div>
   <div class="taskbar"><span>⏱ דקה אחת · כתבו במחברת</span></div>
@@ -290,7 +290,7 @@ for round in range(5):
   <div class="banner"><h2>סיכום</h2></div>
   <div class="body">
     <ul class="goal-list">
-      <li class="frag"><span class="ico">#</span><span>לכל סבב חיצוני, הלולאה הפנימית רצה בשלמותה — מספר ההרצות: חיצוני × פנימי</span></li>
+      <li class="frag"><span class="ico">#</span><span>לכל סבב חיצוני, הלולאה הפנימית רצה בשלמותה — מספר ההרצות: חיצוני × פנימי, <strong>כאשר הטווח הפנימי קבוע</strong>. אם הטווח הפנימי תלוי במשתנה החיצוני (למשל מדרגות), הוא משתנה מסבב לסבב</span></li>
       <li class="frag"><span class="ico">↻</span><span><code>end=""</code> ממשיך שורה; <code>print()</code> ריק בלולאה החיצונית מסיים אותה</span></li>
       <li class="frag"><span class="ico">if</span><span>תנאי מתגלגל בתוך לולאה: רק ענף אחד רץ בכל סבב</span></li>
     </ul>

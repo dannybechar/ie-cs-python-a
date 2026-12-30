@@ -60,9 +60,9 @@ running = True
 
 
 def move():
-    turtle.setx(turtle.xcor() + dx)
     if running:
-        turtle.ontimer(move, 30)
+        turtle.setx(turtle.xcor() + dx)
+    turtle.ontimer(move, 30)
 
 
 def stop_motion():
@@ -72,9 +72,7 @@ def stop_motion():
 
 def start_motion():
     global running
-    if not running:
-        running = True
-        move()
+    running = True
 
 
 turtle.listen()
@@ -84,7 +82,7 @@ move()
 turtle.done()
 ```
 
-ניקוד: 10 נק׳ על `stop_motion()` ש-`running = False`, 10 נק׳ על `start_motion()` שבודקת `if not running` לפני שהיא מתחילה שרשרת חדשה (מונע שתי שרשראות במקביל), 5 נק׳ על חיבור נכון: `space` ל-`stop_motion`, `r` ל-`start_motion`, יחד עם `turtle.listen()`. טעות נפוצה: `start_motion()` שמפעילה מחדש בלי לבדוק `running` קודם — לחיצה כפולה על `r` פותחת שתי שרשראות והצב זז כפול מהר (בדיוק הסיכון שמתועד בטבלת אי-ההבנות של השיעור).
+ניקוד: 10 נק׳ על `move()` שמזיזה רק אם `running`, אבל **מתזמנת את עצמה מחדש תמיד** (בלי תנאי) — כך יש שרשרת טיימר **אחת ויחידה** לכל אורך הריצה, 10 נק׳ על `stop_motion`/`start_motion` שרק מחליפות את `running` (בלי להתחיל שרשרת חדשה), 5 נק׳ על חיבור נכון: `space` ל-`stop_motion`, `r` ל-`start_motion`, יחד עם `turtle.listen()`. **למה לא הגרסה הקודמת:** פתרון שבו `start_motion` קוראת שוב ל-`move()` ומתחילה שרשרת חדשה נכשל בלחיצות עצירה/הפעלה מהירות — שרשרת ישנה שכבר תוזמנה לפני העצירה עדיין ממתינה, ומתעוררת *אחרי* ש-`start_motion` כבר התחילה שרשרת חדשה; שתי השרשראות ממשיכות במקביל והצב זז כפול מהר. הגרסה כאן נמנעת מכך לגמרי כי שרשרת הטיימר אף פעם לא נעצרת ולא מתחילה מחדש — רק הדגל `running` קובע אם יש תזוזה בכל סימון. טעות נפוצה: לבדוק `running` לפני שמתזמנים מחדש (כמו בגרסה הקודמת) — זה מה שפותח את הסיכון לשתי שרשראות.
 
 ## 5 — מהירות לפי קלט · 25 נק׳
 

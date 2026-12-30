@@ -32,13 +32,13 @@ def find_from():
 ```python
 def code_check():
     code = input("Code: ")
-    if code[:2].isalpha() and code[2:].isdigit():
+    if len(code) == 6 and code[:2].isalpha() and code[2:].isdigit():
         print("Valid")
     else:
         print("Invalid")
 ```
 
-ניקוד: 8 נק׳ על `code[:2].isalpha()`, 8 נק׳ על `code[2:].isdigit()`, 9 נק׳ על חיבור שני התנאים ב-`and` והדפסה נכונה. עם `AB1234` התוצאה היא `Valid`; עם `A1234Z` התוצאה היא `Invalid`. טעות נפוצה: בדיקת `isalpha`/`isdigit` על כל המחרוזת במקום על חלקים שלה (דורש את החיתוך מ-6.3).
+ניקוד: 6 נק׳ על `len(code) == 6`, 6 נק׳ על `code[:2].isalpha()`, 6 נק׳ על `code[2:].isdigit()`, 7 נק׳ על חיבור שלושת התנאים ב-`and` והדפסה נכונה. עם `AB1234` התוצאה היא `Valid`; עם `A1234Z` התוצאה היא `Invalid`; עם `AB12345` (7 תווים) התוצאה היא `Invalid` — בלי בדיקת האורך, `code[:2].isalpha()` ו-`code[2:].isdigit()` עדיין שתיהן `True` גם כשהקוד ארוך/קצר מדי, כי החיתוך פשוט מתעלם מהתווים העודפים. טעות נפוצה: בדיקת `isalpha`/`isdigit` על כל המחרוזת במקום על חלקים שלה (דורש את החיתוך מ-6.3), או השמטת בדיקת האורך לגמרי.
 
 ## 4 — replace וההחלפה הראשונה בלבד · 20 נק׳
 

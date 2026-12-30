@@ -263,14 +263,14 @@ print("Valid age:", age)</div>
       <div class="step-counter">1 / 4</div>
       <div class="controls"><button type="button" class="step-prev">צעד קודם</button><button type="button" class="step-reset">איפוס</button><button type="button" class="step-next">צעד הבא</button></div>
     </div>
-    <p class="frag bullet" style="text-align:center">הקלט נקרא <strong>פעם לפני</strong> הלולאה, ושוב <strong>בתוך</strong> הגוף — אחרת התנאי אף פעם לא מתעדכן.</p>
+    <p class="frag bullet" style="text-align:center">הקלט נקרא <strong>פעם לפני</strong> הלולאה, ושוב <strong>בתוך</strong> הגוף — אחרת התנאי אף פעם לא מתעדכן. העדכון <strong>הכרחי</strong> אבל לא מבטיח סיום: אם המשתמש תמיד מקליד קלט לא תקין, הלולאה ממשיכה לנצח למרות העדכון.</p>
   </div>
 </section>
 
 <section class="slide">
   <div class="banner"><h2>כתבו במחברת</h2></div>
   <div class="body">
-    <div class="qa"><p class="q">מתי לולאת <code>while</code> שלמעלה מפסיקה לבקש שוב — ומה חייב להיות נכון כדי שזה יקרה בכלל פעם אחת?</p><p class="frag a">→ כש<code>age</code> בין 0 ל-120 (כולל); חייב להיות עדכון בתוך הגוף, אחרת הלולאה שואלת לנצח עם אותו קלט שגוי</p></div>
+    <div class="qa"><p class="q">מתי לולאת <code>while</code> שלמעלה מפסיקה לבקש שוב — ומה חייב להיות נכון כדי שזה יקרה בכלל פעם אחת?</p><p class="frag a">→ כש<code>age</code> בין 0 ל-120 (כולל); חייב להיות עדכון בתוך הגוף, אחרת הלולאה שואלת לנצח עם אותו קלט שגוי. אבל גם עם עדכון, הלולאה הזו תלויה במשתמש שיקליד בסוף ערך תקין — התוכנית לא יכולה להבטיח את זה</p></div>
   </div>
   <div class="taskbar"><span>⏱ דקה אחת · כתבו במחברת</span></div>
 </section>

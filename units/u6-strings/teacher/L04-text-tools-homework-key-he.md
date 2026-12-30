@@ -31,13 +31,13 @@ def find_from():
 ```python
 def ticket_check():
     code = input("Code: ")
-    if code[:3].isdigit() and code[3:].isalpha():
+    if len(code) == 5 and code[:3].isdigit() and code[3:].isalpha():
         print("Valid")
     else:
         print("Invalid")
 ```
 
-ניקוד: 12 נק׳ על `code[:3].isdigit()`, 12 נק׳ על `code[3:].isalpha()`, 11 נק׳ על חיבור שני התנאים ב-`and` והדפסה נכונה. עם `123AB` התוצאה היא `Valid`; עם `12AB5` התוצאה היא `Invalid`. טעות נפוצה: בדיקת `isdigit`/`isalpha` על כל המחרוזת במקום על חלקים שלה (דורש את החיתוך מ-6.3).
+ניקוד: 9 נק׳ על `len(code) == 5`, 9 נק׳ על `code[:3].isdigit()`, 9 נק׳ על `code[3:].isalpha()`, 8 נק׳ על חיבור שלושת התנאים ב-`and` והדפסה נכונה. עם `123AB` התוצאה היא `Valid`; עם `12AB5` התוצאה היא `Invalid`; עם `123ABC` (6 תווים) התוצאה היא `Invalid` — בלי בדיקת האורך, שני התנאים האחרים עדיין מתקיימים גם עם קוד ארוך/קצר מדי. טעות נפוצה: בדיקת `isdigit`/`isalpha` על כל המחרוזת במקום על חלקים שלה (דורש את החיתוך מ-6.3), או השמטת בדיקת האורך לגמרי.
 
 ## פרופיל ציונים מתוכנן
 

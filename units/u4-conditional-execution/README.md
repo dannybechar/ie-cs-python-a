@@ -27,7 +27,7 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 | 1 (meeting 1) | **Unit 4.1 — Conditional Execution** · Boolean Expressions: Comparisons<br>[md](lessons/L01-comparisons.md) · [html](lessons/L01-comparisons.html) · [slides PDF](lessons/L01-comparisons/slides-he.pdf) (shared with 4.2) | 45 / 45 | Run-of-show approved; this lesson-number split not yet teacher-reviewed |
 | 2 (meeting 1) | **Unit 4.2 — Conditional Execution** · Boolean Expressions: Connectives (`and`/`or`/`not`)<br>[md](lessons/L02-connectives.md) · [html](lessons/L02-connectives.html) · [slides PDF](lessons/L01-comparisons/slides-he.pdf) (shared with 4.1) | taught within the same 45 / 45 as 4.1 | Run-of-show approved; this lesson-number split not yet teacher-reviewed |
 | 3 (meeting 2) | **Unit 4.3 — Conditional Execution** · `if` and `if/else` — the Simple Condition<br>[md](lessons/L03-if-else.md) · [html](lessons/L03-if-else.html) · [slides PDF](lessons/L03-if-else/slides-he.pdf) | 45 / 45 | Approved by the teacher |
-| 4 (meeting 3) | **Unit 4.4 — Conditional Execution** · Compound Conditions, Nesting, the Rolling Condition and Turtle<br>[md](lessons/L04-compound-conditions.md) · [html](lessons/L04-compound-conditions.html) · [slides PDF](lessons/L04-compound-conditions/slides-he.pdf) | 0 / 90 | Approved by the teacher |
+| 4 (meeting 3) | **Unit 4.4 — Conditional Execution** · Compound Conditions, Nesting, the Rolling Condition<br>[md](lessons/L04-compound-conditions.md) · [html](lessons/L04-compound-conditions.html) · [slides PDF](lessons/L04-compound-conditions/slides-he.pdf) | 0 / 90 | Approved v1 plan; Turtle cut and lab rebuilt 2026-12-30 for the exam-first re-plan (see the correction note at the top of the teacher notes) — not yet re-reviewed by the teacher |
 
 The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-decks/`](../../tools/lesson-decks/README.md); they have not been reviewed by the teacher. GitHub shows `.html` as source: open a downloaded copy in a browser.
 
@@ -42,6 +42,7 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 | [`teacher/L01-comparisons-lab-key-he.md`](teacher/L01-comparisons-lab-key-he.md) | Answer key and scoring for the 4.1 lab worksheet |
 | [`teacher/L02-connectives-lab-key-he.md`](teacher/L02-connectives-lab-key-he.md) | Answer key and scoring for the 4.2 lab worksheet |
 | [`teacher/L03-if-else-lab-key-he.md`](teacher/L03-if-else-lab-key-he.md) | Answer key and scoring for the 4.3 lab worksheet |
+| [`teacher/L04-compound-conditions-lab-key-he.md`](teacher/L04-compound-conditions-lab-key-he.md) | Answer key and scoring for the 4.4 lab worksheet |
 | [`teacher/L03-if-else-board-answers.md`](teacher/L03-if-else-board-answers.md) | Reveal content for `lessons/L03-if-else.html`'s in-class board mode (keypress/click to reveal); sourced from the notes above, never printed or shown to students |
 | [`teacher/solutions/`](teacher/solutions) | 5 reference solutions (`*_Reference.py` and extras) |
 
@@ -79,9 +80,9 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 |  | Exercise | [`ScoreBug_Reference.py`](teacher/solutions/ScoreBug_Reference.py) | The fixed ScoreBug program (pairs with `ScoreBug_Starter.py`) |
 |  | Lesson | [`lessons/L03-if-else/slides-he.pdf`](lessons/L03-if-else/slides-he.pdf) | Hebrew slide deck (25 slides, NotebookLM, patched) |
 |  | Assessment | [`assessment/L03-if-else-lab-he.docx`](assessment/L03-if-else-lab-he.docx) (four questions) | Same plain layout/format as the 4.1/4.2 labs (no boxes/tables/ruled lines, no printed time budget or points, write-new-code-only questions); the approved plan's "find the bugs" `ScoreBug` task is a teacher-led board demo, not a hand-in question; key: [`teacher/L03-if-else-lab-key-he.md`](teacher/L03-if-else-lab-key-he.md) |
-| **4.4** Compound, nested and rolling `elif` conditions, Turtle | Lesson | [`teacher/L04-compound-conditions-notes.md`](teacher/L04-compound-conditions-notes.md) | Lesson plan, including the checkpoint |
+| **4.4** Compound, nested and rolling `elif` conditions (Turtle deferred post-exam, 2026-12-30) | Lesson | [`teacher/L04-compound-conditions-notes.md`](teacher/L04-compound-conditions-notes.md) | Lesson plan, including the checkpoint |
 |  | Exercise | [`lessons/L04-compound-conditions.md`](lessons/L04-compound-conditions.md) | Hebrew lab brief |
-|  | Exercise | [`Shapes_Starter.py`](exercises/Shapes_Starter.py) | Draws both shapes; students add the conditions |
-|  | Exercise | [`Shapes_Reference.py`](teacher/solutions/Shapes_Reference.py) | The completed `Shapes_Starter.py` (pairs with it) |
-|  | Exercise | [`Conditions_Reference.py`](teacher/solutions/Conditions_Reference.py) | Solutions to all 4.4 tasks, one function per task |
-|  | Lesson | [`lessons/L04-compound-conditions/slides-he.pdf`](lessons/L04-compound-conditions/slides-he.pdf) | Hebrew slide deck (16 slides, NotebookLM, patched) |
+|  | Exercise | [`Shapes_Starter.py`](exercises/Shapes_Starter.py) · [`Shapes_Reference.py`](teacher/solutions/Shapes_Reference.py) | The original Turtle-based Task 2 pair — **not used while Turtle is deferred**; parked for the post-exam Turtle refresher |
+|  | Exercise | [`Conditions_Reference.py`](teacher/solutions/Conditions_Reference.py) | Solutions to all 4.4 tasks, one function per task (`classify_shape()` is Task 2 as actually taught; `draw_shape()` is the parked Turtle version) |
+|  | Lesson | [`lessons/L04-compound-conditions/slides-he.pdf`](lessons/L04-compound-conditions/slides-he.pdf) | Hebrew slide deck (16 slides, NotebookLM, patched) — **pre-alignment**, still shows the Turtle task; see [`deck-sheet-backlog.md`](../../docs/ministry-program/deck-sheet-backlog.md) |
+|  | Assessment | [`assessment/L04-compound-conditions-lab-he.docx`](assessment/L04-compound-conditions-lab-he.docx) (four questions) | Same plain layout/format as the other Unit 4 labs (no boxes/tables/ruled lines, no printed time budget or points, write-new-code-only questions, Turtle-free); key: [`teacher/L04-compound-conditions-lab-key-he.md`](teacher/L04-compound-conditions-lab-key-he.md) |

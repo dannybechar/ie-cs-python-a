@@ -1,7 +1,13 @@
 # Unit 4.4 — Conditional Execution
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: Compound Conditions, Nesting, the Rolling Condition and Turtle
+### Topic: Compound Conditions, Nesting, the Rolling Condition
+
+> **Correction, 2026-12-30 (exam-first re-plan):** this meeting is now Sun 10 Jan 2027 (plan ID P4). Two changes from the v1 plan below, both already standing rules applied elsewhere in this unit:
+> 1. **Turtle cut.** The exam-scope table (`docs/plan-to-mafmar-2027-03-15.md`) excludes Turtle combined with conditions before 15 Mar. Task 2 ("drawing by choice") is replaced with a Turtle-free shape-classification task of the same difficulty (print the shape name/area instead of drawing it); the official "conditions with Turtle" ministry goal moves to a post-exam Turtle refresher (tracked in `course-map.md`'s coverage-gap table) — it is not dropped from the curriculum, only deferred.
+> 2. **No function-wrapper in student-facing wording**, per [[feedback_no_functions_before_unit8]]: the lesson page's tasks now say "כתבו קוד ש..." instead of "כתבו פונקציה בשם X()...". This notes file keeps the `can_advance()`/`ticket_price()` function names below only as this document's own internal reference labels for the teacher — the solutions files may still use them as one function per task.
+>
+> The minute ledger, Task 2 tests and Tool Note below are the **original** v1 plan and are superseded by §7's Task 2 rewrite immediately following; kept for history, not for use in class.
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -19,7 +25,7 @@
 |---|---|---|
 | 4.1 + 4.2 (meeting 1) | comparisons → True/False; `and`/`or`/`not` → truth tables → order | 45 / 45 |
 | 4.3 (meeting 2) | `if` → false skips → indentation → `if/else` → input filter → errors | 45 / 45 |
-| **4.4 (this, meeting 3)** | **`and`/`or` in `if` → one-level nesting → rolling condition (`elif`) → Turtle → checkpoint** | 0 / 90 |
+| **4.4 (this, meeting 3)** | **`and`/`or` in `if` → one-level nesting → rolling condition (`elif`) → checkpoint (Turtle deferred post-exam)** | 0 / 90 |
 
 This meeting closes Unit 4 and holds its **checkpoint** (practical + tracing), as the official assessment asks.
 
@@ -33,10 +39,10 @@ From the Ministry program, Chapter 4 (python-a.pdf p.10):
 |---|---|
 | 2. Compound conditions (one-level nesting, `and` / `or`) | ✅ warm-up, payment, Task 1, checkpoint |
 | Overview p.4: rolling conditional statement (משפט ביצוע מותנה מתגלגל, `elif`) | ✅ 10-minute block, Task 2, checkpoint A and B |
-| Overview p.4: conditions with Turtle (הוראת תנאים באמצעות Turtle) | ✅ Task 2 |
+| Overview p.4: conditions with Turtle (הוראת תנאים באמצעות Turtle) | ⏳ deferred post-exam (exam-first order excludes Turtle+conditions before 15 Mar; see `course-map.md` coverage gaps) |
 | Concepts: compound condition, branches, simple input filter | ✅ size filter (Task 2), age filter (checkpoint A) |
 | Exam preparation (ministry meeting 17): nested `if` inside an `elif` chain; evaluate `%` / `//` expressions | ✅ checkpoint B (gift chain, two expressions) |
-| Teaching method: geometric shapes combining conditional execution (Turtle) | ✅ Task 2 |
+| Teaching method: geometric shapes combining conditional execution (Turtle) | ⏳ deferred post-exam, same as above |
 | Teaching method: trace tables | ✅ nested trace, checkpoint B |
 | Assessment: practical — a program with a simple and a compound condition | ✅ checkpoint A |
 | Assessment: theoretical — algorithm analysis | ✅ checkpoint B (trace table) |
@@ -44,7 +50,7 @@ From the Ministry program, Chapter 4 (python-a.pdf p.10):
 Official minutes used: the remaining practice of both topics (45 boolean + 45 conditional). With this meeting Unit 4 uses exactly its 270 official minutes.
 
 ### Deliberate exclusions
-No nesting deeper than one level in the core (the three-level admission task is optional take-home), no loops (so the Turtle shapes repeat their lines, as in Unit 2), no `t = turtle.Turtle()`, no `setheading`. `elif` is now taught (rolling condition); `not` is available from 4.2.
+No nesting deeper than one level in the core (the three-level admission task is optional take-home). No Turtle (exam-first order; Task 2 classifies shapes by printing instead of drawing them — see the 2026-12-30 correction above). `elif` is now taught (rolling condition); `not` is available from 4.2.
 
 ### Terminology bridges (ministry wording)
 Name the four kinds of condition, in Hebrew and English, on the board: **תנאי פשוט** (simple), **תנאי מורכב** (compound: `and` / `or`), **תנאי מקונן** (nested), **תנאי מתגלגל** (rolling: `if` / `elif` / `else`). "מתגלגל" here means a chain where the first true condition wins; it is a different thing from the repeated-execution "מתגלגל" met later in Unit 5. In the exam a function is a **פעולה**.
@@ -135,7 +141,7 @@ Time ledger (Phase 5): `elif` block +10 and association rule +2, minus 2 (nested
 
 # 7. Lab — 53 Minutes
 
-Starter: [`Shapes_Starter.py`](../exercises/Shapes_Starter.py). References: [`Conditions_Reference.py`](solutions/Conditions_Reference.py) (one function per task) and [`Shapes_Reference.py`](solutions/Shapes_Reference.py) (the completed starter).
+No starter file (both tasks are written from scratch). Reference: [`Conditions_Reference.py`](solutions/Conditions_Reference.py) (one function per task; Task 2's reference uses the Turtle-free classification below, not the old `Shapes_Starter.py`/`Shapes_Reference.py` pair — those stay in the repo for the post-exam Turtle refresher).
 
 ## 37–44 — Task 1: may it move?
 
@@ -148,17 +154,14 @@ Function `can_advance()`: reads `battery` (int) and `obstacle` (`yes`/`no`). Pri
 | 10 | no | `Stop` |
 | 20 | no | `Move forward` |
 
-## 44–57 — Task 2: drawing by choice (Turtle)
+## 44–57 — Task 2: shape classification by input (Turtle-free, 2026-12-30)
 
-`Shapes_Starter.py` already has the square and triangle lines from Unit 2 — and draws **both**. Students add the conditions and fix the indentation:
+No starter file; students write from scratch. Reads `shape` (string) and `size` (number):
 
-1. Draw only if `size` is from 20 to 200 (`and`); otherwise print `Invalid size` (input filter).
-2. Inside, a rolling condition: `square` → blue square (`right(90)` ×4); `triangle` → green triangle (`right(120)` ×3); anything else → print `Unknown shape`.
+1. If `size` is not from 20 to 200 (`and`), print `Invalid size` and stop there (input filter) — same boundary values as the original Turtle task, only the action changed from drawing to printing.
+2. Otherwise, a rolling condition: `square` → `Square, area = size * size` (with the computed number); `triangle` → `Triangle`; anything else → `Unknown shape`.
 
-Tests: `square` 100 → blue square below-right of the start; `triangle` 100 → green triangle pointing down, corners (0, 0), (100, 0), (50, −86.6); `circle` 100 → `Unknown shape`, no drawing; `square` 10 → `Invalid size`, no drawing. The turtle ends at the start, facing right.
-
-### Tool Note – Thonny
-Answer the `input` questions in the Shell first; the Turtle window opens after them. Close the Turtle window before the next run. For `Unknown shape` an empty Turtle window may open; just close it.
+Tests: `square` 100 → `Square, area = 10000`; `triangle` 100 → `Triangle`; `circle` 100 → `Unknown shape`; `square` 10 → `Invalid size`. Same four test cases as the original Turtle task, so Checkpoint A's difficulty ramp is unaffected.
 
 ## 57–72 — Checkpoint A (practical, alone)
 
@@ -209,7 +212,7 @@ else:
 
 ## 84–86 — Document and save
 
-One comment above each function; one active call. Save As `G7_U4_M3_Conditions_<Name>.py`.
+One comment above each code block. Save As `G7_U4_M3_Conditions_<Name>.py`.
 
 Take-home (0 class minutes): [`exercises/Extra_Practice.md`](../exercises/Extra_Practice.md), section 4.4.
 
@@ -231,7 +234,7 @@ Take-home (0 class minutes): [`exercises/Extra_Practice.md`](../exercises/Extra_
 | `and` and `or` are interchangeable | `and` needs all; `or` needs one |
 | Nesting and `and` are always the same | Same only when the failures share one action |
 | The body of the inner `if` needs the same indentation as the outer | Each level adds 4 spaces |
-| Invalid size still draws | The drawing lines must be inside the `if` |
+| Invalid size still prints the shape | The classification lines must be inside the `if` |
 | Separate `if`s and an `elif` chain are the same | Separate `if`s can all run; in a chain only the first `True` runs |
 | The order of the `elif`s does not matter | The first true wins: put the narrow/high case first (`>= 70` before `>= 30`) |
 | An `else` pairs with the `if` just before it in the text | It pairs with the nearest `if` at the same indentation |
@@ -242,7 +245,7 @@ Take-home (0 class minutes): [`exercises/Extra_Practice.md`](../exercises/Extra_
 
 - Warm-up and nested-trace predictions (formative)
 - Task 1 both versions agree on the four tests
-- Task 2 draws only for valid sizes and the chosen shape; `Unknown shape` for anything else
+- Task 2 classifies only valid sizes and names the chosen shape correctly; `Unknown shape` for anything else
 - **Checkpoint A** (practical): `ticket_price()` passes the six tests
 - **Checkpoint B** (theoretical): gift-chain trace table and the two expressions correct
 - Exit check

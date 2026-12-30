@@ -1,7 +1,10 @@
-# Unit 4.3 - reference solutions for the teacher.
+# Unit 4.4 - reference solutions for the teacher.
 # One function per task (define -> call, from Unit 1).
 # Run ONE task at a time: remove the # from one call at the bottom.
-# Shapes_Reference.py is the completed Shapes_Starter.py (Task 2) on its own.
+# classify_shape() is Task 2 as actually taught (exam-first, no Turtle).
+# draw_shape() below is the original Turtle version, parked for the
+# post-exam Turtle refresher (see course-map.md's coverage-gap table);
+# it needs turtle and Shapes_Starter.py/Shapes_Reference.py, not used now.
 import turtle
 
 
@@ -39,7 +42,22 @@ def battery_color():
         print("Red")
 
 
-# Task 2: input filter + rolling choice + Turtle
+# Task 2 as taught (exam-first, no Turtle): input filter + rolling choice
+def classify_shape():
+    shape = input("square or triangle: ")
+    size = int(input("Size: "))
+    if size >= 20 and size <= 200:
+        if shape == "square":
+            print("Square, area =", size * size)
+        elif shape == "triangle":
+            print("Triangle")
+        else:
+            print("Unknown shape")
+    else:
+        print("Invalid size")
+
+
+# Task 2, original Turtle version - parked for the post-exam refresher
 def draw_shape():
     shape = input("square or triangle: ")
     size = int(input("Size: "))
@@ -134,6 +152,7 @@ def max_of_three():
 # can_advance()
 # can_advance_nested()
 # battery_color()
+# classify_shape()
 # draw_shape()
 # ticket_price_nested()
 # gift_chain()

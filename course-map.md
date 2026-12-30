@@ -46,7 +46,7 @@ Official topics that no planned meeting fully covers yet. Details are in each un
 
 | Unit | Gap | Fix to plan |
 |---|---|---|
-| — | None: every official topic is covered by a built meeting (rolling condition `elif` was added to 4.4 on 2026-11-13; the earlier claim that it was not official was wrong, see python-a.pdf p.4) | — |
+| 4, 5, 7, 8 | Turtle combined with conditions/loops/algorithms/functions (and random numbers in ch.7) is deliberately not taught in the exam-first meetings before 15 Mar (4.4, 5.1, 5.2, 7.1, 7.2, the exam-scope functions meeting) | Deferred to a post-exam Turtle-combined refresher (P11's "gap closing, Turtle basics refresher" is only basics, not this); schedule a dedicated catch-up after 15 Mar — not done yet |
 
 Ministry alignment (2026-11-13): the ministry Classroom program is the content authority, see [`docs/ministry-program/`](docs/ministry-program/README.md). All units' notes, briefs and code were aligned (`audit-summary.md`, `traceability.md` section 4); official minutes per unit and 90 minutes per meeting are unchanged. **Debt:** the slide decks and printed lab sheets still show the pre-alignment content: [`deck-sheet-backlog.md`](docs/ministry-program/deck-sheet-backlog.md). Units 0-2 changes live in addendum files because those classes are already taught (Unit 2 addendum = 45 min outside the official minutes).
 
@@ -77,7 +77,7 @@ Re-planned 30 Dec 2026 after 4.1/4.2 took two meetings instead of one and the 27
 | P2 | Dec 13 | 4.1 Boolean expressions — comparisons | | ✅ | ✅ |
 | P2b | Dec 20 | 4.2 Boolean expressions — `and`/`or`/`not` (connectives) | | ✅ | ✅ |
 | P3 | Jan 3 | 4.3 `if`, `if/else`, input filter | | ✂ | ▶ |
-| P4 | Jan 10 | 4.4 compound conditions, nesting, `elif` (no Turtle part, no `not`) | | ✂ | ⏳ |
+| P4 | Jan 10 | 4.4 compound conditions, nesting, `elif` (no Turtle part, no `not`) | | ✅ (trimmed, lab rebuilt 2026-12-30) | ⏳ |
 | P5 | Jan 17 | 5.1 `for` and `range`, loop variable, running total, with 5.2's range-with-a-step folded in | **Q2** quiz, Unit 4 (15 min) | ✂ / ❌ Q2 | ⏳ |
 | P6 | Jan 24 | Mixed lab: chapters 3, 4, 5 | **T1** test, Units 3–5 (45 min) | ❌ | ⏳ |
 | P7 | Jan 31 | T1 feedback (15 min) + 7.1 counter pattern | | ✂ | ⏳ |

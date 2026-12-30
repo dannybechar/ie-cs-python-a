@@ -58,7 +58,7 @@ padding:0;overflow:visible;page-break-after:always;break-after:page}
 <main><div class="stage">
 <section class="slide">
 <h1>יחידה 4.4 – ביצוע מותנה</h1>
-<p>כיתה ז׳ · Python A · <strong>תנאי מורכב, קינון, תנאי מתגלגל ו-Turtle</strong></p>
+<p>כיתה ז׳ · Python A · <strong>תנאי מורכב, קינון ותנאי מתגלגל</strong></p>
 <p><strong>קוראים ← חוזים ← מריצים ← בודקים ← מתקנים</strong></p>
 <div class="alert important">
 <p><span class="t">IMPORTANT</span></p>
@@ -66,45 +66,42 @@ padding:0;overflow:visible;page-break-after:always;break-after:page}
 </div>
 </section>
 <section class="slide">
-<h2>דף עזר</h2>
-<pre><code class="language-python"># Nested
-if age &gt;= 12:
-    if has_ticket == &quot;yes&quot;:
-        print(&quot;Enter&quot;)
-
-# Compound
-if age &gt;= 12 and has_ticket == &quot;yes&quot;:
-    print(&quot;Enter&quot;)
-</code></pre>
+<h2>חזרה: if / if-else (4.3)</h2>
 <div dir="rtl">
 <ul>
-<li>ה-<code>if</code> הפנימי נבדק רק כשהתנאי החיצוני <code>True</code>.</li>
-<li>כל רמת קינון מוסיפה 4 רווחים.</li>
-<li>כל צד של <code>or</code> צריך השוואה משלו.</li>
-<li><code>else</code> שייך ל-<code>if</code> הקרוב ביותר באותה הזחה.</li>
+<li>תנאי פשוט (<code>if</code>) מריץ גוף אחד רק אם התנאי <code>True</code>.</li>
+<li><code>if/else</code>: בכל הרצה רץ מסלול אחד בדיוק — <code>if</code> או <code>else</code>.</li>
 </ul>
 </div>
-<pre><code class="language-python">if battery &gt;= 70:
-    print(&quot;Green&quot;)
-elif battery &gt;= 30:
-    print(&quot;Yellow&quot;)
-else:
-    print(&quot;Red&quot;)
-</code></pre>
+<p>חזו (בלי להריץ): <code>age = 15</code>, <code>has_ticket = "yes"</code>.</p>
 <div dir="rtl">
-<ul>
-<li><strong>תנאי מתגלגל</strong> (<code>if</code> / <code>elif</code> / <code>else</code>): התנאי הראשון שמתקיים מנצח, והשאר מדולגים. הסדר חשוב.</li>
-<li>ארבעה סוגי תנאים: <strong>פשוט</strong>, <strong>מורכב</strong>, <strong>מקונן</strong>, <strong>מתגלגל</strong>.</li>
-<li>בבחינה קוראים לפונקציה <strong>פעולה</strong>.</li>
-</ul>
+<table>
+<thead>
+<tr>
+<th>הביטוי</th>
+<th><code>True</code>/<code>False</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>age &gt;= 12</code></td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td><code>has_ticket == "yes"</code></td>
+<td>&nbsp;</td>
+</tr>
+</tbody>
+</table>
 </div>
 </section>
 <section class="slide">
 <h2>1. משימה 1: מתי מותר להתקדם?</h2>
 <div dir="rtl">
-<p>כתבו פונקציה (בבחינה: פעולה) בשם <code>can_advance()</code> שקולטת <code>battery</code> (מספר) ו-<code>obstacle</code> (<code>yes</code> או <code>no</code>). היא מדפיסה <code>Move forward</code> רק אם הסוללה לפחות 20 <strong>וגם</strong> אין מכשול. אחרת היא מדפיסה <code>Stop</code>.</p>
-<p>סיימתם מוקדם? כתבו גם <code>can_advance_nested()</code> שמחליטה אותו דבר עם <code>if</code> מקונן.</p>
+<p>כתבו קוד שקולט <code>battery</code> (מספר) ו-<code>obstacle</code> (<code>yes</code> או <code>no</code>) ומדפיס <code>Move forward</code> רק אם הסוללה לפחות 20 <strong>וגם</strong> אין מכשול. אחרת הוא מדפיס <code>Stop</code>.</p>
+<p>סיימתם מוקדם? כתבו גרסה שנייה עם <code>if</code> מקונן שמחליטה אותו דבר, ובדקו ששתיהן מדפיסות את אותה תשובה.</p>
 </div>
+<p>הריצו ובדקו עם כל שורה בטבלה — ורק אז עברו למשימה הבאה:</p>
 <div dir="rtl">
 <table>
 <thead>
@@ -140,27 +137,27 @@ else:
 </div>
 </section>
 <section class="slide">
-<h2>2. משימה 2: ציור לפי בחירה</h2>
-<p>פתחו את <code>Shapes_Starter.py</code>. התוכנית מציירת גם ריבוע וגם משולש. הוסיפו תנאים והזחה:</p>
+<h2>2. משימה 2: סיווג צורה לפי קלט</h2>
 <div dir="rtl">
+<p>כתבו קוד שקולט <code>shape</code> (מחרוזת) ו-<code>size</code> (מספר):</p>
 <ol>
-<li>מציירים רק אם <code>size</code> בין 20 ל-200, כולל. אחרת מדפיסים <code>Invalid size</code>.</li>
-<li>בפנים תנאי מתגלגל: <code>square</code> ← ריבוע כחול. <code>triangle</code> ← משולש ירוק. כל תשובה אחרת ← מדפיסים <code>Unknown shape</code>.</li>
+<li>אם <code>size</code> לא בין 20 ל-200 (כולל) — מדפיסים <code>Invalid size</code> ועוצרים שם.</li>
+<li>אחרת, תנאי מתגלגל: <code>square</code> ← מדפיסים <code>Square, area = size * size</code>. <code>triangle</code> ← מדפיסים <code>Triangle</code>. כל תשובה אחרת ← מדפיסים <code>Unknown shape</code>.</li>
 </ol>
 </div>
-<p>בדקו עם <code>square</code> ו-100, עם <code>triangle</code> ו-100, עם <code>circle</code> ו-100, ועם <code>square</code> ו-10.</p>
+<p>הריצו ובדקו עם <code>square</code> ו-100, עם <code>triangle</code> ו-100, עם <code>circle</code> ו-100, ועם <code>square</code> ו-10.</p>
 </section>
 <section class="slide">
 <h2>3. נקודת ביקורת א׳ (לבד)</h2>
-<p>כתבו פונקציה בשם <code>ticket_price()</code> שקולטת גיל:</p>
 <div dir="rtl">
+<p>כתבו קוד שקולט גיל (<code>age</code>) ומדפיס את מחיר הכרטיס:</p>
 <ul>
 <li>גיל קטן מ-0 או גדול מ-120 ← <code>Invalid age</code></li>
 <li>אחרת: מתחת ל-12 <strong>או</strong> 65 ומעלה ← <code>Price: 20</code>, ואחרת ← <code>Price: 40</code></li>
 <li>אפשר עם <code>if</code> מקונן או עם תנאי מתגלגל (<code>elif</code>).</li>
 </ul>
 </div>
-<p>בדקו עם מינוס 1, עם 5, עם 12, עם 64, עם 65 ועם 130.</p>
+<p>הריצו ובדקו עם מינוס 1, עם 5, עם 12, עם 64, עם 65 ועם 130.</p>
 </section>
 <section class="slide">
 <h2>4. נקודת ביקורת ב׳: טבלת מעקב (בלי להריץ)</h2>
@@ -226,20 +223,58 @@ else:
 </tbody>
 </table>
 </div>
+<p>הריצו את שתי התוכניות ובדקו מול התחזית שלכם.</p>
+</section>
+<section class="slide">
+<h2>דף עזר</h2>
+<pre><code class="language-python"># Nested
+if age &gt;= 12:
+    if has_ticket == &quot;yes&quot;:
+        print(&quot;Enter&quot;)
+
+# Compound
+if age &gt;= 12 and has_ticket == &quot;yes&quot;:
+    print(&quot;Enter&quot;)
+</code></pre>
+<div dir="rtl">
+<ul>
+<li>ה-<code>if</code> הפנימי נבדק רק כשהתנאי החיצוני <code>True</code>.</li>
+<li>כל רמת קינון מוסיפה 4 רווחים.</li>
+<li>כל צד של <code>or</code> צריך השוואה משלו.</li>
+<li><code>else</code> שייך ל-<code>if</code> הקרוב ביותר באותה הזחה.</li>
+</ul>
+</div>
+<pre><code class="language-python">if battery &gt;= 70:
+    print(&quot;Green&quot;)
+elif battery &gt;= 30:
+    print(&quot;Yellow&quot;)
+else:
+    print(&quot;Red&quot;)
+</code></pre>
+<div dir="rtl">
+<ul>
+<li><strong>תנאי מתגלגל</strong> (<code>if</code> / <code>elif</code> / <code>else</code>): התנאי הראשון שמתקיים מנצח, והשאר מדולגים. הסדר חשוב.</li>
+<li>ארבעה סוגי תנאים: <strong>פשוט</strong>, <strong>מורכב</strong>, <strong>מקונן</strong>, <strong>מתגלגל</strong>.</li>
+</ul>
+</div>
 </section>
 <section class="slide">
 <h2>5. מתעדים ושומרים</h2>
-<p>מעל כל פונקציה — הערה. רק זימון אחד פעיל.</p>
+<p>מעל כל קטע קוד — הערה קצרה שמסבירה מה הוא בודק.</p>
 <p>שומרים: <code>File › Save As</code> ← <code>G7_U4_M3_Conditions_&lt;Name&gt;.py</code></p>
 <hr />
-<p><strong>בדיקת יציאה:</strong></p>
+</section>
+<section class="slide">
+<h2>בדיקת יציאה: כתבו במחברת</h2>
 <div dir="rtl">
+<p>כתבו במחברת תשובה לכל שאלה:</p>
 <ol>
 <li>מתי משתמשים ב-<code>and</code>, ומתי ב-<code>or</code>?</li>
 <li>ב-<code>if</code> מקונן, איזה תנאי נבדק קודם?</li>
-<li>כתבו תנאי מורכב אחד לבדיקת הכרטיס המקוננת.</li>
+<li>כתבו תנאי מורכב אחד לבדיקת הכרטיס (גיל וסוג כרטיס).</li>
 <li>מתי <code>elif</code> רץ?</li>
 </ol>
+<p>הנקודה המרכזית של היום: <strong>שתי שאלות, החלטה אחת — מחברים אותן עם <code>and</code>/<code>or</code>, או שואלים את השנייה בתוך הראשונה.</strong></p>
 </div>
 </section>
 </div></main>

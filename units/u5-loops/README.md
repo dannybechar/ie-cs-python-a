@@ -39,6 +39,8 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 | [`teacher/L02-range-with-step-notes.md`](teacher/L02-range-with-step-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L03-until-the-job-is-done-notes.md`](teacher/L03-until-the-job-is-done-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L04-loops-inside-loops-notes.md`](teacher/L04-loops-inside-loops-notes.md) | Lesson notes: minute-by-minute plan |
+| [`teacher/p6-mixed-lab-notes.md`](teacher/p6-mixed-lab-notes.md) | P6's 45-min ungraded review lab (Units 3–5), added 2026-12-30 |
+| [`teacher/t1-test-key-he.md`](teacher/t1-test-key-he.md) | Answer key and scoring for the T1 test, added 2026-12-30 |
 | [`teacher/solutions/`](teacher/solutions) | 4 reference solutions (`*_Reference.py` and extras) |
 
 ## Status and open checks
@@ -79,3 +81,5 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 |  | Exercise | [`Nested_Reference.py`](teacher/solutions/Nested_Reference.py) | Solutions, one function per task, plus `super_python()`; the flower is optional |
 |  | Lesson | [`lessons/L04-loops-inside-loops/slides-he.pdf`](lessons/L04-loops-inside-loops/slides-he.pdf) | Hebrew slide deck (18 slides, NotebookLM, patched) |
 | **Unit** | Exercise | [`Extra_Practice_Unit5.md`](exercises/Extra_Practice_Unit5.md) | Take-home extra practice pack (zero class minutes): ministry-based exercises with source references, no solutions |
+| **P6** (24 Jan 2027) Mixed review + **T1 test** | Lesson | [`teacher/p6-mixed-lab-notes.md`](teacher/p6-mixed-lab-notes.md) | 45-minute ungraded review lab across Units 3–5, stations reused from already-approved tasks (not new content) |
+|  | Assessment | [`assessment/t1-test-he.html`](assessment/t1-test-he.html) (10 questions, 40 points) | **T1 test**, 45 min, no computer, Units 3–5 (same boxed/bordered style as Unit 3's Q1 and Unit 4's Q2); key: [`teacher/t1-test-key-he.md`](teacher/t1-test-key-he.md) |

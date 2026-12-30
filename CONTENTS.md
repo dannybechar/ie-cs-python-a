@@ -80,6 +80,7 @@ Unit 0 is a school addition outside the 30 official meetings. "Background paper:
 - Unit 5.2 — Repetition and Loops · `range` with a Step and Turtle — **not taught as its own meeting before the exam**; only its step basics, folded into 5.1 above: [md](units/u5-loops/lessons/L02-range-with-step.md) · [html](units/u5-loops/lessons/L02-range-with-step.html)
 - Unit 5.3 — Repetition and Loops · Until the Job Is Done — the `while` Loop: [md](units/u5-loops/lessons/L03-until-the-job-is-done.md) · [html](units/u5-loops/lessons/L03-until-the-job-is-done.html)
 - Unit 5.4 — Repetition and Loops · Loops Inside Loops — Nesting, Rolling Execution and the Unit Checkpoint: [md](units/u5-loops/lessons/L04-loops-inside-loops.md) · [html](units/u5-loops/lessons/L04-loops-inside-loops.html)
+- P6 (24 Jan 2027) — 45-min ungraded mixed review lab across Units 3–5 (tasks reused from already-approved material, not new content): [p6-mixed-lab-notes.md](units/u5-loops/teacher/p6-mixed-lab-notes.md). Then **T1 test** (45 min, no computer, 40 points, 10 questions spanning Units 3–5): [html](units/u5-loops/assessment/t1-test-he.html); teacher key: [t1-test-key-he.md](units/u5-loops/teacher/t1-test-key-he.md).
 
 ### [Unit 6 — Strings](units/u6-strings/README.md)
 

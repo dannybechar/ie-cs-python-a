@@ -79,7 +79,7 @@ Re-planned 30 Dec 2026 after 4.1/4.2 took two meetings instead of one and the 27
 | P3 | Jan 3 | 4.3 `if`, `if/else`, input filter | | ✂ | ▶ |
 | P4 | Jan 10 | 4.4 compound conditions, nesting, `elif` (no Turtle part, no `not`) | | ✅ (trimmed, lab rebuilt 2026-12-30) | ⏳ |
 | P5 | Jan 17 | 5.1 `for` and `range`, loop variable, running total, with 5.2's range-with-a-step folded in | **Q2** quiz, Unit 4 (15 min) | ✅ (retimed, lab/quiz built 2026-12-30) | ⏳ |
-| P6 | Jan 24 | Mixed lab: chapters 3, 4, 5 | **T1** test, Units 3–5 (45 min) | ❌ | ⏳ |
+| P6 | Jan 24 | Mixed lab: chapters 3, 4, 5 | **T1** test, Units 3–5 (45 min) | ✅ (built 2026-12-30) | ⏳ |
 | P7 | Jan 31 | T1 feedback (15 min) + 7.1 counter pattern | | ✂ | ⏳ |
 | P8 | Feb 7 | 7.2 accumulator, average, minimum and maximum | | ✂ | ⏳ |
 | P9 | Feb 14 | Functions in exam scope: structure, call, no parameters, no return, naming and documentation (8.2 trimmed) | **Q3** quiz, Unit 7 (15 min) | ✂ / ❌ Q3 | ⏳ |

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מבחן T1 – יחידות 3–5</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--fg:#1d2433;--muted:#5a6478;--accent:#1f5fbf;--line:#9aa5bd;--code:#eef1f8}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:18px/1.45 "Segoe UI",Arial,sans-serif;max-width:900px;margin:0 auto;padding:18px}
+h1{font-size:1.4em;text-align:center;margin:.2em 0}
+.meta{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:16px;font-size:.95em}
+.meta span{border-bottom:1px solid var(--muted);padding:0 4px 2px}
+.q{border:2px solid var(--line);border-radius:10px;margin:0 0 18px;padding:10px 16px;break-inside:avoid}
+.q h2{font-size:1.05em;color:var(--accent);margin:0 0 6px;display:flex;justify-content:space-between}
+table{border-collapse:collapse;margin:.4em 0;width:100%}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+th{background:var(--code)}
+pre{direction:ltr;text-align:left;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:.3em 0;font:.95em/1.35 Consolas,"Courier New",monospace}
+code{direction:ltr;unicode-bidi:isolate;background:var(--code);border-radius:4px;padding:0 4px;font-family:Consolas,"Courier New",monospace}
+.blank{border:1px dashed var(--muted);border-radius:6px;min-height:28px;margin:4px 0}
+.inline{border-bottom:1px solid var(--muted);display:inline-block;min-width:3em}
+@media print{body{font-size:13pt}.q{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<h1>מבחן T1 – יחידות 3–5: משתנים, ביצוע מותנה, ביצוע חוזר</h1>
+<div class="meta"><span>שם: ________________</span><span>כיתה: ______</span><span>45 דקות · בלי מחשב · 40 נקודות</span></div>
+
+<div class="q">
+<h2><span>שאלה 1 — טיפוסים</span><span>4 נק׳</span></h2>
+<p>כתבו את הטיפוס של כל ערך: <code>int</code> · <code>float</code> · <code>str</code> · <code>bool</code>.</p>
+<table><tr><th><code>7</code></th><th><code>"7"</code></th><th><code>3.5</code></th><th><code>True</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 2 — שמות משתנים</span><span>4 נק׳</span></h2>
+<p>הקיפו בעיגול את השמות ש-Python מקבלת:</p>
+<p style="text-align:center"><code>_score</code> &nbsp;&nbsp; <code>total2</code> &nbsp;&nbsp; <code>2total</code> &nbsp;&nbsp; <code>if</code></p>
+</div>
+
+<div class="q">
+<h2><span>שאלה 3 — סדר פעולות</span><span>4 נק׳</span></h2>
+<p>כתבו מה התוכנית מדפיסה בכל שורה:</p>
+<table>
+<tr><td style="text-align:start"><code>print(18 - 2 * 3 + 20 // 4)</code></td><td class="blank"></td></tr>
+<tr><td style="text-align:start"><code>print(50 % 7 * 2 - 1)</code></td><td class="blank"></td></tr>
+</table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 4 — אריזה</span><span>4 נק׳</span></h2>
+<p>בבית ספר יש 37 עפרונות, ואורזים 5 עפרונות בכל קופסה. מחיר קופסה הוא 12 ש״ח, ובנוסף על כל קופסה יש 2 ש״ח דמי משלוח.</p>
+<p><b>א.</b> כתבו שורה שמחשבת את <code>boxes</code>, מספר הקופסאות המלאות, וכתבו את ערכו: <span class="inline">&nbsp;</span></p>
+<p><b>ב.</b> כתבו שורה שמחשבת את <code>left</code>, מספר העפרונות שנשארו מחוץ לקופסה, וכתבו את ערכו: <span class="inline">&nbsp;</span></p>
+<p><b>ג.</b> כתבו ביטוי <b>אחד</b> לעלות הכוללת (מחיר + דמי משלוח, על כל קופסה), וכתבו את ערכו: <span class="inline">&nbsp;</span></p>
+</div>
+
+<div class="q">
+<h2><span>שאלה 5 — השוואות</span><span>4 נק׳</span></h2>
+<p>נתון <code>x = 20</code>. כתבו <code>True</code> או <code>False</code> לכל ביטוי:</p>
+<table><tr><th><code>x &gt; 15</code></th><th><code>x &lt; 15</code></th><th><code>x == 20</code></th><th><code>x != 25</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 6 — and / or / not</span><span>4 נק׳</span></h2>
+<p>נתון <code>a = False</code>, <code>b = True</code>. כתבו <code>True</code> או <code>False</code> לכל ביטוי:</p>
+<table><tr><th><code>a and b</code></th><th><code>a or b</code></th><th><code>not a</code></th><th><code>not b</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 7 — if/else</span><span>4 נק׳</span></h2>
+<pre>if score >= 60:
+    print("Passed")
+else:
+    print("Try again")</pre>
+<p>מה מודפס עבור כל ערך של <code>score</code>?</p>
+<table><tr><th><code>45</code></th><th><code>60</code></th><th><code>82</code></th><th><code>59</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 8 — תנאי מתגלגל</span><span>4 נק׳</span></h2>
+<pre>if age < 0 or age > 120:
+    print("Invalid age")
+elif age < 12 or age >= 65:
+    print("Price: 20")
+else:
+    print("Price: 40")</pre>
+<p>מה מודפס עבור כל ערך של <code>age</code>?</p>
+<table><tr><th><code>-5</code></th><th><code>8</code></th><th><code>30</code></th><th><code>70</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 9 — סכום מצטבר</span><span>4 נק׳</span></h2>
+<pre>total = 0
+for number in range(1, 5):
+    total = total + number
+    print(number, total)</pre>
+<p>מלאו את הטבלה:</p>
+<table><tr><th><code>number</code></th><th><code>total</code></th></tr>
+<tr><td>1</td><td></td></tr><tr><td>2</td><td></td></tr><tr><td>3</td><td></td></tr><tr><td>4</td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 10 — range עם צעד</span><span>4 נק׳</span></h2>
+<p>כתבו קוד שמדפיס את המספרים 10, 8, 6, 4, 2 (בקפיצות של 2, מהגדול לקטן), כל מספר בשורה משלו:</p>
+<div class="blank" style="min-height:70px"></div>
+</div>
+
+</body>
+</html>

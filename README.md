@@ -52,6 +52,7 @@ tools/
   lesson-decks/             — build_decks.py: generates the HTML deck beside every lesson page
   lab-sheet-builder/        — builds the printable Unit 3 lab sheets and key
   unit-test-builder/        — question data and builder for the Hebrew unit tests (Unit 2 so far)
+  class-progress-export/    — build.py: by-unit local export + per-class HTML progress dashboard (outside the repo, in Downloads)
 units/
   README.md                       — layout and rules for units
   u{N}-{official-unit-slug}/

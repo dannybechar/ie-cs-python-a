@@ -34,7 +34,7 @@ Unit 0 is a school addition outside the 30 official meetings. "Background paper:
 | [`docs/ministry-source/`](docs/ministry-source) | The official ministry PDFs (hours, circulars, exam index, the תשפ"ז exam focus document) |
 | [`docs/reviews/`](docs/reviews/README.md) | External lesson and test reviews |
 | [`docs/standards/`](docs/standards/README.md) | Governing standards for this repository |
-| [`tools/`](tools) | Deck patch kit, lab-sheet builder, unit-test builder, ministry import, lesson-deck generator, `check-repo.py` |
+| [`tools/`](tools) | Deck patch kit, lab-sheet builder, unit-test builder, ministry import, lesson-deck generator, class-progress export (by-unit Downloads export + per-class progress dashboard), `check-repo.py` |
 
 ## Lessons by unit
 

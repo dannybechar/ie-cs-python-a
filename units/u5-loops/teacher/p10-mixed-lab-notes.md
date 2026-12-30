@@ -1,12 +1,12 @@
 # P10 — Mixed Review Lab (30 min) + T2 Test (60 min)
 
-## Grade 7 / Python A · 21 Feb 2027, plan ID P10
+## Grade 7 / Python A · 14 Feb 2027, plan ID P10
 
 **Status:** New for the 2026-12-30 re-plan — not yet taught, not yet reviewed by the teacher.
 **Duration:** 90 minutes total — 30 min ungraded review lab (this file), then 60 min **T2 test** ([`t2-test-key-he.md`](t2-test-key-he.md))
 **Current tool:** Thonny
 
-Only 30 minutes for review this time (T2 itself takes 60, not 45 like T1). Units 3–5 were already reviewed in P6's mixed lab and tested in T1 (16 Jan–24 Jan); they are **not** repeated here. Every task here is **reused from already-taught, already-approved material**, not invented new.
+Only 30 minutes for review this time (T2 itself takes 60, not 45 like T1). Units 3–5 were already reviewed in P6's mixed lab and tested in T1 (9 Jan–17 Jan); they are **not** repeated here. Every task here is **reused from already-taught, already-approved material**, not invented new.
 
 **Correction, 30 Dec 2026 (later the same day):** the teacher has confirmed Turtle combined with conditions/loops/algorithms **is** on the mafmar exam after all, even though it is deliberately not taught in any lesson before the exam (see `course-map.md`'s coverage-gap table). This lab now has **three** 10-minute stations instead of two 13–15 minute ones, adding Turtle-combined practice as Station 3 — the only place before the exam where students actually write and run this combination. Stations 1–2 are trimmed accordingly, not dropped.
 

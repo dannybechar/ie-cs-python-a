@@ -35,10 +35,10 @@ year is 31 meetings.
 ## Deadline and pace
 
 - **Deadline:** the Ministry's Python A exam (בחינת מפמ"ר) is **Monday 15 Mar 2027** (focus document [`focus-python-a-tashpaz-he.pdf`](docs/ministry-source/focus-python-a-tashpaz-he.pdf)). The earlier estimate of May 2027 is obsolete.
-- **Approved plan:** [`docs/plan-to-mafmar-2027-03-15.md`](docs/plan-to-mafmar-2027-03-15.md): originally 16 Sundays from 22 Nov to 14 Mar (6 Dec skipped); **re-planned 30 Dec 2026** to 15 meetings (27 Dec also lost) after 4.1/4.2 split into two meetings — now 10 of them for exam material (3.2 on Nov 22 included), then tests, gap closing and two half-length rehearsals.
+- **Approved plan:** [`docs/plan-to-mafmar-2027-03-15.md`](docs/plan-to-mafmar-2027-03-15.md): 16 Sundays from 22 Nov to 14 Mar, only 6 Dec skipped. **Re-planned 30 Dec 2026** after 4.1/4.2 split into two meetings; briefly thought to need 15 meetings (27 Dec assumed lost), **corrected the same day** once it turned out 4.3 was taught on 27 Dec after all — P4 onward shifts one week earlier instead, and 14 Mar is now a free Sunday before the exam. 9 meetings of new material (3.2 on Nov 22 included), then tests, gap closing and two half-length rehearsals.
 - **Exam scope:** chapters 1–5 and 7, without `not`, `while`, nested loops, strings, random numbers, `global`, or parameters. Exam-first order is now the **Schedule** below: before 15 Mar only 3.2, 4.1–4.4, 5.1–5.2, 7.1–7.2 and exam-scope functions (8.2 trimmed) are taught; meetings 5.3, 5.4, 6.1–6.4, 7.3, 8.1, 8.3, 8.4 and 9.1–9.6 come after the exam. **Correction, 30 Dec 2026 (later the same day):** Turtle combined with conditions/loops/algorithms **is** examined after all — see the coverage-gap row below for how this is handled without changing any lesson.
 - **After the exam:** 16 meetings remain for about 11–14 Sundays (from 21 Mar, minus the Passover break and holidays); merging will be needed, to be decided later.
-- **Check after every lesson:** the plan's meeting for that Sunday was taught. There is no flex slot left — it has been used three times over (3.2's move, the 4.1/4.2 split, 27 Dec's loss).
+- **Check after every lesson:** the plan's meeting for that Sunday was taught. The flex slot has been used twice over (3.2's move, the 4.1/4.2 split); 14 Mar is currently free and can absorb one more lost Sunday, or be spent deliberately (not yet decided).
 
 ## Open coverage gaps
 
@@ -70,9 +70,9 @@ Exam-first order, approved 18 Nov 2026: [`docs/plan-to-mafmar-2027-03-15.md`](do
 
 3.2 was **not** taught on Nov 15 (teacher's correction, 18 Nov); it moves to Nov 22 together with the Q1 quiz. Both grades follow the same schedule.
 
-### Before the exam: P1–P13 (Sundays, 6 Dec and 27 Dec skipped)
+### Before the exam: P1–P13 (Sundays, only 6 Dec skipped)
 
-Re-planned 30 Dec 2026 after 4.1/4.2 took two meetings instead of one and the 27 Dec meeting was lost; see `docs/plan-to-mafmar-2027-03-15.md` §2–3 for the detail. Rows to P2b are as taught.
+Re-planned 30 Dec 2026 after 4.1/4.2 took two meetings instead of one; briefly thought to need a second re-plan for a lost 27 Dec meeting, corrected the same day once it turned out 4.3 was taught that day — P4 onward shifted one week earlier instead. See `docs/plan-to-mafmar-2027-03-15.md` §2–4 for the detail. Rows to P3 are as taught.
 
 | Plan | Sunday | Content (exam scope only) | Quiz / test | Built | Status |
 |---|---|---|---|:---:|:---:|
@@ -80,20 +80,21 @@ Re-planned 30 Dec 2026 after 4.1/4.2 took two meetings instead of one and the 27
 | P1b | Nov 29 | Unit 3 review + lab | **Q1** quiz, Unit 3 | ✅ / ✅ Q1 | ✅ |
 | P2 | Dec 13 | 4.1 Boolean expressions — comparisons | | ✅ | ✅ |
 | P2b | Dec 20 | 4.2 Boolean expressions — `and`/`or`/`not` (connectives) | | ✅ | ✅ |
-| P3 | Jan 3 | 4.3 `if`, `if/else`, input filter | | ✂ | ▶ |
-| P4 | Jan 10 | 4.4 compound conditions, nesting, `elif` (no Turtle part, no `not`) | | ✅ (trimmed, lab rebuilt 2026-12-30) | ⏳ |
-| P5 | Jan 17 | 5.1 `for` and `range`, loop variable, running total, with 5.2's range-with-a-step folded in | **Q2** quiz, Unit 4 (15 min) | ✅ (retimed, lab/quiz built 2026-12-30) | ⏳ |
-| P6 | Jan 24 | Mixed lab: chapters 3, 4, 5 | **T1** test, Units 3–5 (45 min) | ✅ (built 2026-12-30) | ⏳ |
-| P7 | Jan 31 | T1 feedback (15 min) + 7.1 counter pattern | | ✅ (retimed, lab built 2026-12-30) | ⏳ |
-| P8 | Feb 7 | 7.2 accumulator, average, minimum and maximum | | ✅ (retimed 2026-12-30, no `while`) | ⏳ |
-| P9 | Feb 14 | Functions in exam scope: structure, call, no parameters, no return, naming and documentation (new addendum, not 8.2) | **Q3** quiz, Unit 7 (15 min) | ✅ (built 2026-12-30) | ⏳ |
-| P10 | Feb 21 | Mixed lab, 3 stations (Unit 7, functions, Turtle combined; Units 3–5 already reviewed for T1) | **T2** test, all chapters incl. Turtle (60 min, mock — see note below) | ✅ (built 2026-12-30, Turtle added same day) | ⏳ |
-| P11 | Feb 28 | T2 feedback and gap closing by weak topic (**the former flex slot, reused again**) + a fixed Turtle-combined station | Retake quizzes by topic | 🧩 stub (2026-12-30), except its Turtle station | ⏳ |
-| P12 | Mar 7 | Half-exam rehearsal + immediate review, same meeting | **R1**, exam conditions incl. Turtle (45 min, mock) | ✅ (built 2026-12-30, Turtle added same day) | ⏳ |
-| P13 | Mar 14 | Half-exam rehearsal + review, aids sheet, logistics, quick-fire questions, same meeting; **no new material** | **R2**, exam conditions incl. Turtle (45 min, mock) | ✅ (built 2026-12-30, Turtle added same day) | ⏳ |
+| P3 | Dec 27 | 4.3 `if`, `if/else`, input filter | | ✅ | ✅ taught |
+| P4 | Jan 3 | 4.4 compound conditions, nesting, `elif` (no Turtle part, no `not`) | | ✅ (trimmed, lab rebuilt 2026-12-30) | ▶ |
+| P5 | Jan 10 | 5.1 `for` and `range`, loop variable, running total, with 5.2's range-with-a-step folded in | **Q2** quiz, Unit 4 (15 min) | ✅ (retimed, lab/quiz built 2026-12-30) | ⏳ |
+| P6 | Jan 17 | Mixed lab: chapters 3, 4, 5 | **T1** test, Units 3–5 (45 min) | ✅ (built 2026-12-30) | ⏳ |
+| P7 | Jan 24 | T1 feedback (15 min) + 7.1 counter pattern | | ✅ (retimed, lab built 2026-12-30) | ⏳ |
+| P8 | Jan 31 | 7.2 accumulator, average, minimum and maximum | | ✅ (retimed 2026-12-30, no `while`) | ⏳ |
+| P9 | Feb 7 | Functions in exam scope: structure, call, no parameters, no return, naming and documentation (new addendum, not 8.2) | **Q3** quiz, Unit 7 (15 min) | ✅ (built 2026-12-30) | ⏳ |
+| P10 | Feb 14 | Mixed lab, 3 stations (Unit 7, functions, Turtle combined; Units 3–5 already reviewed for T1) | **T2** test, all chapters incl. Turtle (60 min, mock — see note below) | ✅ (built 2026-12-30, Turtle added same day) | ⏳ |
+| P11 | Feb 21 | T2 feedback and gap closing by weak topic (**the former flex slot, reused again**) + a fixed Turtle-combined station | Retake quizzes by topic | 🧩 stub (2026-12-30), except its Turtle station | ⏳ |
+| P12 | Feb 28 | Half-exam rehearsal + immediate review, same meeting | **R1**, exam conditions incl. Turtle (45 min, mock) | ✅ (built 2026-12-30, Turtle added same day) | ⏳ |
+| P13 | Mar 7 | Half-exam rehearsal + review, aids sheet, logistics, quick-fire questions, same meeting; **no new material** | **R2**, exam conditions incl. Turtle (45 min, mock) | ✅ (built 2026-12-30, Turtle added same day) | ⏳ |
+| — | Mar 14 | **Free Sunday**, recovered 2026-12-30 once 27 Dec turned out not to be lost — no content assigned yet | — | ❌ not decided | ⏳ |
 | — | **Mon Mar 15** | **Mafmar exam** | | | |
 
-No flex slot is left — it has already been used three times (3.2's move, the 4.1/4.2 split, and 27 Dec's loss), all absorbed above by folding 5.2 into P5 and halving both rehearsals. A fourth lost Sunday means cutting a quiz or P11's gap-closing time.
+The flex slot has been used twice (3.2's move, the 4.1/4.2 split), absorbed above by folding 5.2 into P5 and halving both rehearsals. 27 Dec was briefly thought to be a third loss but was not (4.3 was taught that day); **14 Mar is now free** instead and can absorb one more lost Sunday, or be spent deliberately — not yet decided. A lost Sunday beyond that means cutting a quiz or P11's gap-closing time.
 
 ### After the exam: not examined on 15 Mar
 
@@ -161,12 +162,12 @@ Unit tests are assessment time on top of the lesson minutes and are not counted 
 |---|---|---|---|
 | 2 | Turtle & Graphics, 45 min, 25 multiple-choice questions | A and B | [`units/u2-turtle-graphics`](units/u2-turtle-graphics/README.md#unit-2-test) |
 | 2 | Turtle basics (5 commands), 60 min, written: 2 MC + 2 analysis + 2 code | A | [`units/u2-turtle-graphics`](units/u2-turtle-graphics/README.md#unit-2-written-test) |
-| 3 | **Q1** quiz Sun Nov 22 (10 min) and practice mock test | — | [`units/u3-variables-io-arithmetic/assessment`](units/u3-variables-io-arithmetic/assessment) |
-| 4 | **Q2** quiz Sun Dec 27 (15 min) | not built | — |
-| 3–5 | **T1** test Sun Jan 10 (45 min) | not built | — |
-| 7 | **Q3** quiz Sun Jan 31 (15 min) | not built | — |
-| all | **T2** test Sun Feb 7 (60 min) | not built | — |
-| all | **R1** Sun Feb 21, **R2** Sun Mar 7 (past exams, exam conditions) | not built | — |
+| 3 | **Q1** quiz Sun Nov 29 (10 min, inside the P1b lab) | — | [`units/u3-variables-io-arithmetic/assessment`](units/u3-variables-io-arithmetic/assessment) |
+| 4 | **Q2** quiz Sun Jan 10, P5 (15 min) | built | [`units/u4-conditional-execution/assessment/q2-quiz-he.html`](units/u4-conditional-execution/assessment/q2-quiz-he.html) |
+| 3–5 | **T1** test Sun Jan 17, P6 (45 min) | built | [`units/u5-loops/assessment/t1-test-he.html`](units/u5-loops/assessment/t1-test-he.html) |
+| 7 | **Q3** quiz Sun Feb 7, P9 (15 min) | built | [`units/u7-algorithmic-problems/assessment/q3-quiz-he.html`](units/u7-algorithmic-problems/assessment/q3-quiz-he.html) |
+| all | **T2** test Sun Feb 14, P10 (60 min, mock, incl. Turtle) | built | [`units/u5-loops/assessment/t2-test-he.html`](units/u5-loops/assessment/t2-test-he.html) |
+| all | **R1** Sun Feb 28 P12, **R2** Sun Mar 7 P13 (45-min half-exam + review, mock, incl. Turtle) | built | [`units/u5-loops/assessment/r1-rehearsal-he.html`](units/u5-loops/assessment/r1-rehearsal-he.html), [`r2-rehearsal-he.html`](units/u5-loops/assessment/r2-rehearsal-he.html) |
 
 ## Keeping this up to date
 

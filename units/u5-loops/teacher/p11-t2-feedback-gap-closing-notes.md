@@ -1,6 +1,6 @@
 # P11 — T2 Feedback and Gap Closing (the former flex slot, reused again)
 
-## Grade 7 / Python A · 28 Feb 2027, plan ID P11
+## Grade 7 / Python A · 21 Feb 2027, plan ID P11
 
 **Status:** Stub — structure only, not yet fillable. See "Why this is a stub" below.
 **Duration:** 90 minutes
@@ -8,7 +8,7 @@
 
 ## Why this is a stub
 
-This meeting's actual content is **"gap closing by weak topic"** — remediation targeted at whatever T2 (21 Feb 2027, P10) shows the class actually struggled with. That can't be known before T2 is administered and graded, so this file is deliberately left as a structure to fill in afterward, not a finished lesson plan. Do not invent specific weak topics now; fill in §2 and §3 only after grading T2 (see `t2-test-key-he.md`'s per-question score profile as a starting comparison point — if the real class results diverge sharply from that planned profile, those are the questions to target here).
+This meeting's actual content is **"gap closing by weak topic"** — remediation targeted at whatever T2 (14 Feb 2027, P10) shows the class actually struggled with. That can't be known before T2 is administered and graded, so this file is deliberately left as a structure to fill in afterward, not a finished lesson plan. Do not invent specific weak topics now; fill in §2 and §3 only after grading T2 (see `t2-test-key-he.md`'s per-question score profile as a starting comparison point — if the real class results diverge sharply from that planned profile, those are the questions to target here).
 
 This is also **the former flex slot, reused a second time** (see `project_lesson-meeting-split-precedent.md`): it was already spent once recovering from the 4.1/4.2 split, and is being spent again here for T2 remediation instead of new content. There is no slack left after this — see `course-map.md`'s "Deadline and pace" notes and `docs/plan-to-mafmar-2027-03-15.md` §4.
 

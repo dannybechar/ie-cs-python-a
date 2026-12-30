@@ -1,6 +1,6 @@
 # P6 — Mixed Review Lab (45 min) + T1 Test (45 min)
 
-## Grade 7 / Python A · 24 Jan 2027, plan ID P6
+## Grade 7 / Python A · 17 Jan 2027, plan ID P6
 
 **Status:** Approved by the teacher (2026-12-30 re-plan)
 **Duration:** 90 minutes total — 45 min ungraded review lab (this file), then 45 min **T1 test** ([`t1-test-key-he.md`](t1-test-key-he.md))

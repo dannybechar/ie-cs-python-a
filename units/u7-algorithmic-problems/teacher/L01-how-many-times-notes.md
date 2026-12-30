@@ -3,7 +3,7 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: How Many Times? — the Counter Pattern
 
-> **Correction, 2026-12-30 (exam-first re-plan):** this meeting is now Sun 31 Jan 2027 (plan ID P7), and it shares the 90-minute slot with **15 minutes of T1 feedback** first — so 7.1 itself gets 75 min, not 90. Three changes from the v1 plan below:
+> **Correction, 2026-12-30 (exam-first re-plan):** this meeting is now Sun 24 Jan 2027 (plan ID P7), and it shares the 90-minute slot with **15 minutes of T1 feedback** first — so 7.1 itself gets 75 min, not 90. Three changes from the v1 plan below:
 > 1. **Task 3 (`count_digits()`) dropped**, not just trimmed: it depends on `for char in text` and `.isnumeric()`, which are **Unit 6 content — not taught yet** in the exam-first order (Unit 6 moves to after the exam). Teaching it now would be a forward reference to material students haven't seen. It stays in [`Counters_Reference.py`](solutions/Counters_Reference.py) as a take-home extra once Unit 6 is eventually taught (tracked in `course-map.md`'s coverage-gap table).
 > 2. **Warm-up becomes a teacher-led demo** of the buggy code, followed by a **write-it-yourself** task, per the Unit 4.3 precedent (no "find the bugs in given code" as the student's own task — the demo keeps the teaching value).
 > 3. **No function-wrapper wording** in student-facing tasks ("כתבו פונקציה בשם X()" → "כתבו קוד ש..."), per the Unit 4.3/4.4/5.1 precedent — functions aren't taught until Unit 8. The reference solutions keep one function per task for the teacher's own use.

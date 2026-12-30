@@ -3,7 +3,7 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: Compound Conditions, Nesting, the Rolling Condition
 
-> **Correction, 2026-12-30 (exam-first re-plan):** this meeting is now Sun 10 Jan 2027 (plan ID P4). Two changes from the v1 plan below, both already standing rules applied elsewhere in this unit:
+> **Correction, 2026-12-30 (exam-first re-plan):** this meeting is now Sun 3 Jan 2027 (plan ID P4). Two changes from the v1 plan below, both already standing rules applied elsewhere in this unit:
 > 1. **Turtle cut.** The exam-scope table (`docs/plan-to-mafmar-2027-03-15.md`) excludes Turtle combined with conditions before 15 Mar. Task 2 ("drawing by choice") is replaced with a Turtle-free shape-classification task of the same difficulty (print the shape name/area instead of drawing it); the official "conditions with Turtle" ministry goal moves to a post-exam Turtle refresher (tracked in `course-map.md`'s coverage-gap table) — it is not dropped from the curriculum, only deferred.
 > 2. **No function-wrapper in student-facing wording**, per [[feedback_no_functions_before_unit8]]: the lesson page's tasks now say "כתבו קוד ש..." instead of "כתבו פונקציה בשם X()...". This notes file keeps the `can_advance()`/`ticket_price()` function names below only as this document's own internal reference labels for the teacher — the solutions files may still use them as one function per task.
 >

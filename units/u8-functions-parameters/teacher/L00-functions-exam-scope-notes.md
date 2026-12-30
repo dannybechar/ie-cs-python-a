@@ -1,4 +1,4 @@
-# Addendum — Unit 8 functions pulled forward for the exam (P9, Sun 14 Feb 2027)
+# Addendum — Unit 8 functions pulled forward for the exam (P9, Sun 7 Feb 2027)
 
 ## Grade 7 / Python A · exam-first re-plan, 2026-12-30
 ### Topic: Functions without Parameters — Define, Call, Naming and Documentation
@@ -20,9 +20,9 @@
 
 | Meeting | Focus |
 |---|---|
-| P8 (7 Feb) | 7.2 accumulator, average, minimum and maximum |
-| **P9 (this, 14 Feb)** | **functions: define, call, naming, documentation (no parameters, no return)** + Q3 quiz |
-| P10 (21 Feb) | Mixed lab (all examined chapters) + T2 test |
+| P8 (31 Jan) | 7.2 accumulator, average, minimum and maximum |
+| **P9 (this, 7 Feb)** | **functions: define, call, naming, documentation (no parameters, no return)** + Q3 quiz |
+| P10 (14 Feb) | Mixed lab (all examined chapters) + T2 test |
 
 This has no equivalent row in the official 31-meeting sequence: it previews part of 8.1 and 8.2, which are taught in full after the exam (see the Meeting log in `course-map.md`, rows "8.1" and "8.2").
 

@@ -3,7 +3,7 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: Sum, Average and Extremes — Accumulator, Minimum and Maximum
 
-> **Correction, 2026-12-30 (exam-first re-plan, P8, Sun 7 Feb 2027):** two changes from the v1 plan below:
+> **Correction, 2026-12-30 (exam-first re-plan, P8, Sun 31 Jan 2027):** two changes from the v1 plan below:
 > 1. **Task 1 (`donations()`) no longer uses `while`.** The v1 plan's ministry donations task reads values until a sentinel (0 or negative) stops the loop — but `while` is Unit 5.3, **not taught yet** in the exam-first order (Unit 5.3 moves to after the exam). Replaced with a fixed-count `for`-loop version: read 5 donations, filter out non-positive ones by `if`, count and sum only the valid ones. Same test numbers, same expected answer (3 donors, total 170). The original `while` version stays in [`Accumulators_Reference.py`](solutions/Accumulators_Reference.py) as `donations_while()`, parked for when Unit 5.3 is actually taught.
 > 2. **No function-wrapper wording** in student-facing tasks, per the Unit 4/5/7.1 precedent. The `text.count(ch)` shortcut note is also dropped — it's a Unit 6 forward reference (strings aren't taught yet).
 >

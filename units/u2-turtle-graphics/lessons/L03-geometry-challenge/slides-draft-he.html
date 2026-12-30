@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יחידה 2.3 – תנועה ומבוא לגרפיקה · אתגר גאומטריה</title>
+<style>
+:root{
+  --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --card:#ffffff; --bg:#f9fafb;
+  --accent:#2563eb; --accent-soft:#eff6ff;
+  --true-bg:#ecfdf5; --true-fg:#047857; --true-line:#a7f3d0;
+  --false-bg:#fef2f2; --false-fg:#b91c1c; --false-line:#fecaca;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:20px/1.55 "Segoe UI","Heebo",Arial,sans-serif}
+.deck{display:flex;flex-direction:column;height:100%}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px}
+.stage{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9}
+.slide{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 1px 3px rgba(17,24,39,.06);overflow:hidden;display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transition:opacity .3s ease}
+.slide.on{opacity:1;pointer-events:auto}
+
+/* banner: plain header, no fill, a thin accent rule under it */
+.banner{flex:0 0 auto;padding:26px 42px 14px;border-bottom:3px solid var(--accent)}
+.banner h2{margin:0;font-size:1.7em;font-weight:800;color:var(--ink);text-align:start}
+
+.body{flex:1;min-height:0;padding:14px 46px 10px;overflow:auto;display:flex;flex-direction:column;gap:.5em}
+.body p{margin:.35em 0}
+.body ul{margin:.3em 0;padding-inline-start:1.3em}
+.body li{margin:.35em 0}
+
+/* title slide */
+.slide.title{justify-content:center;align-items:flex-start;text-align:start;padding:0 56px}
+.title-inner{max-width:88%}
+.title-inner .unit{font-size:1.05em;font-weight:700;color:var(--accent);margin:0 0 .3em}
+.title-inner h1{font-size:2.75em;margin:0 0 .25em;font-weight:900;line-height:1.1;color:var(--ink)}
+.title-inner .sub{font-size:1.1em;font-weight:600;color:var(--muted)}
+
+table{border-collapse:collapse;width:100%;margin:.3em 0}
+table.compact th,table.compact td{padding:3px 12px}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:center;unicode-bidi:plaintext}
+th{background:#f3f4f6;color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent)}
+tr:nth-child(even) td{background:#fafafa}
+code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;padding:1px 6px;
+  font-family:Consolas,"Courier New",monospace;display:inline-block}
+.codebox{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);
+  border-radius:10px;padding:14px 20px;background:#f9fafb;font-family:Consolas,"Courier New",monospace;
+  font-size:.95em;margin:.3em 0;white-space:pre}
+
+.pill{display:inline-block;border-radius:999px;padding:1px 13px;font-weight:700;font-size:.9em;border:1px solid transparent}
+.pill.true{background:var(--true-bg);color:var(--true-fg);border-color:var(--true-line)}
+.pill.false{background:var(--false-bg);color:var(--false-fg);border-color:var(--false-line)}
+
+.goal-list{list-style:none;padding:0;margin:.4em 0;display:flex;flex-direction:column;gap:.5em}
+.goal-list li{display:flex;align-items:center;gap:12px}
+.goal-list .ico{flex:0 0 auto;width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1em}
+
+.taskbar{flex:0 0 auto;padding:10px 42px;color:var(--accent);font-weight:700;font-size:.85em;
+  background:var(--accent-soft);border-top:1px solid var(--line);display:flex;gap:1.5em;align-items:center;justify-content:flex-end}
+
+.cards{display:flex;gap:14px;flex:1}
+.card{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:.3em}
+.card h3{margin:0;font-size:1.02em;color:var(--ink)}
+.card .time{align-self:flex-start;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 10px;font-size:.75em;font-weight:700}
+
+.takeaway{border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:10px 16px;margin:.3em 0}
+.takeaway .tag{display:inline-block;font-size:.75em;font-weight:800;color:var(--accent);background:#fff;
+  border:1px solid var(--accent);border-radius:999px;padding:1px 10px;margin-inline-end:8px;vertical-align:middle}
+
+.carousel{flex:1;min-height:0;display:flex;flex-direction:column}
+.ex-counter{font-size:.8em;color:var(--muted);font-weight:700;margin:.2em 0}
+.carousel .example{display:none}
+.carousel .example.shown{display:block}
+.out{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);border-inline-start:3px solid var(--accent);
+  border-radius:8px;padding:8px 16px;background:#fff;font-size:.95em;margin:.3em 0}
+.bullet{font-size:.9em;color:var(--muted);margin:.3em 0}
+
+.big-reveal{display:inline-block;font-size:2.1em;font-weight:900;padding:3px 32px;border-radius:16px;margin:.1em 0}
+.big-reveal.true{background:var(--true-bg);color:var(--true-fg);border:2px solid var(--true-line)}
+.big-reveal.false{background:var(--false-bg);color:var(--false-fg);border:2px solid var(--false-line)}
+.frag.big-reveal{opacity:0;transform:scale(.4);transition:opacity .4s ease,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.frag.big-reveal.shown{opacity:1;transform:scale(1)}
+
+.qa{margin:.3em 0}
+.qa .hint{color:var(--muted);font-size:.8em;font-style:italic}
+.qa.revealed .hint{display:none}
+
+/* interactive widgets: bool-toggle, preset-picker, stepper — all decoupled from the frag/carousel nav */
+.bool-toggle{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin:.3em 0}
+.bool-toggle .var{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bool-toggle .var-name{font-size:.82em;color:var(--muted);font-weight:700}
+.bool-toggle .btns{display:flex;gap:6px}
+.bool-toggle .btns button{font:inherit;font-size:.85em;padding:3px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:700}
+.bool-toggle .btns button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.bool-result{text-align:center;margin:.25em 0}
+.bool-verdict{text-align:center;font-size:.88em;color:var(--muted);margin:.1em 0 .3em}
+
+.preset-picker{display:flex;gap:10px;justify-content:center;margin:.2em 0}
+.preset-picker button{font:inherit;font-size:.88em;padding:4px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:700;font-family:Consolas,'Courier New',monospace}
+.preset-picker button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.stepper .step{display:none}
+.stepper .step.shown{display:block}
+.step-label{font-size:.78em;color:var(--muted);font-weight:700;margin:0 0 .15em;text-align:center}
+.step-counter{text-align:center;font-size:.78em;color:var(--muted);font-weight:700;margin:.2em 0;direction:ltr;unicode-bidi:isolate}
+.stepper .controls{display:flex;gap:10px;justify-content:center;margin:.2em 0}
+.stepper .controls button{font:inherit;font-size:.82em;padding:4px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+.stepper .controls button:disabled{opacity:.35;cursor:default}
+.combine-age{display:none}
+.combine-age.shown{display:block}
+
+/* progressive reveal */
+.frag{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+.frag.shown{opacity:1;transform:none}
+
+nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit;padding:8px 20px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#pos{min-width:5.5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-weight:600}
+#hint{font-size:.8em;color:var(--muted)}
+
+@media (max-height:800px) and (min-width:761px){
+  body{font-size:17px}
+  .banner{padding:18px 42px 10px}
+  .body{padding:10px 46px 8px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .stage{aspect-ratio:auto;min-height:80vh}
+  .banner{padding:18px 22px 12px}
+  .banner h2{font-size:1.4em}
+  .body{padding:10px 22px}
+  .slide.title{padding:0 24px}
+  .title-inner h1{font-size:2em}
+  .cards{flex-direction:column}
+}
+@media print{
+  html,body{height:auto;background:#fff}
+  nav{display:none}
+  .deck,main{display:block;padding:0}
+  .stage{position:static;aspect-ratio:auto}
+  .slide{position:static!important;opacity:1!important;width:100%;box-shadow:none;border:1px solid #ccc;
+    page-break-after:always;break-after:page;margin-bottom:12px}
+  .slide:last-child{page-break-after:auto}
+  .frag{opacity:1!important;transform:none!important}
+  .qa .hint{display:none}
+  .carousel .example{display:block!important;margin-bottom:10px}
+  .bool-toggle .btns,.preset-picker,.stepper .controls{display:none}
+  .stepper .step{display:block!important;margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+<main>
+<div class="stage">
+
+<section class="slide title on">
+  <div class="title-inner">
+    <p class="unit">יחידה 2.3 – תנועה ומבוא לגרפיקה</p>
+    <h1>אתגר גאומטריה</h1>
+    <p class="sub">קוראים ← חוזים ← מריצים ← בודקים ← מתקנים ← בונים</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>תזכורת מיחידה 2.2</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">↑↓</span><span><code>penup()</code> מרימה את העט, <code>pendown()</code> מורידה אותו</span></li>
+      <li class="frag"><span class="ico">●</span><span><code>pencolor(...)</code> — צבע הקו. <code>pensize(...)</code> — עובי הקו</span></li>
+      <li class="frag"><span class="ico">⬤</span><span><code>shape(...)</code> — צורת הצב. <code>stamp()</code> — משאירה חותמת</span></li>
+      <li class="frag"><span class="ico">#</span><span>כלל העבודה: פונקציה לכל משימה, זימון אחד פעיל בכל פעם</span></li>
+      <li class="frag"><span class="ico">?</span><span>עם ערך בסוגריים → <strong>מעדכנים</strong>. עם סוגריים ריקים → <strong>מאחזרים</strong></span></li>
+    </ul>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">היום לא לומדים פקודות חדשות — גורמים לכל מה שלמדנו לעבוד יחד.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מטרות השיעור</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">1</span><span>לחזות את המסלול של תוכנית צב קצרה <strong>לפני</strong> שמריצים אותה</span></li>
+      <li class="frag"><span class="ico">2</span><span>לאתר שגיאת לוגיקה — קוד שרץ בלי שגיאה, אך מצייר צורה שגויה</span></li>
+      <li class="frag"><span class="ico">3</span><span>להפוך ריבוע למלבן ע״י שינוי מרחקים בלבד, בלי לשנות זוויות</span></li>
+      <li class="frag"><span class="ico">4</span><span>לשלב <code>stamp()</code>, <code>penup()</code> ו-<code>pendown()</code> במסלול אחד</span></li>
+      <li class="frag"><span class="ico">5</span><span>לבנות מלבן לפי מפרט, בדיוק ב-8 הוראות תנועה ופנייה</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>עוקבים אחרי המצב, לא רק אחרי הקווים</h2></div>
+  <div class="body">
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">כל הוראה ממשיכה מהמקום ומהכיוון שבו הסתיימה ההוראה הקודמת.</p>
+    <div class="stepper">
+      <div class="step-label">המסלול: <code>forward(80)</code> → <code>right(90)</code> → <code>forward(40)</code> → <code>left(90)</code> → <code>forward(60)</code></div>
+      <div class="step shown">
+        <div class="codebox" style="text-align:center">turtle.forward(80)</div>
+        <p style="text-align:center">הצב זז 80 קדימה. מיקום חדש, אותו כיוון.</p>
+      </div>
+      <div class="step">
+        <div class="codebox" style="text-align:center">turtle.right(90)</div>
+        <p style="text-align:center">הצב פונה 90° ימינה. <strong>אותו מיקום</strong>, כיוון חדש.</p>
+      </div>
+      <div class="step">
+        <div class="codebox" style="text-align:center">turtle.forward(40)</div>
+        <p style="text-align:center">הצב זז 40 בכיוון החדש.</p>
+      </div>
+      <div class="step">
+        <div class="codebox" style="text-align:center">turtle.left(90)</div>
+        <p style="text-align:center">הצב פונה 90° שמאלה — חזרה לכיוון המקורי.</p>
+      </div>
+      <div class="step">
+        <div class="codebox" style="text-align:center">turtle.forward(60)</div>
+        <p style="text-align:center">הצב זז 60 בכיוון המקורי. זהו סוף המסלול.</p>
+      </div>
+      <div class="step-counter"></div>
+      <div class="controls">
+        <button type="button" class="step-prev">הקודם</button>
+        <button type="button" class="step-reset">איפוס</button>
+        <button type="button" class="step-next">הבא</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת</h2></div>
+  <div class="body">
+    <div class="qa">
+      <p class="q">אם עכשיו נוסיף <code>turtle.forward(30)</code>, לאיזה כיוון תזוז השורה החדשה?</p>
+      <p class="frag a">← בכיוון שבו הצב מסתכל בסוף המסלול — אחרי <code>left(90)</code>, זה הכיוון המקורי (ימינה).</p>
+    </div>
+  </div>
+  <div class="taskbar"><span>⏱ דקה אחת · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>אתגר תיקון: ריבוע שבור</h2></div>
+  <div class="body">
+    <p style="text-align:center">הקוד הזה <strong>אמור</strong> לצייר ריבוע. הוא תקין מבחינת תחביר — ועדיין שגוי.</p>
+    <table class="compact">
+      <thead><tr><th>#</th><th>הוראה</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><code>forward(80)</code></td></tr>
+        <tr><td>2</td><td><code>right(90)</code></td></tr>
+        <tr><td>3</td><td><code>forward(80)</code></td></tr>
+        <tr><td>4</td><td><code>right(90)</code></td></tr>
+        <tr><td>5</td><td><code>forward(80)</code></td></tr>
+        <tr><td>6</td><td><code>left(90)</code></td></tr>
+        <tr><td>7</td><td><code>forward(80)</code></td></tr>
+        <tr><td>8</td><td><code>right(90)</code></td></tr>
+      </tbody>
+    </table>
+    <div class="qa">
+      <p class="q">סמנו: באיזו שורה המסלול מפסיק להתאים לריבוע? מה התיקון?</p>
+      <p class="frag a">← שורה 6: <code>left(90)</code> צריך להיות <code>turtle.right(90)</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>איך קוד תקין מצייר צורה שגויה?</h2></div>
+  <div class="body">
+    <div class="qa">
+      <p class="q">התוכנית רצה בלי שגיאה. אז למה היא לא ציירה ריבוע?</p>
+      <p class="frag a">← שגיאת <strong>לוגיקה</strong>: הקוד תקין בפייתון, אבל לא עושה את מה שהתכוונו. פייתון לא בודק אם הציור "נכון" — רק אם התחביר תקין.</p>
+    </div>
+    <p class="frag takeaway"><span class="tag">העתיקו למחברת</span>תוכנית יכולה לרוץ בהצלחה ועדיין לצייר צורה לא נכונה.</p>
+  </div>
+  <div class="taskbar"><span>⏱ כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>משנים ריבוע למלבן</h2></div>
+  <div class="body">
+    <p style="text-align:center">לאחר התיקון יש לכם ריבוע תקין 80×80. הופכים אותו למלבן ברוחב 120 ובגובה 60.</p>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">משנים <strong>רק</strong> את המספרים בתוך <code>forward(...)</code>. לא משנים את הפניות.</p>
+    <div class="qa">
+      <p class="q">כתבו את ארבעת המרחקים החדשים, לפי הסדר: ___ ← ___ ← ___ ← ___</p>
+      <p class="frag a">← <code>120 → 60 → 120 → 60</code></p>
+    </div>
+  </div>
+  <div class="taskbar"><span>⏱ 2 דקות · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מה משתנה ומה נשאר קבוע?</h2></div>
+  <div class="body">
+    <div class="qa">
+      <p class="q">למה הזוויות נשארו 90°, למרות שהצורה השתנתה מריבוע למלבן?</p>
+      <p class="frag a">← המרחק קובע את אורך הצלע; הזווית קובעת את שינוי הכיוון. שינוי צלע לא דורש שינוי זווית.</p>
+    </div>
+    <p class="frag takeaway"><span class="tag">העתיקו למחברת</span>מרחק קובע אורך צלע. זווית קובעת שינוי כיוון. אלה שני דברים נפרדים.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מסלול משולב: חותמת, קו ורווח</h2></div>
+  <div class="body">
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">לפני ההרצה: ציירו רק את מה שיישאר נראה על המסך.</p>
+    <div class="stepper">
+      <div class="step shown"><div class="codebox" style="text-align:center">turtle.stamp()</div><p style="text-align:center">משאירים חותמת בנקודת ההתחלה.</p></div>
+      <div class="step"><div class="codebox" style="text-align:center">turtle.forward(70)</div><p style="text-align:center">מצייר קו קדימה, 70.</p></div>
+      <div class="step"><div class="codebox" style="text-align:center">turtle.right(90)</div><p style="text-align:center">פונה ימינה 90°.</p></div>
+      <div class="step"><div class="codebox" style="text-align:center">turtle.penup()</div><p style="text-align:center">מרים את העט — מעכשיו זזים בלי לצייר.</p></div>
+      <div class="step"><div class="codebox" style="text-align:center">turtle.forward(40)</div><p style="text-align:center">זז 40 <strong>בלי</strong> קו — אין עדות על המסך.</p></div>
+      <div class="step"><div class="codebox" style="text-align:center">turtle.pendown()</div><p style="text-align:center">מוריד את העט — מצייר שוב.</p></div>
+      <div class="step"><div class="codebox" style="text-align:center">turtle.left(90)</div><p style="text-align:center">פונה שמאלה 90° — חזרה לכיוון הקו הראשון.</p></div>
+      <div class="step"><div class="codebox" style="text-align:center">turtle.forward(70)</div><p style="text-align:center">מצייר קו שני, מקביל לראשון.</p></div>
+      <div class="step-counter"></div>
+      <div class="controls">
+        <button type="button" class="step-prev">הקודם</button>
+        <button type="button" class="step-reset">איפוס</button>
+        <button type="button" class="step-next">הבא</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>בדיקה והסבר</h2></div>
+  <div class="body">
+    <div class="qa"><p class="q">1. איפה הצב זז בלי להשאיר עדות (קו)?</p><p class="frag a">← בין <code>penup()</code> ל-<code>pendown()</code> — התזוזה של 40.</p></div>
+    <div class="qa"><p class="q">2. למה שני הקווים הנראים מקבילים?</p><p class="frag a">← שתי הפניות (ימינה ואז שמאלה, 90° כל אחת) מבטלות זו את זו.</p></div>
+    <div class="qa"><p class="q">3. איזו הוראה החזירה את הציור?</p><p class="frag a">← <code>turtle.pendown()</code>.</p></div>
+  </div>
+  <div class="taskbar"><span>⏱ כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>לקראת המשימה: מלבן 120 × 70</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">8</span><span>בדיוק 8 הוראות תנועה ופנייה</span></li>
+      <li class="frag"><span class="ico">#</span><span>רק <code>forward()</code>, <code>left()</code> ו-<code>right()</code></span></li>
+      <li class="frag"><span class="ico">✗</span><span>בלי לולאות, בלי משתנים, בלי קואורדינטות ובלי <code>goto()</code></span></li>
+      <li class="frag"><span class="ico">↺</span><span>המלבן נסגר, והצב חוזר לפנות לכיוון ההתחלה</span></li>
+      <li class="frag"><span class="ico">#</span><span>הערה אחת קצרה שמסבירה מה התוכנית מציירת</span></li>
+    </ul>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">לפני ההרצה הראשונה: ציירו, כתבו את ארבעת המרחקים, ובחרו ימינה או שמאלה.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת: בדיקת יציאה</h2></div>
+  <div class="body">
+    <div class="codebox">turtle.forward(60)
+turtle.right(90)
+turtle.forward(40)
+turtle.right(90)
+turtle.forward(60)
+turtle.right(90)
+turtle.forward(40)</div>
+    <p style="text-align:center;color:var(--muted);font-size:.9em">המסלול חוזר לנקודת ההתחלה — אבל חסרה פנייה רביעית.</p>
+    <div class="qa"><p class="q">1. האם הצורה סגורה?</p><p class="frag a">← כן, הצב חוזר לנקודת ההתחלה.</p></div>
+    <div class="qa"><p class="q">2. לאיזה כיוון הצב פונה בסוף?</p><p class="frag a">← לא לכיוון ההתחלה — חסרה הפנייה הרביעית, אז הכיוון שונה.</p></div>
+    <p class="frag takeaway"><span class="tag">העתיקו למחברת</span>מיקום וכיוון הם שני דברים נפרדים במצב של הצב.</p>
+  </div>
+  <div class="taskbar"><span>⏱ כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>סיכום יחידה 2</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">?</span><span>תמיד לחזות לפני שמריצים — תוכנית תקינה יכולה עדיין לצייר שגוי</span></li>
+      <li class="frag"><span class="ico">#</span><span>מרחק קובע אורך צלע; זווית קובעת שינוי כיוון</span></li>
+      <li class="frag"><span class="ico">↺</span><span>מיקום וכיוון הם שני חלקים נפרדים במצב הצב</span></li>
+    </ul>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">בפעם הבאה: איפה בדיוק הצב עומד — קואורדינטות, וכתיבה בסגנון המבחן.</p>
+  </div>
+</section>
+
+</div>
+</main>
+<nav><button id="prev" type="button">הקודם</button><span id="pos"></span><span id="hint">רווח / ← להמשך</span><button id="next" type="button">הבא</button></nav>
+</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=document.getElementById('pos');
+
+  function frags(el){ return [].slice.call(el.querySelectorAll('.frag')); }
+
+  function examples(slide){
+    var c = slide.querySelector('.carousel');
+    return c ? [].slice.call(c.querySelectorAll('.example')) : null;
+  }
+
+  function updateExCounter(slide, idx){
+    var n = slide.querySelector('#exn');
+    if(n) n.textContent = idx+1;
+  }
+
+  function setFragState(el, shown){
+    el.classList.toggle('shown', shown);
+    var qa = el.closest ? el.closest('.qa') : null;
+    if(qa) qa.classList.toggle('revealed', shown);
+  }
+
+  function enter(n, revealAll){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach(function(e,k){ e.classList.toggle('on', k===i); });
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = revealAll ? exs.length-1 : 0;
+      exs.forEach(function(ex,k){ ex.classList.toggle('shown', k===exIndex); });
+      var efs = frags(exs[exIndex]);
+      var estep = revealAll ? efs.length : 0;
+      efs.forEach(function(f,k){ setFragState(f, k<estep); });
+      slides[i].dataset.exIndex = exIndex;
+      slides[i].dataset.exStep = estep;
+      updateExCounter(slides[i], exIndex);
+    } else {
+      var fs = frags(slides[i]);
+      var step = revealAll ? fs.length : 0;
+      slides[i].dataset.step = step;
+      fs.forEach(function(f,k){ setFragState(f, k<step); });
+    }
+    pos.textContent=(i+1)+' / '+slides.length;
+    try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
+  }
+
+  function advance(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      var efs = frags(exs[exIndex]);
+      if(exStep < efs.length){
+        setFragState(efs[exStep], true);
+        slides[i].dataset.exStep = exStep+1;
+      } else if(exIndex < exs.length-1){
+        exs[exIndex].classList.remove('shown');
+        exIndex++;
+        exs[exIndex].classList.add('shown');
+        frags(exs[exIndex]).forEach(function(f){ setFragState(f, false); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = 0;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i+1, false);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step < fs.length){
+      setFragState(fs[step], true);
+      slides[i].dataset.step = step+1;
+    } else {
+      enter(i+1, false);
+    }
+  }
+
+  function back(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      if(exStep > 0){
+        var efs = frags(exs[exIndex]);
+        setFragState(efs[exStep-1], false);
+        slides[i].dataset.exStep = exStep-1;
+      } else if(exIndex > 0){
+        exs[exIndex].classList.remove('shown');
+        exIndex--;
+        exs[exIndex].classList.add('shown');
+        var efs2 = frags(exs[exIndex]);
+        efs2.forEach(function(f){ setFragState(f, true); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = efs2.length;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i-1, true);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step > 0){
+      setFragState(fs[step-1], false);
+      slides[i].dataset.step = step-1;
+    } else {
+      enter(i-1, true);
+    }
+  }
+
+  document.getElementById('next').onclick = advance;
+  document.getElementById('prev').onclick = back;
+  document.addEventListener('keydown', function(e){
+    if(e.target && e.target.closest && e.target.closest('.bool-toggle, .preset-picker, .stepper')) return;
+    var k=e.key;
+    if(k==='ArrowLeft'||k===' '||k==='PageDown'){ e.preventDefault(); advance(); }
+    else if(k==='ArrowRight'||k==='PageUp'){ e.preventDefault(); back(); }
+  });
+
+  var h=parseInt((location.hash||'').slice(1),10);
+  enter(h>0?h-1:0, false);
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.bool-toggle').forEach(function(w){
+    var vars = {};
+    var groups = [].slice.call(w.querySelectorAll('.var'));
+    var op = w.dataset.op;
+    function compute(){
+      var vals = groups.map(function(g){ return vars[g.dataset.var]; });
+      if(op==='and') return vals[0] && vals[1];
+      if(op==='or') return vals[0] || vals[1];
+      if(op==='not') return !vals[0];
+      return null;
+    }
+    function render(){
+      var val = compute();
+      var resultEl = document.getElementById(w.dataset.resultId);
+      if(resultEl){
+        resultEl.textContent = val ? 'True' : 'False';
+        resultEl.classList.remove('true','false');
+        resultEl.classList.add(val ? 'true' : 'false');
+      }
+      var echoEl = w.dataset.echoId ? document.getElementById(w.dataset.echoId) : null;
+      if(echoEl){
+        var raw = vars[groups[0].dataset.var];
+        echoEl.textContent = raw ? 'True' : 'False';
+        echoEl.classList.remove('true','false');
+        echoEl.classList.add(raw ? 'true' : 'false');
+      }
+      var verdictEl = w.dataset.verdictId ? document.getElementById(w.dataset.verdictId) : null;
+      if(verdictEl){
+        verdictEl.textContent = val ? verdictEl.dataset.true : verdictEl.dataset.false;
+      }
+    }
+    groups.forEach(function(g){
+      var name = g.dataset.var;
+      vars[name] = g.dataset.default !== 'false';
+      var bTrue = g.querySelector('button[data-val="true"]');
+      var bFalse = g.querySelector('button[data-val="false"]');
+      function refresh(){
+        bTrue.classList.toggle('active', vars[name]===true);
+        bFalse.classList.toggle('active', vars[name]===false);
+      }
+      bTrue.addEventListener('click', function(){ vars[name]=true; refresh(); render(); });
+      bFalse.addEventListener('click', function(){ vars[name]=false; refresh(); render(); });
+      refresh();
+    });
+    render();
+  });
+
+  document.querySelectorAll('.stepper').forEach(function(st){
+    var steps = [].slice.call(st.querySelectorAll('.step'));
+    var idx = 0;
+    var counter = st.querySelector('.step-counter');
+    var prevBtn = st.querySelector('.step-prev');
+    var nextBtn = st.querySelector('.step-next');
+    var resetBtn = st.querySelector('.step-reset');
+    function render(){
+      steps.forEach(function(s,k){ s.classList.toggle('shown', k===idx); });
+      if(counter) counter.textContent = (idx+1)+' / '+steps.length;
+      if(prevBtn) prevBtn.disabled = idx===0;
+      if(nextBtn) nextBtn.disabled = idx===steps.length-1;
+    }
+    if(prevBtn) prevBtn.addEventListener('click', function(){ if(idx>0){ idx--; render(); } });
+    if(nextBtn) nextBtn.addEventListener('click', function(){ if(idx<steps.length-1){ idx++; render(); } });
+    if(resetBtn) resetBtn.addEventListener('click', function(){ idx=0; render(); });
+    render();
+  });
+})();
+</script>
+</body>
+</html>

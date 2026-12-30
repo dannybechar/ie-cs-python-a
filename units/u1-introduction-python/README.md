@@ -24,7 +24,7 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 
 | # | Lesson (Hebrew lab brief as `.md`; HTML deck; slide PDF) | Level (theory / practice min) | Review status |
 |---|---|---|---|
-| 1 | **Unit 1.1 — Introduction to Python** · My First Program<br>[md](lessons/L01-my-first-program.md) · [html](lessons/L01-my-first-program.html) · [slides PDF](lessons/L01-my-first-program/slides-he.pdf) | 45 / 45 | Approved by the teacher |
+| 1 | **Unit 1.1 — Introduction to Python** · My First Program<br>[md](lessons/L01-my-first-program.md) · [html](lessons/L01-my-first-program.html) · [slides PDF](lessons/L01-my-first-program/slides-he.pdf) · [slide deck draft](lessons/L01-my-first-program/slides-draft-he.html) | 45 / 45 | Approved by the teacher |
 
 The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-decks/`](../../tools/lesson-decks/README.md); they have not been reviewed by the teacher. GitHub shows `.html` as source: open a downloaded copy in a browser.
 
@@ -54,9 +54,11 @@ Unit scope and meeting breakdown: [`unit-strategy.md`](unit-strategy.md)
 | **Unit** | Strategy | [`unit-strategy.md`](unit-strategy.md) | Official scope, topics, hours and the meeting breakdown |
 | **1.1** My First Program | Lesson | [`teacher/L01-my-first-program-notes.md`](teacher/L01-my-first-program-notes.md) | Lesson plan following the 20 slides, timing, misconceptions, assessment evidence |
 |  | Lesson | [`lessons/L01-my-first-program/slides-he.pdf`](lessons/L01-my-first-program/slides-he.pdf) | Hebrew slides taught in class (20 slides, made in NotebookLM; predates the ministry-naming standard, not regenerated; slides 14, 15, 18 code-corrected) |
+|  | Lesson | [`lessons/L01-my-first-program/slides-draft-he.html`](lessons/L01-my-first-program/slides-draft-he.html) | Draft presentation-style slide deck (17 slides, animated, no invented theme); not yet teacher-reviewed, not a replacement for `slides-he.pdf` unless approved |
 |  | Exercise | [`lessons/L01-my-first-program.md`](lessons/L01-my-first-program.md) | Hebrew lab brief: countdown, errors, `cheer()`, inside/outside, countdown challenge, exit mission |
 |  | Exercise | [`Countdown_Starter.py`](exercises/Countdown_Starter.py) | Backup countdown for the countdown challenge, if a student's `countdown.py` is missing |
 |  | Exercise | [`Countdown_Reference.py`](teacher/solutions/Countdown_Reference.py) | Countdown challenge solution (`count_down()`) |
 |  | Exercise | [`FirstProgram_Reference.py`](teacher/solutions/FirstProgram_Reference.py) | Exit mission model (`introduce_me()`); it has no starter file, by design |
 |  | Exercise | [`BusinessCard_Reference.py`](teacher/solutions/BusinessCard_Reference.py) | Mandatory business card in a star frame (ministry task 4), take-home |
 |  | Addendum | [`teacher/L01-my-first-program-addendum-he.md`](teacher/L01-my-first-program-addendum-he.md) | One page for taught classes: algorithm, `\n`/`\t`, business card, פעולה, call before `def` |
+|  | Assessment | [`assessment/L01-my-first-program-lab-he.docx`](assessment/L01-my-first-program-lab-he.docx) (5 questions) · [`assessment/L01-my-first-program-homework-he.docx`](assessment/L01-my-first-program-homework-he.docx) (3 questions) | Plain-text worksheets (no boxes/tables/printed points), write-new-code only, no `def` tasks; not yet teacher-reviewed; keys: [`teacher/L01-my-first-program-lab-key-he.md`](teacher/L01-my-first-program-lab-key-he.md) · [`teacher/L01-my-first-program-homework-key-he.md`](teacher/L01-my-first-program-homework-key-he.md) |

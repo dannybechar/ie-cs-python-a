@@ -3,7 +3,7 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: Drive with the Arrows — Keyboard Events
 
-> **Taught on Sun 6 Jun 2027 (post-exam schedule, decided 2026-12-30), merged with 9.3 in the same meeting (screen clicks first, then arrow keys here) — both treated as applications of 9.2's pattern. Flagged merge-risk; see 9.3's notes and `course-map.md`'s post-exam mapping table.**
+> **Taught on Sun 6 Jun 2027 (post-exam schedule, decided 2026-12-30), merged with 9.3 and 9.6 in the same meeting (screen clicks first, then arrow keys here, then the final checkpoint) — 9.3/9.4 treated as applications of 9.2's pattern; 9.6 added here 2026-12-30 (full-year syllabus audit follow-up) to free 13 Jun for the year-end cumulative test. Now a **triple merge — high flagged risk**; see 9.3's notes and `course-map.md`'s post-exam mapping table.**
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  

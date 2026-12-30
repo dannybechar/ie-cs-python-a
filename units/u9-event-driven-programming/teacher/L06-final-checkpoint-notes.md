@@ -3,7 +3,7 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: Final Checkpoint — Keys, a Click and a Timer
 
-> **Taught on Sun 13 Jun 2027 (post-exam schedule, re-mapped 2026-12-30 the same day) — moved off the originally-planned 20 Jun slot once that date was confirmed not a normal teaching day (end-of-year ceremony/logistics risk), and merged instead into 9.5's meeting. Trimmed to a shorter checkpoint/game activity, not a full 90 minutes, since this is review rather than new content — 9.5 (animation with a timer) comes first and keeps the larger share. See `course-map.md`'s post-exam mapping table.**
+> **Taught on Sun 6 Jun 2027 (post-exam schedule, re-mapped twice 2026-12-30 the same day) — moved off the originally-planned 20 Jun slot once that date was confirmed not a normal teaching day, merged first into 9.5's 13 Jun meeting, then moved again (full-year syllabus audit follow-up) into 9.3+9.4's 6 Jun meeting once 13 Jun was needed for the year-end cumulative test. Now a **triple merge with 9.3+9.4 — high flagged risk**: three full 90-minute lessons in one slot, and this one is the whole unit's capstone integration, which genuinely needs synthesis time. Trim live if it doesn't fit. See `course-map.md`'s post-exam mapping table.**
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  

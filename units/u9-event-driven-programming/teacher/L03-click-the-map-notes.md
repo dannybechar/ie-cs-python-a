@@ -3,7 +3,7 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: Click the Map — Screen Clicks and Coordinates
 
-> **Taught on Sun 6 Jun 2027 (post-exam schedule, decided 2026-12-30), merged with 9.4 in the same meeting — both treated as applications of 9.2's already-taught click-handler pattern (screen clicks here, arrow keys in 9.4) rather than fresh theory. This is a flagged merge-risk (re-check that 9.1+9.2 actually landed well two weeks earlier, on 30 May, before trusting this meeting's pacing). See `course-map.md`'s post-exam mapping table.**
+> **Taught on Sun 6 Jun 2027 (post-exam schedule, decided 2026-12-30), merged with 9.4 and 9.6 in the same meeting — 9.3/9.4 treated as applications of 9.2's already-taught click-handler pattern (screen clicks here, arrow keys in 9.4) rather than fresh theory; 9.6 (final checkpoint) added here 2026-12-30 (full-year syllabus audit follow-up) to free 13 Jun for the year-end cumulative test. This is now a **triple merge — high flagged risk** (three full 90-minute lessons in one slot; re-check that 9.1+9.2 landed well two weeks earlier, on 30 May, and be ready to trim live). See `course-map.md`'s post-exam mapping table.**
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  

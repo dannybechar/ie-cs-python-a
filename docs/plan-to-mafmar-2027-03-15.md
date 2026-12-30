@@ -50,18 +50,18 @@ Rows up to P3 are as actually taught (`class-progress.md`); P4 onward is the 30 
 | P10 | 14 Feb | Mixed lab across all examined chapters | **Test T2** (60 min, all examined chapters, mafmar format) |
 | P11 | 21 Feb | T2 feedback and gap closing by weak topic (the former flex slot, reused again) | Short retake quizzes by topic |
 | P12 | 28 Feb | — | **Rehearsal R1**: half-exam under conditions (45 min) + immediate review (45 min) |
-| P13 | 7 Mar | Review, aids sheet, logistics, quick-fire questions per chapter, Q&A, folded into the same meeting as R2. **No new material** | **Rehearsal R2**: half-exam under conditions (45 min) |
-| — | 14 Mar | **Free Sunday, recovered 30 Dec 2026** — no content assigned yet. Candidates: restore a rehearsal to a full 90-minute simulation, an extra review day, or hold in reserve for the next lost Sunday. Decide and fill in. | — |
+| P13 | 7 Mar | R2 rehearsal + its own review, same meeting. **No new material.** (Aids sheet/logistics/Q&A moved to 14 Mar below, decided 30 Dec 2026, so this meeting stays just the rehearsal + review.) | **Rehearsal R2**: half-exam under conditions (45 min) |
+| — | 14 Mar | **Final review & logistics meeting** (decided 30 Dec 2026, using the slot recovered from 27 Dec): aids sheet (דף עזר), exam-day logistics, quick-fire per-chapter Q&A. No new material. **Not yet built.** | — |
 
 Totals: 9 meetings of new material before 15 Mar (3.2, 4.3, 4.4, 5.1+5.2, 7.1, 7.2, functions — 4.3 now counted as taught, not re-taught), 2 tests (T1, T2), 3 quizzes (Q1–Q3), 2 half-length rehearsals (each paired with its own review in the same meeting), 1 gap-closing meeting, plus 1 free Sunday (14 Mar) not yet assigned.
 
-**Trade-off:** both rehearsals are still 45-minute half-exams instead of full 90-minute simulations, each immediately followed by review rather than reviewed the following week — this was set when 27 Dec was still thought lost. Now that it wasn't, and 14 Mar is free, there is slack to reconsider: e.g. restore one or both rehearsals to full length, using 14 Mar as the second one. **Not decided yet; flag for the teacher.**
+**Trade-off:** both rehearsals are still 45-minute half-exams instead of full 90-minute simulations, each immediately followed by review rather than reviewed the following week — this was set when 27 Dec was still thought lost. **Decided 30 Dec 2026:** rather than rebuild the already-built R1/R2 mock materials to full length, the recovered 14 Mar slot is spent decompressing P13 instead — moving its aids-sheet/logistics/Q&A content to its own dedicated final meeting. A full-length rehearsal remains an option the teacher can still choose instead, but isn't the default now.
 
 ## 4. Rules of the plan
 
 - **Exam-first order:** nothing out of scope is taught before 15 Mar. Meetings 5.3, 5.4, 6.1–6.4, 7.3, 8.1, 8.3, 8.4 and 9.1–9.6 (16 meetings) move to **after the exam**, from 21 Mar. The school year then has about 11–14 Sundays for them, so merging will be needed. That is a later decision.
 - **Trim, don't extend:** 5.1–5.2 and 8.2 are compressed to exam scope. Official unit minutes (Unit 5: 360, Unit 8: 360) are not met before the exam; the remainder is taught afterwards.
-- **If a Sunday is lost:** the flex slot has been used twice so far — once when 3.2 moved to 22 Nov, and again when 4.1/4.2 took two meetings instead of one (absorbed by shifting P4 onward one week earlier once 27 Dec turned out not to be lost after all). **14 Mar is currently free** and can absorb one more lost Sunday, or be spent deliberately (see §3's trade-off note); a lost Sunday beyond that would mean cutting a quiz or the gap-closing meeting (P11).
+- **If a Sunday is lost:** the flex slot has been used twice so far — once when 3.2 moved to 22 Nov, and again when 4.1/4.2 took two meetings instead of one (absorbed by shifting P4 onward one week earlier once 27 Dec turned out not to be lost after all). **14 Mar is now spent** (final review/logistics meeting, decided 30 Dec 2026 — see §3); a further lost Sunday would mean cutting a quiz or the gap-closing meeting (P11).
 - **Past exams:** use only items inside the focus. The index of past exams is in [`ministry-source/exam-index-python-a-he.pdf`](ministry-source/exam-index-python-a-he.pdf) (links only, so the teacher must download them). Older exams can include `while`, strings or functions with parameters; mark or replace those items before use. Check the aids sheet (דף עזר) of the relevant year.
 - **Pass line before rehearsal:** T2 average and a per-chapter table decide what P12 covers.
 
@@ -81,4 +81,5 @@ Totals: 9 meetings of new material before 15 Mar (3.2, 4.3, 4.4, 5.1+5.2, 7.1, 7
 | Tests T1 and T2 with keys | P6, P10 | Not built |
 | Mixed labs and gap-closing stations | P6, P10, P11 | Not built |
 | Mock exam in mafmar format (if the past exams are unsuitable) and keys | P12, P13 | Not built |
-| Update `course-map.md` and `class-progress.md` to this order | — | Done 18 Nov, revised 20 Nov (3.2→22 Nov), 30 Dec (P4-onward re-plan), 30 Dec (27 Dec/4.3 correction + one-week shift) |
+| Final review & logistics materials (aids sheet, Q&A, quick-fire per-chapter review) | 14 Mar | Not built (meeting decided 30 Dec 2026; content not yet written) |
+| Update `course-map.md` and `class-progress.md` to this order | — | Done 18 Nov, revised 20 Nov (3.2→22 Nov), 30 Dec (P4-onward re-plan), 30 Dec (27 Dec/4.3 correction + one-week shift), 30 Dec (14 Mar decision + post-exam calendar/mapping draft) |

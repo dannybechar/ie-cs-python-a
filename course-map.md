@@ -37,7 +37,7 @@ year is 31 meetings.
 - **Deadline:** the Ministry's Python A exam (בחינת מפמ"ר) is **Monday 15 Mar 2027** (focus document [`focus-python-a-tashpaz-he.pdf`](docs/ministry-source/focus-python-a-tashpaz-he.pdf)). The earlier estimate of May 2027 is obsolete.
 - **Approved plan:** [`docs/plan-to-mafmar-2027-03-15.md`](docs/plan-to-mafmar-2027-03-15.md): 16 Sundays from 22 Nov to 14 Mar, only 6 Dec skipped. **Re-planned 30 Dec 2026** after 4.1/4.2 split into two meetings; briefly thought to need 15 meetings (27 Dec assumed lost), **corrected the same day** once it turned out 4.3 was taught on 27 Dec after all — P4 onward shifts one week earlier instead, and 14 Mar is now a free Sunday before the exam. 9 meetings of new material (3.2 on Nov 22 included), then tests, gap closing and two half-length rehearsals.
 - **Exam scope:** chapters 1–5 and 7, without `not`, `while`, nested loops, strings, random numbers, `global`, or parameters. Exam-first order is now the **Schedule** below: before 15 Mar only 3.2, 4.1–4.4, 5.1–5.2, 7.1–7.2 and exam-scope functions (8.2 trimmed) are taught; meetings 5.3, 5.4, 6.1–6.4, 7.3, 8.1, 8.3, 8.4 and 9.1–9.6 come after the exam. **Correction, 30 Dec 2026 (later the same day):** Turtle combined with conditions/loops/algorithms **is** examined after all — see the coverage-gap row below for how this is handled without changing any lesson.
-- **After the exam:** 16 meetings remain for about 11–14 Sundays (from 21 Mar, minus the Passover break and holidays); merging will be needed, to be decided later.
+- **After the exam:** 16 meetings remain for **12 confirmed Sundays** (21/28 Mar, 4/11 Apr, then 2/9/16/23/30 May, 6/13/20 Jun — verified 2026-12-30 against the Ministry's published תשפ"ז calendar; Passover break is actually 13–28 Apr, not the earlier 11–25 Apr guess, and the 27 Jun Sunday is already inside the middle-school summer break starting 21 Jun). Draft merge/trim mapping below, flagged for teacher confirmation before any materials are built.
 - **Check after every lesson:** the plan's meeting for that Sunday was taught. The flex slot has been used twice over (3.2's move, the 4.1/4.2 split); 14 Mar is currently free and can absorb one more lost Sunday, or be spent deliberately (not yet decided).
 
 ## Open coverage gaps
@@ -90,29 +90,35 @@ Re-planned 30 Dec 2026 after 4.1/4.2 took two meetings instead of one; briefly t
 | P10 | Feb 14 | Mixed lab, 3 stations (Unit 7, functions, Turtle combined; Units 3–5 already reviewed for T1) | **T2** test, all chapters incl. Turtle (60 min, mock — see note below) | ✅ (built 2026-12-30, Turtle added same day) | ⏳ |
 | P11 | Feb 21 | T2 feedback and gap closing by weak topic (**the former flex slot, reused again**) + a fixed Turtle-combined station | Retake quizzes by topic | 🧩 stub (2026-12-30), except its Turtle station | ⏳ |
 | P12 | Feb 28 | Half-exam rehearsal + immediate review, same meeting | **R1**, exam conditions incl. Turtle (45 min, mock) | ✅ (built 2026-12-30, Turtle added same day) | ⏳ |
-| P13 | Mar 7 | Half-exam rehearsal + review, aids sheet, logistics, quick-fire questions, same meeting; **no new material** | **R2**, exam conditions incl. Turtle (45 min, mock) | ✅ (built 2026-12-30, Turtle added same day) | ⏳ |
-| — | Mar 14 | **Free Sunday**, recovered 2026-12-30 once 27 Dec turned out not to be lost — no content assigned yet | — | ❌ not decided | ⏳ |
+| P13 | Mar 7 | Half-exam rehearsal + review, same meeting; **no new material** (aids sheet/logistics/quick-fire Q&A moved to 14 Mar below, decided 2026-12-30) | **R2**, exam conditions incl. Turtle (45 min, mock) | ✅ (built 2026-12-30, Turtle added same day) | ⏳ |
+| — | Mar 14 | **Final review & logistics meeting** (decided 2026-12-30, using the slot recovered from 27 Dec): aids sheet (דף עזר), exam-day logistics, quick-fire per-chapter Q&A — moved here from P13 so P13 stays just the R2 rehearsal + its own review. No new material. Not yet built. | — | ❌ not built | ⏳ |
 | — | **Mon Mar 15** | **Mafmar exam** | | | |
 
 The flex slot has been used twice (3.2's move, the 4.1/4.2 split), absorbed above by folding 5.2 into P5 and halving both rehearsals. 27 Dec was briefly thought to be a third loss but was not (4.3 was taught that day); **14 Mar is now free** instead and can absorb one more lost Sunday, or be spent deliberately — not yet decided. A lost Sunday beyond that means cutting a quiz or P11's gap-closing time.
 
 ### After the exam: not examined on 15 Mar
 
-16 meetings, but only **12 Sundays** are expected (Mar 21, 28, Apr 4; Passover break Apr 11–25; then May 2 to Jun 27, with the end of the school year still to confirm). Four meetings will need merging or an extra slot: decide after the exam.
+16 meetings, **12 confirmed Sundays** (verified 2026-12-30 against the Ministry's published תשפ"ז calendar; see **Deadline and pace** above for the exact dates and the Passover-date correction). Four slots must each carry two meetings — not a uniform time-shave (a 90-minute double period can't become 67 minutes), but four deliberate, flagged merges, same risk category as the 4.1/4.2 squeeze ([[project-lesson-meeting-split-precedent]]).
 
-| Order | Meeting | Content | Built | Status |
-|---:|---|---|:---:|:---:|
-| 1 | 5.3 Repetition and Loops | `while`, update, sentinel, `for` vs `while` | ✅ | ⏳ |
-| 2 | 5.4 Repetition and Loops | Nested loops, rolling execution, checkpoint | ✅ | ⏳ |
-| 3 | 6.1 Strings | `str`, empty string, `len`, indexes | ✅ | ⏳ |
-| 4 | 6.2 Strings | `+` and `*`, `in`, loop over characters | ✅ | ⏳ |
-| 5 | 6.3 Strings | Slicing | ✅ | ⏳ |
-| 6 | 6.4 Strings | String operations, Turtle `write`, checkpoint | ✅ | ⏳ |
-| 7 | 7.3 Algorithmic Problems | Random numbers, simulation, Turtle random walk | ✅ | ⏳ |
-| 8 | 8.1 Functions with Parameters | Why functions; definition vs call; `main()` | ✅ | ⏳ |
-| 9 | 8.3 Functions with Parameters | Parameters and arguments; Turtle sizes | ✅ | ⏳ |
-| 10 | 8.4 Functions with Parameters | Scope, `global`, Turtle spiral, checkpoint | ✅ | ⏳ |
-| 11–16 | 9.1–9.6 Event-Driven Programming | Events, `onclick`, `onscreenclick`, keyboard, timer, final game | ✅ | ⏳ |
+**DRAFT mapping below — proposed 2026-12-30, not yet confirmed by the teacher. No materials have been built to this mapping yet; confirm or edit before that starts.**
+
+| Sunday | Meeting(s) | Content | Merge rationale / risk |
+|---|---|---|---|
+| 21 Mar | 5.3 | `while`, update, sentinel, `for` vs `while` | standalone |
+| 28 Mar | 5.4 | Nested loops, rolling execution, Unit 5 checkpoint | standalone |
+| 4 Apr | 6.1 | `str`, empty string, `len`, indexes | standalone |
+| 11 Apr | 6.2 | `+` and `*`, `in`, loop over characters | standalone |
+| *(18, 25 Apr — Passover break, no meeting)* | | | |
+| 2 May | 6.3 + 6.4 | Slicing (full 45/45), then string operations + Unit 6 checkpoint, trimmed; Turtle `write` becomes optional/take-home | **Merge risk: medium** — same squeeze shape as 4.1/4.2, which failed once. Checkpoint depth cut, not just time |
+| 9 May | 7.3 | Random numbers, simulation, Turtle random walk, Unit 7 checkpoint | standalone |
+| 16 May | 8.1 + 8.3 | 8.1 (define/call/`main()`) trimmed to a short recap — most of it was already taught pre-exam in the P9 functions-exam-scope addendum; the freed time goes to 8.3 (parameters/arguments), genuinely new | **Merge risk: low** — 8.1's content is largely review, not fresh load, unlike the 4.1/4.2 case |
+| 23 May | 8.4 | Scope, `global`, Turtle spiral, Unit 8 checkpoint | standalone |
+| 30 May | 9.1 + 9.2 | 9.1 (event/listener/response vocabulary) trimmed to a short intro folding straight into 9.2's first concrete example, `onclick` on a Turtle | **Merge risk: medium** — 9.1 is conceptually light, but still a genuinely new idea compressed into less time |
+| 6 Jun | 9.3 + 9.4 | Both are variations on 9.2's established click-handler pattern (screen clicks, then arrow keys) — compressed together as applications, not new theory | **Merge risk: medium** — relies on 9.1+9.2 having landed well two weeks earlier; re-check before teaching |
+| 13 Jun | 9.5 | Animation with a timer — genuinely different mechanism (not event-driven), kept standalone | standalone |
+| 20 Jun | 9.6 | Final checkpoint — the summary game | standalone; **also the last calendar day before the middle-school summer break (21 Jun)** — confirm this is a normal teaching day, not a shortened ceremony/last-day schedule, before relying on a full 90 minutes |
+
+Also flagging, not resolving: **8.2** (functions without parameters, `main()`, Turtle) has no slot in this list at all — its non-Turtle content was already covered by the P9 addendum, but the Turtle-specific part doesn't appear to be picked up anywhere post-exam either. Confirm whether that's intentional or a real gap.
 
 Meeting numbers 1–31 in the **Meeting log** below stay the repository numbers (file names and unit pages); the teaching order is the tables above.
 

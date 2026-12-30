@@ -188,7 +188,7 @@ MEETINGS = [
          files=[("הדמיה R2", "assessment/r2-rehearsal-he.html"),
                 ("מפתח/סקירה R2", "teacher/r2-rehearsal-key-he.md")]),
     dict(id="FREE", date="2027-03-14", unit=None, status="planned",
-         title="יום ראשון פנוי — התפנה 30.12.2026 (27.12 לא אבד בסוף). טרם הוחלט מה ילמד: הדמיה מלאה, חזרה נוספת, או שמור ליום שישוחרר בהמשך.",
+         title="מפגש סיכום וחזרה אחרון (הוחלט 30.12.2026): דף עזר, לוגיסטיקת יום הבחינה, שאלות-בזק לפי פרק — הועבר הנה מ-P13. טרם נבנה.",
          files=[]),
     dict(id="EXAM", date="2027-03-15", unit=None, status="planned",
          title="🏆 מבחן המפמ\"ר בפייתון א'",

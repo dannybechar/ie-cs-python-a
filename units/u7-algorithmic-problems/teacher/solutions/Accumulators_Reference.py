@@ -23,8 +23,22 @@ def expenses():
     print("Average:", total / count)
 
 
-# Task 1: donations - a while loop that stops on 0 or a negative value
+# Task 1: donations - fixed count, filter out 0/negative (2026-12-30: for exam scope, no while)
 def donations():
+    donors = 0
+    total = 0
+    for i in range(5):
+        donation = int(input("Donation: "))
+        if donation > 0:
+            donors = donors + 1
+            total = total + donation
+    print("Donors:", donors)
+    print("Total:", total)
+
+
+# Task 1, original ministry version - a while loop that stops on 0 or a negative value
+# Parked for post-exam use, once Unit 5.3 (while) is actually taught.
+def donations_while():
     donors = 0
     total = 0
     donation = int(input("Donation: "))

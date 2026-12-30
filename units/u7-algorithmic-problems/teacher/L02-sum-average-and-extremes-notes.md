@@ -3,6 +3,12 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: Sum, Average and Extremes — Accumulator, Minimum and Maximum
 
+> **Correction, 2026-12-30 (exam-first re-plan, P8, Sun 7 Feb 2027):** two changes from the v1 plan below:
+> 1. **Task 1 (`donations()`) no longer uses `while`.** The v1 plan's ministry donations task reads values until a sentinel (0 or negative) stops the loop — but `while` is Unit 5.3, **not taught yet** in the exam-first order (Unit 5.3 moves to after the exam). Replaced with a fixed-count `for`-loop version: read 5 donations, filter out non-positive ones by `if`, count and sum only the valid ones. Same test numbers, same expected answer (3 donors, total 170). The original `while` version stays in [`Accumulators_Reference.py`](solutions/Accumulators_Reference.py) as `donations_while()`, parked for when Unit 5.3 is actually taught.
+> 2. **No function-wrapper wording** in student-facing tasks, per the Unit 4/5/7.1 precedent. The `text.count(ch)` shortcut note is also dropped — it's a Unit 6 forward reference (strings aren't taught yet).
+>
+> No change to the overall 90-minute timing: this is a content swap, not a time-pressure trim (P8 isn't sharing its meeting with anything else). Task 1's lab slot drops from 15 to 10 min (the `for`-loop filter is simpler than the `while`-sentinel pattern); the 5 minutes freed move to the exit check (3 → 8 min) to let it double as informal review before P9's Q3 quiz.
+
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
 **Structure:** Lab + Lab (35 min guided practice, then 55 min lab)  
@@ -35,10 +41,10 @@
 
 Official topic and minutes: "accumulator" — 45 practice; minimum and maximum — 45 practice (see the unit plan: the hours table has no separate line for them).
 
-Also covered (Phase 5, `audit-u7.md`): a counter and an accumulator inside a `while` loop that stops on a sentinel value (U7-03, ministry donations task); `+=` as a shorthand (U7-01, teacher ruling D4); the ministry shortcuts `max(a, b, c)` / `min(...)` and `text.count(ch)` as a closing note (U7-11); the success-circle planning questions on the min/max slide (U7-12).
+Also covered (Phase 5, `audit-u7.md`): a counter and an accumulator combined with a filter condition (U7-03, ministry donations task, now `for`-based — see the 2026-12-30 correction above); `+=` as a shorthand (U7-01, teacher ruling D4); the ministry shortcut `max(a, b, c)` / `min(...)` as a closing note (U7-11); the success-circle planning questions on the min/max slide (U7-12).
 
 ### Deliberate exclusions
-No lists. `min()` / `max()` are not used for the stream of inputs: the pattern is written by hand (PDF goal 5), and the shortcut is only named at the end. `+=` is allowed (read it, use it if you like); the long form stays the main form for writing.
+No lists. `min()` / `max()` are not used for the stream of inputs: the pattern is written by hand (PDF goal 5), and the shortcut is only named at the end. `+=` is allowed (read it, use it if you like); the long form stays the main form for writing. `while` and `text.count(ch)` (Unit 6) are excluded before the exam — see the 2026-12-30 correction note.
 
 ---
 
@@ -91,14 +97,14 @@ No lists. `min()` / `max()` are not used for the stream of inputs: the pattern i
 | `maximum = 0` counter-example + answer | 5 | 34 |
 | Lab tasks | 1 | 35 |
 | Warm-up: why 5? | 6 | 41 |
-| Task 1: `donations()` (`while`, sentinel) | 15 | 56 |
-| Task 2: `min_max()` | 12 | 68 |
-| Task 3: `temperatures()` | 16 | 84 |
-| Shortcut note: `max`, `min`, `text.count` | 2 | 86 |
-| Document and save | 1 | 87 |
-| Exit check | 3 | 90 |
+| Task 1: donations, filter with `for` (2026-12-30: was `while`/sentinel) | 10 | 51 |
+| Task 2: `min_max()` | 12 | 63 |
+| Task 3: `temperatures()` | 16 | 79 |
+| Shortcut note: `max`, `min` | 2 | 81 |
+| Document and save | 1 | 82 |
+| Exit check (doubles as informal review before P9's Q3 quiz) | 8 | 90 |
 
-Guided practice 0–35 (35), lab 35–90 (55). Net change against the old plan: +7 added (donations `while` 3, `+=` 2, shortcut note 2), offset by shortening the average prediction (−3) and the save and exit slots (−4, save 3 → 1, exit 5 → 3); the success circle (1) and the warm-up (−1) balance each other. Official minutes unchanged: accumulator 45 and min/max 45.
+Guided practice 0–35 (35), lab 35–90 (55). Net change against the old plan: +7 added (`+=` 2, shortcut note 2, success circle 1, warm-up −1 balances), offset by shortening the average prediction (−3) and the save slot (−2, save 3 → 1); updated 2026-12-30: Task 1 drops from 15 to 10 min now that it's a `for`-loop filter instead of a `while`-sentinel, freeing 5 min moved to the exit check. Official minutes unchanged: accumulator 45 and min/max 45.
 
 **Deck:** [`../lessons/L02-sum-average-and-extremes/slides-he.pdf`](../lessons/L02-sum-average-and-extremes/slides-he.pdf) predates these changes. The `+=` shorthand, the donations task (with `while`) and the shortcut note have no slides: show them live until the deck is rebuilt. The `expenses()` slide stays as the guided example.
 
@@ -120,29 +126,29 @@ print("Total:", total)
 
 `total = 0` is inside the loop, so it resets every round. Move it before the loop → 15.
 
-## 41–56 — Task 1: `donations()` (a `while` loop with a sentinel)
+## 41–51 — Task 1: donations, filter with `for` (2026-12-30: was `while`/sentinel)
 
-Read donations until the donation is 0 or negative (the stop signal, not a donation). Print how many donors and the total. Pattern: read the first value before the loop, `while donation > 0`, update the counter and the accumulator, read the next value at the end of the loop. Test 50, 20, 100, 0 → `Donors: 3`, `Total: 170`; test 0 at once → `Donors: 0`, `Total: 0`.
+Read 5 donations (a fixed count, `for`). A donation of 0 or negative isn't real — it's still read, but it isn't counted or added. Print how many valid donations there were and their total. Test 50, 20, 100, 0, -5 → `Donors: 3`, `Total: 170`.
 
-The fixed-count version (`expenses()`: 5 expenses, total and average; test 20, 35, 15, 50, 30 → `Total: 150`, `Average: 30.0`) is the guided example and stays in the reference file. Optional for fast finishers: the average donation (careful: no donors means no division). The card game and storage-space tasks are in the take-home pack.
+The fixed-count version (`expenses()`: 5 expenses, total and average; test 20, 35, 15, 50, 30 → `Total: 150`, `Average: 30.0`) is the guided example and stays in the reference file. Optional for fast finishers: the average donation among the valid ones (careful: no donors means no division). The original `while`/sentinel version (`donations_while()`) stays in the reference file, parked for when Unit 5.3 is actually taught. The card game and storage-space tasks are in the take-home pack.
 
-## 56–68 — Task 2: `min_max()`
+## 51–63 — Task 2: `min_max()`
 
 Read 6 grades (the first before the loop); print the lowest and the highest. Test 70, 45, 90, 60, 30, 85 → 30, 90.
 
-## 68–84 — Task 3: `temperatures()`
+## 63–79 — Task 3: `temperatures()`
 
 Read 5 temperatures; print the average, the coldest, the hottest, and how many are above 25 (a counter too). Test 22, 28, 31, 19, 25 → 25.0, 19, 31, 2.
 
-## 84–86 — Shortcut note (2 minutes, talk only)
+## 79–81 — Shortcut note (2 minutes, talk only)
 
-`max(a, b, c)` and `min(a, b, c)` exist and are on the exam formula sheet; they compare values you already have. A stream of inputs still needs the loop pattern. And `text.count(ch)` (Unit 6) is exactly the `count_letter` loop we wrote by hand.
+`max(a, b, c)` and `min(a, b, c)` exist and are on the exam formula sheet; they compare values you already have. A stream of inputs still needs the loop pattern.
 
-## 86–87 — Document and save
+## 81–82 — Document and save
 
 Save As `G7_U7_M2_Accumulators_<Name>.py`.
 
-## 87–90 — Exit check
+## 82–90 — Exit check (doubles as informal review before P9's Q3 quiz)
 
 1. Which variable answers "how many?" (a counter)
 2. How does a maximum start? (with the first value)
@@ -159,8 +165,8 @@ Save As `G7_U7_M2_Accumulators_<Name>.py`.
 | `maximum = 0` always works | Not with negative numbers — start with the first value |
 | The first value is read twice | Read it once before the loop, then loop one time fewer |
 | `if` / `elif` for minimum and maximum | Two separate `if`s: one value can update both at the start |
-| The stop value is counted as a donation | Read it, test it in the `while` condition, and only then count it |
-| Forgetting the last `input` inside the `while` | The loop never ends: read the next value at the end of every round |
+| A non-positive donation is still counted | Read it, but only count/sum it inside the `if` |
+| Counting all 5 inputs instead of the filtered ones | `count`/`total` update only inside the `if`, not every round |
 
 ---
 
@@ -169,6 +175,6 @@ Save As `G7_U7_M2_Accumulators_<Name>.py`.
 - Counter-or-accumulator warm-up
 - Average prediction
 - The `maximum = 0` counter-example
-- `donations()` tested, including a first value of 0
+- Donations tested, including a non-positive value that must be filtered out
 - `temperatures()` tested
 - Exit check

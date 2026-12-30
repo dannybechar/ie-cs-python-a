@@ -31,7 +31,7 @@ Teaching order from [`docs/plan-to-mafmar-2027-03-15.md`](docs/plan-to-mafmar-20
 | P5 | Jan 17 | 5.1 `for`/`range` + **5.2 range-with-a-step folded in** + **Q2 quiz** (Unit 4) | ⏳ | ⏳ | Built 30 Dec: lesson retimed, countdown task added, Q2 quiz+key written |
 | P6 | Jan 24 | Mixed lab + **T1 test** (Units 3–5, 45 min) | ⏳ | ⏳ | Built 30 Dec: review lab + T1 test + key written |
 | P7 | Jan 31 | T1 feedback + 7.1 counter | ⏳ | ⏳ | Built 30 Dec: Task 3 dropped (Unit 6 dependency), lab+key added |
-| P8 | Feb 7 | 7.2 accumulator, average, min/max | ⏳ | ⏳ | |
+| P8 | Feb 7 | 7.2 accumulator, average, min/max | ⏳ | ⏳ | Built 30 Dec: donations task rebuilt without `while` (Unit 5.3 dependency) |
 | P9 | Feb 14 | **Q3 quiz** (Unit 7) + functions in exam scope (8.2 trimmed) | ⏳ | ⏳ | |
 | P10 | Feb 21 | Mixed lab + **T2 test** (all chapters, 60 min) | ⏳ | ⏳ | |
 | P11 | Feb 28 | T2 feedback, gap closing (former flex slot, reused again) | ⏳ | ⏳ | |

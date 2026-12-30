@@ -48,6 +48,7 @@ Official topics that no planned meeting fully covers yet. Details are in each un
 |---|---|---|
 | 4, 5, 7, 8 | Turtle combined with conditions/loops/algorithms/functions (and random numbers in ch.7) is deliberately not taught in the exam-first meetings before 15 Mar (4.4, 5.1, 5.2, 7.1, 7.2, the exam-scope functions meeting) | Deferred to a post-exam Turtle-combined refresher (P11's "gap closing, Turtle basics refresher" is only basics, not this); schedule a dedicated catch-up after 15 Mar — not done yet |
 | 7 | 7.1's Task 3 (`count_digits()`) depends on Unit 6 string iteration (`for char in text`, `.isnumeric()`) — forward reference not usable in the exam-first order since Unit 6 is post-exam. Dropped from the 2026-12-30 P7 re-plan, not merely trimmed | Kept as a take-home extra in `Counters_Reference.py`; revisit once Unit 6 is actually taught, post-exam |
+| 7 | 7.2's ministry donations task used a `while` loop with a sentinel — `while` is Unit 5.3, post-exam. Rebuilt as a `for`-loop filter for the 2026-12-30 P8 re-plan; 7.2's `text.count(ch)` closing note also dropped (Unit 6 forward reference) | Original `while` version kept as `donations_while()` in `Accumulators_Reference.py`; revisit combining `while` + accumulator once Unit 5.3 is actually taught, post-exam |
 
 Ministry alignment (2026-11-13): the ministry Classroom program is the content authority, see [`docs/ministry-program/`](docs/ministry-program/README.md). All units' notes, briefs and code were aligned (`audit-summary.md`, `traceability.md` section 4); official minutes per unit and 90 minutes per meeting are unchanged. **Debt:** the slide decks and printed lab sheets still show the pre-alignment content: [`deck-sheet-backlog.md`](docs/ministry-program/deck-sheet-backlog.md). Units 0-2 changes live in addendum files because those classes are already taught (Unit 2 addendum = 45 min outside the official minutes).
 
@@ -82,7 +83,7 @@ Re-planned 30 Dec 2026 after 4.1/4.2 took two meetings instead of one and the 27
 | P5 | Jan 17 | 5.1 `for` and `range`, loop variable, running total, with 5.2's range-with-a-step folded in | **Q2** quiz, Unit 4 (15 min) | ✅ (retimed, lab/quiz built 2026-12-30) | ⏳ |
 | P6 | Jan 24 | Mixed lab: chapters 3, 4, 5 | **T1** test, Units 3–5 (45 min) | ✅ (built 2026-12-30) | ⏳ |
 | P7 | Jan 31 | T1 feedback (15 min) + 7.1 counter pattern | | ✅ (retimed, lab built 2026-12-30) | ⏳ |
-| P8 | Feb 7 | 7.2 accumulator, average, minimum and maximum | | ✂ | ⏳ |
+| P8 | Feb 7 | 7.2 accumulator, average, minimum and maximum | | ✅ (retimed 2026-12-30, no `while`) | ⏳ |
 | P9 | Feb 14 | Functions in exam scope: structure, call, no parameters, no return, naming and documentation (8.2 trimmed) | **Q3** quiz, Unit 7 (15 min) | ✂ / ❌ Q3 | ⏳ |
 | P10 | Feb 21 | Mixed lab across all examined chapters | **T2** test, all chapters (60 min) | ❌ | ⏳ |
 | P11 | Feb 28 | T2 feedback and gap closing by weak topic (**the former flex slot, reused again**) | Retake quizzes by topic | ❌ | ⏳ |

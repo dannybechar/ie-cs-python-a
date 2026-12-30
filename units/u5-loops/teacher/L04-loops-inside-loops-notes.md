@@ -3,6 +3,8 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: Loops Inside Loops — Nesting, Rolling Execution and the Unit Checkpoint
 
+> **Taught on Sun 28 Mar 2027 (post-exam schedule, confirmed 2026-12-30), standalone meeting, full 90 minutes.**
+
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
 **Structure:** Lab + Lab (27 min guided practice, then 63 min lab with the unit checkpoint)  

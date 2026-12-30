@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יחידה 9.3 – תכנות מונחה אירועים · לוחצים על המפה</title>
+<style>
+:root{
+  --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --card:#ffffff; --bg:#f9fafb;
+  --accent:#2563eb; --accent-soft:#eff6ff;
+  --true-bg:#ecfdf5; --true-fg:#047857; --true-line:#a7f3d0;
+  --false-bg:#fef2f2; --false-fg:#b91c1c; --false-line:#fecaca;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:20px/1.55 "Segoe UI","Heebo",Arial,sans-serif}
+.deck{display:flex;flex-direction:column;height:100%}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px}
+.stage{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9}
+.slide{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 1px 3px rgba(17,24,39,.06);overflow:hidden;display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transition:opacity .3s ease}
+.slide.on{opacity:1;pointer-events:auto}
+
+.banner{flex:0 0 auto;padding:26px 42px 14px;border-bottom:3px solid var(--accent)}
+.banner h2{margin:0;font-size:1.7em;font-weight:800;color:var(--ink);text-align:start}
+
+.body{flex:1;min-height:0;padding:14px 46px 10px;overflow:auto;display:flex;flex-direction:column;gap:.5em}
+.body p{margin:.35em 0}
+.body ul{margin:.3em 0;padding-inline-start:1.3em}
+.body li{margin:.35em 0}
+
+.slide.title{justify-content:center;align-items:flex-start;text-align:start;padding:0 56px}
+.title-inner{max-width:88%}
+.title-inner .unit{font-size:1.05em;font-weight:700;color:var(--accent);margin:0 0 .3em}
+.title-inner h1{font-size:2.5em;margin:0 0 .25em;font-weight:900;line-height:1.1;color:var(--ink)}
+.title-inner .sub{font-size:1.1em;font-weight:600;color:var(--muted)}
+
+table{border-collapse:collapse;width:100%;margin:.3em 0}
+table.compact th,table.compact td{padding:3px 12px}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:center;unicode-bidi:plaintext}
+th{background:#f3f4f6;color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent)}
+tr:nth-child(even) td{background:#fafafa}
+code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;padding:1px 6px;
+  font-family:Consolas,"Courier New",monospace;display:inline-block}
+.codebox{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);
+  border-radius:10px;padding:14px 20px;background:#f9fafb;font-family:Consolas,"Courier New",monospace;
+  font-size:.95em;margin:.3em 0;white-space:pre}
+
+.pill{display:inline-block;border-radius:999px;padding:1px 13px;font-weight:700;font-size:.9em;border:1px solid transparent}
+.pill.true{background:var(--true-bg);color:var(--true-fg);border-color:var(--true-line)}
+.pill.false{background:var(--false-bg);color:var(--false-fg);border-color:var(--false-line)}
+
+.goal-list{list-style:none;padding:0;margin:.4em 0;display:flex;flex-direction:column;gap:.5em}
+.goal-list li{display:flex;align-items:center;gap:12px}
+.goal-list .ico{flex:0 0 auto;width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1em}
+
+.taskbar{flex:0 0 auto;padding:10px 42px;color:var(--accent);font-weight:700;font-size:.85em;
+  background:var(--accent-soft);border-top:1px solid var(--line);display:flex;gap:1.5em;align-items:center;justify-content:flex-end}
+
+.cards{display:flex;gap:14px;flex:1}
+.card{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:.3em}
+.card h3{margin:0;font-size:1.02em;color:var(--ink)}
+.card .time{align-self:flex-start;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 10px;font-size:.75em;font-weight:700}
+
+.takeaway{border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:10px 16px;margin:.3em 0}
+.takeaway .tag{display:inline-block;font-size:.75em;font-weight:800;color:var(--accent);background:#fff;
+  border:1px solid var(--accent);border-radius:999px;padding:1px 10px;margin-inline-end:8px;vertical-align:middle}
+
+.carousel{flex:1;min-height:0;display:flex;flex-direction:column}
+.ex-counter{font-size:.8em;color:var(--muted);font-weight:700;margin:.2em 0}
+.carousel .example{display:none}
+.carousel .example.shown{display:block}
+.out{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);border-inline-start:3px solid var(--accent);
+  border-radius:8px;padding:8px 16px;background:#fff;font-size:.95em;margin:.3em 0}
+.bullet{font-size:.9em;color:var(--muted);margin:.3em 0}
+
+.big-reveal{display:inline-block;font-size:2.1em;font-weight:900;padding:3px 32px;border-radius:16px;margin:.1em 0}
+.big-reveal.true{background:var(--true-bg);color:var(--true-fg);border:2px solid var(--true-line)}
+.big-reveal.false{background:var(--false-bg);color:var(--false-fg);border:2px solid var(--false-line)}
+.frag.big-reveal{opacity:0;transform:scale(.4);transition:opacity .4s ease,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.frag.big-reveal.shown{opacity:1;transform:scale(1)}
+
+.qa{margin:.3em 0}
+.qa .hint{color:var(--muted);font-size:.8em;font-style:italic}
+.qa.revealed .hint{display:none}
+
+.bool-toggle{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin:.3em 0}
+.bool-toggle .var{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bool-toggle .var-name{font-size:.82em;color:var(--muted);font-weight:700}
+.bool-toggle .btns{display:flex;gap:6px}
+.bool-toggle .btns button{font:inherit;font-size:.85em;padding:3px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:700}
+.bool-toggle .btns button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.bool-result{text-align:center;margin:.25em 0}
+.bool-verdict{text-align:center;font-size:.88em;color:var(--muted);margin:.1em 0 .3em}
+
+.preset-picker{display:flex;gap:10px;justify-content:center;margin:.2em 0;flex-wrap:wrap}
+.preset-picker button{font:inherit;font-size:.88em;padding:4px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:700;font-family:Consolas,'Courier New',monospace}
+.preset-picker button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.stepper .step{display:none}
+.stepper .step.shown{display:block}
+.step-label{font-size:.78em;color:var(--muted);font-weight:700;margin:0 0 .15em;text-align:center}
+.step-counter{text-align:center;font-size:.78em;color:var(--muted);font-weight:700;margin:.2em 0;direction:ltr;unicode-bidi:isolate}
+.stepper .controls{display:flex;gap:10px;justify-content:center;margin:.2em 0}
+.stepper .controls button{font:inherit;font-size:.82em;padding:4px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+.stepper .controls button:disabled{opacity:.35;cursor:default}
+
+.frag{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+.frag.shown{opacity:1;transform:none}
+
+nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit;padding:8px 20px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#pos{min-width:5.5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-weight:600}
+#hint{font-size:.8em;color:var(--muted)}
+
+@media (max-height:800px) and (min-width:761px){
+  body{font-size:17px}
+  .banner{padding:18px 42px 10px}
+  .body{padding:10px 46px 8px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .stage{aspect-ratio:auto;min-height:80vh}
+  .banner{padding:18px 22px 12px}
+  .banner h2{font-size:1.4em}
+  .body{padding:10px 22px}
+  .slide.title{padding:0 24px}
+  .title-inner h1{font-size:2em}
+  .cards{flex-direction:column}
+}
+@media print{
+  html,body{height:auto;background:#fff}
+  nav{display:none}
+  .deck,main{display:block;padding:0}
+  .stage{position:static;aspect-ratio:auto}
+  .slide{position:static!important;opacity:1!important;width:100%;box-shadow:none;border:1px solid #ccc;
+    page-break-after:always;break-after:page;margin-bottom:12px}
+  .slide:last-child{page-break-after:auto}
+  .frag{opacity:1!important;transform:none!important}
+  .qa .hint{display:none}
+  .carousel .example{display:block!important;margin-bottom:10px}
+  .bool-toggle .btns,.preset-picker,.stepper .controls{display:none}
+  .stepper .step{display:block!important;margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+<main>
+<div class="stage">
+
+<section class="slide title on">
+  <div class="title-inner">
+    <p class="unit">יחידה 9.3 – תכנות מונחה אירועים</p>
+    <h1>לוחצים על המפה: <code>onscreenclick</code></h1>
+    <p class="sub">קואורדינטות · goto עם עט · מונה לחיצות</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מעבר מהצב למסך</h2></div>
+  <div class="body">
+    <p style="text-align:center">ביחידה 9.2 הצב הגיב רק כשלחצו <strong>עליו</strong>.</p>
+    <p class="frag" style="text-align:center">מה אם רוצים שהוא יגיב ללחיצה <strong>בכל מקום</strong> בחלון — גם הרחק ממנו?</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>תזכורת מיחידה 9.2</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">1</span><span><code>turtle.onclick</code> מגיב רק ללחיצה <strong>על הצב</strong></span></li>
+      <li class="frag"><span class="ico">2</span><span>לפונקציית תגובה ללחיצה יש תמיד <code>(x, y)</code>, גם אם היא לא משתמשת בהם</span></li>
+      <li class="frag"><span class="ico">3</span><span>משתנה שצריך להישמר בין לחיצות נמצא <strong>מחוץ</strong> לפונקציה, ומשנים אותו עם <code>global</code></span></li>
+    </ul>
+    <p class="takeaway"><span class="tag">היום</span>אותו רעיון בדיוק, אבל מגיב לכל לחיצה בחלון — לא רק על הצב.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מטרות המפגש</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">1</span><span>לחזות את הסימנים של <code>x</code> ו-<code>y</code> לפי הרביע שבו לוחצים בחלון</span></li>
+      <li class="frag"><span class="ico">2</span><span>לכתוב פונקציית תגובה עם <code>turtle.onscreenclick</code>, ולהסביר למה <code>goto</code> מצייר קו אלא אם העט מורם</span></li>
+      <li class="frag"><span class="ico">3</span><span>לכתוב מונה לחיצות גלובלי שעוצר במספר קבוע, ולהבדיל בין לחיצה על הצב ללחיצה על המסך לפי כפתור העכבר</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>לחיצה בכל מקום בחלון</h2></div>
+  <div class="body">
+    <div class="codebox">def show_point(x, y):
+    print(x, y)
+
+
+turtle.onscreenclick(show_point)</div>
+    <div class="qa"><p class="q">מה ההבדל מ-<code>turtle.onclick</code> שלמדנו ביחידה 9.2?</p><p class="frag a">→ <code>onclick</code> מגיב רק ללחיצה על הצב; <code>onscreenclick</code> מגיב לכל לחיצה בחלון.</p></div>
+    <p class="frag bullet">בבחינה כותבים <code>wn.onclick(f)</code> במקום שבו אנחנו כותבים <code>turtle.onscreenclick(f)</code> — אותו דבר.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>הסימנים של x ו-y</h2></div>
+  <div class="body">
+    <p style="text-align:center">לחצו בפינה הימנית-העליונה של החלון.</p>
+    <div class="qa"><p class="q">מה הסימן של x? ומה של y?</p><p class="frag a">→ שניהם חיוביים: <code>x &gt; 0</code>, <code>y &gt; 0</code></p></div>
+    <table class="frag">
+      <tr><th>המקום בחלון</th><th>x</th><th>y</th></tr>
+      <tr><td>ימין למעלה</td><td>חיובי</td><td>חיובי</td></tr>
+      <tr><td>שמאל למעלה</td><td>שלילי</td><td>חיובי</td></tr>
+      <tr><td>שמאל למטה</td><td>שלילי</td><td>שלילי</td></tr>
+      <tr><td>ימין למטה</td><td>חיובי</td><td>שלילי</td></tr>
+    </table>
+    <p class="frag bullet">הנקודה (0, 0) נמצאת באמצע החלון.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת: איזה רביע?</h2></div>
+  <div class="body">
+    <div class="qa"><p class="q">לחצו בנקודה שבה x שלילי ו-y שלילי. לפי הטבלה הקודמת — איזה רביע זה?</p><p class="frag a">→ שמאל למטה</p></div>
+  </div>
+  <div class="taskbar"><span>⏱ דקה אחת · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>חותמת צבעונית לפי רביע</h2></div>
+  <div class="body">
+    <div class="codebox">def mark(x, y):
+    turtle.penup()
+    if x >= 0 and y >= 0:
+        turtle.color("red")
+    elif x >= 0 and y < 0:
+        turtle.color("blue")
+    elif x < 0 and y >= 0:
+        turtle.color("green")
+    else:
+        turtle.color("yellow")
+    turtle.goto(x, y)
+    turtle.stamp()</div>
+    <p class="frag bullet">ארבעה מסלולים ב-<code>if</code>/<code>elif</code>/<code>else</code> אחד — בכל לחיצה רץ מסלול אחד בלבד (יחידה 4.3).</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>goto מצייר קו — אלא אם...</h2></div>
+  <div class="body">
+    <div class="codebox">def move_to(x, y):
+    turtle.goto(x, y)
+
+
+turtle.onscreenclick(move_to)</div>
+    <div class="qa"><p class="q">התלמיד רוצה שהצב יקפוץ לנקודה בלי לצייר קו. למה הוא מצייר קו בכל זאת?</p><p class="frag a">→ העט למטה כברירת מחדל; <code>goto</code> תמיד מצייר קו כשהעט למטה.</p></div>
+    <div class="frag codebox">def move_to(x, y):
+    turtle.penup()
+    turtle.goto(x, y)
+    turtle.pendown()</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת</h2></div>
+  <div class="body">
+    <div class="qa"><p class="q">אחרי התיקון הקודם — בלחיצה הראשונה, האם יהיה קו או רק קפיצה?</p><p class="frag a">→ רק קפיצה; אין קו כי העט הורם לפני ה-<code>goto</code></p></div>
+  </div>
+  <div class="taskbar"><span>⏱ דקה אחת · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מונה לחיצות שעוצר</h2></div>
+  <div class="body">
+    <div class="codebox">stamps = 0
+
+
+def mark_five(x, y):
+    global stamps
+    if stamps < 5:
+        turtle.goto(x, y)
+        turtle.stamp()
+        stamps = stamps + 1
+    else:
+        print("Finished")</div>
+    <p class="frag bullet"><code>stamps</code> מוגדר <strong>מחוץ</strong> לפונקציה; בתוך הפונקציה צריך <code>global stamps</code> כדי לשנות אותו.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>לחיצה על הצב היא גם לחיצה על המסך</h2></div>
+  <div class="body">
+    <p style="text-align:center">כדי להפריד ביניהן, רושמים כל מאזין על כפתור אחר בעכבר:</p>
+    <div class="codebox">turtle.onclick(grow, btn=1)
+turtle.onscreenclick(shrink, btn=3)</div>
+    <p class="frag bullet"><code>btn=1</code> הוא הכפתור השמאלי (ברירת המחדל), <code>btn=3</code> הימני.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>בדיקת יציאה: כתבו במחברת</h2></div>
+  <div class="body">
+    <div style="display:flex;flex-direction:column;gap:.02em">
+    <div class="qa"><p class="q">1. מה ההבדל בין <code>turtle.onclick</code> לבין <code>turtle.onscreenclick</code>?</p><p class="frag a">← הראשון מגיב רק ללחיצה על הצב; השני מגיב לכל לחיצה בחלון. בבחינה כותבים את השני <code>wn.onclick</code></p></div>
+    <div class="qa"><p class="q">2. מה מקבלים x ו-y בפונקציית התגובה ללחיצה על המסך?</p><p class="frag a">← את הנקודה שנלחצה</p></div>
+    <div class="qa"><p class="q">3. איך סופרים לחיצות וגם עוצרים אחרי מספר קבוע?</p><p class="frag a">← משתנה <code>global</code> מחוץ לפונקציה, עם תנאי שעוצר את ההעלאה</p></div>
+    </div>
+  </div>
+  <div class="taskbar"><span>⏱ 3 דקות · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>סיכום</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">#</span><span><code>turtle.onscreenclick</code> מגיב לכל לחיצה בחלון, ושולח את הנקודה שנלחצה</span></li>
+      <li class="frag"><span class="ico">±</span><span>הסימנים של x ו-y קובעים את הרביע; <code>goto</code> מצייר קו אלא אם העט מורם</span></li>
+      <li class="frag"><span class="ico">⚷</span><span>לחיצה על הצב היא גם לחיצה על המסך — מפרידים בעזרת <code>btn=</code></span></li>
+    </ul>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">עכשיו: יחידה 9.4 — אותו רעיון, הפעם עם המקלדת.</p>
+  </div>
+</section>
+
+</div>
+</main>
+<nav><button id="prev" type="button">הקודם</button><span id="pos"></span><span id="hint">רווח / ← להמשך</span><button id="next" type="button">הבא</button></nav>
+</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=document.getElementById('pos');
+
+  function frags(el){ return [].slice.call(el.querySelectorAll('.frag')); }
+
+  function examples(slide){
+    var c = slide.querySelector('.carousel');
+    return c ? [].slice.call(c.querySelectorAll('.example')) : null;
+  }
+
+  function updateExCounter(slide, idx){
+    var n = slide.querySelector('#exn');
+    if(n) n.textContent = idx+1;
+  }
+
+  function setFragState(el, shown){
+    el.classList.toggle('shown', shown);
+    var qa = el.closest ? el.closest('.qa') : null;
+    if(qa) qa.classList.toggle('revealed', shown);
+  }
+
+  function enter(n, revealAll){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach(function(e,k){ e.classList.toggle('on', k===i); });
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = revealAll ? exs.length-1 : 0;
+      exs.forEach(function(ex,k){ ex.classList.toggle('shown', k===exIndex); });
+      var efs = frags(exs[exIndex]);
+      var estep = revealAll ? efs.length : 0;
+      efs.forEach(function(f,k){ setFragState(f, k<estep); });
+      slides[i].dataset.exIndex = exIndex;
+      slides[i].dataset.exStep = estep;
+      updateExCounter(slides[i], exIndex);
+    } else {
+      var fs = frags(slides[i]);
+      var step = revealAll ? fs.length : 0;
+      slides[i].dataset.step = step;
+      fs.forEach(function(f,k){ setFragState(f, k<step); });
+    }
+    pos.textContent=(i+1)+' / '+slides.length;
+    try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
+  }
+
+  function advance(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      var efs = frags(exs[exIndex]);
+      if(exStep < efs.length){
+        setFragState(efs[exStep], true);
+        slides[i].dataset.exStep = exStep+1;
+      } else if(exIndex < exs.length-1){
+        exs[exIndex].classList.remove('shown');
+        exIndex++;
+        exs[exIndex].classList.add('shown');
+        frags(exs[exIndex]).forEach(function(f){ setFragState(f, false); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = 0;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i+1, false);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step < fs.length){
+      setFragState(fs[step], true);
+      slides[i].dataset.step = step+1;
+    } else {
+      enter(i+1, false);
+    }
+  }
+
+  function back(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      if(exStep > 0){
+        var efs = frags(exs[exIndex]);
+        setFragState(efs[exStep-1], false);
+        slides[i].dataset.exStep = exStep-1;
+      } else if(exIndex > 0){
+        exs[exIndex].classList.remove('shown');
+        exIndex--;
+        exs[exIndex].classList.add('shown');
+        var efs2 = frags(exs[exIndex]);
+        efs2.forEach(function(f){ setFragState(f, true); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = efs2.length;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i-1, true);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step > 0){
+      setFragState(fs[step-1], false);
+      slides[i].dataset.step = step-1;
+    } else {
+      enter(i-1, true);
+    }
+  }
+
+  document.getElementById('next').onclick = advance;
+  document.getElementById('prev').onclick = back;
+  document.addEventListener('keydown', function(e){
+    if(e.target && e.target.closest && e.target.closest('.bool-toggle, .preset-picker, .stepper')) return;
+    var k=e.key;
+    if(k==='ArrowLeft'||k===' '||k==='PageDown'){ e.preventDefault(); advance(); }
+    else if(k==='ArrowRight'||k==='PageUp'){ e.preventDefault(); back(); }
+  });
+
+  var h=parseInt((location.hash||'').slice(1),10);
+  enter(h>0?h-1:0, false);
+})();
+</script>
+</body>
+</html>

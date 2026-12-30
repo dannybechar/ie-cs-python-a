@@ -3,6 +3,8 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: Send a Value — Parameters and Arguments
 
+> **Taught on Sun 16 May 2027 (post-exam schedule, decided 2026-12-30), sharing its meeting with a trimmed 8.1 recap first. 8.3 gets the larger share of the 90 minutes since parameters/arguments are genuinely new content, not review. See `course-map.md`'s post-exam mapping table.**
+
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
 **Structure:** 45 min Knowledge + Guided Practice, then 45 min Lab  

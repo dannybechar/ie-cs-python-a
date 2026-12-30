@@ -3,6 +3,8 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: Why Functions? — Define, Call and Split a Program
 
+**Taught on Sun 16 May 2027 (post-exam schedule, decided 2026-12-30), trimmed to a short recap, not a full first exposure. Most of 8.1's core content (define, call, call order vs. definition order, naming, documentation) was already taught pre-exam in the P9 functions-exam-scope addendum (`units/u8-functions-parameters/lessons/L00-functions-exam-scope.md`) — this meeting should open by confirming that still sticks, then move quickly to `main()` and any Turtle-with-functions content from 8.1 the addendum didn't cover, handing the rest of the 90 minutes to 8.3 (parameters), which is genuinely new. See `course-map.md`'s post-exam mapping table.**
+
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
 **Structure:** 45 min Knowledge + Guided Practice, then 45 min Lab  

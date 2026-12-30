@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יחידה 8.1 – למה פונקציות? תזכורת, main ופירוק תוכנית</title>
+<style>
+:root{
+  --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --card:#ffffff; --bg:#f9fafb;
+  --accent:#2563eb; --accent-soft:#eff6ff;
+  --true-bg:#ecfdf5; --true-fg:#047857; --true-line:#a7f3d0;
+  --false-bg:#fef2f2; --false-fg:#b91c1c; --false-line:#fecaca;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:20px/1.55 "Segoe UI","Heebo",Arial,sans-serif}
+.deck{display:flex;flex-direction:column;height:100%}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px}
+.stage{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9}
+.slide{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 1px 3px rgba(17,24,39,.06);overflow:hidden;display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transition:opacity .3s ease}
+.slide.on{opacity:1;pointer-events:auto}
+
+.banner{flex:0 0 auto;padding:26px 42px 14px;border-bottom:3px solid var(--accent)}
+.banner h2{margin:0;font-size:1.7em;font-weight:800;color:var(--ink);text-align:start}
+
+.body{flex:1;min-height:0;padding:14px 46px 10px;overflow:auto;display:flex;flex-direction:column;gap:.5em}
+.body p{margin:.35em 0}
+.body ul{margin:.3em 0;padding-inline-start:1.3em}
+.body li{margin:.35em 0}
+
+.slide.title{justify-content:center;align-items:flex-start;text-align:start;padding:0 56px}
+.title-inner{max-width:88%}
+.title-inner .unit{font-size:1.05em;font-weight:700;color:var(--accent);margin:0 0 .3em}
+.title-inner h1{font-size:2.75em;margin:0 0 .25em;font-weight:900;line-height:1.1;color:var(--ink)}
+.title-inner .sub{font-size:1.1em;font-weight:600;color:var(--muted)}
+
+table{border-collapse:collapse;width:100%;margin:.3em 0}
+table.compact th,table.compact td{padding:3px 12px}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:center;unicode-bidi:plaintext}
+th{background:#f3f4f6;color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent)}
+tr:nth-child(even) td{background:#fafafa}
+code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;padding:1px 6px;
+  font-family:Consolas,"Courier New",monospace;display:inline-block}
+.codebox{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);
+  border-radius:10px;padding:14px 20px;background:#f9fafb;font-family:Consolas,"Courier New",monospace;
+  font-size:.95em;margin:.3em 0;white-space:pre}
+
+.pill{display:inline-block;border-radius:999px;padding:1px 13px;font-weight:700;font-size:.9em;border:1px solid transparent}
+.pill.true{background:var(--true-bg);color:var(--true-fg);border-color:var(--true-line)}
+.pill.false{background:var(--false-bg);color:var(--false-fg);border-color:var(--false-line)}
+
+.goal-list{list-style:none;padding:0;margin:.4em 0;display:flex;flex-direction:column;gap:.5em}
+.goal-list li{display:flex;align-items:center;gap:12px}
+.goal-list .ico{flex:0 0 auto;width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1em}
+
+.taskbar{flex:0 0 auto;padding:10px 42px;color:var(--accent);font-weight:700;font-size:.85em;
+  background:var(--accent-soft);border-top:1px solid var(--line);display:flex;gap:1.5em;align-items:center;justify-content:flex-end}
+
+.cards{display:flex;gap:14px;flex:1}
+.card{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:.3em}
+.card h3{margin:0;font-size:1.02em;color:var(--ink)}
+.card .time{align-self:flex-start;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 10px;font-size:.75em;font-weight:700}
+
+.takeaway{border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:10px 16px;margin:.3em 0}
+.takeaway .tag{display:inline-block;font-size:.75em;font-weight:800;color:var(--accent);background:#fff;
+  border:1px solid var(--accent);border-radius:999px;padding:1px 10px;margin-inline-end:8px;vertical-align:middle}
+
+.carousel{flex:1;min-height:0;display:flex;flex-direction:column}
+.ex-counter{font-size:.8em;color:var(--muted);font-weight:700;margin:.2em 0}
+.carousel .example{display:none}
+.carousel .example.shown{display:block}
+.out{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);border-inline-start:3px solid var(--accent);
+  border-radius:8px;padding:8px 16px;background:#fff;font-size:.95em;margin:.3em 0}
+.bullet{font-size:.9em;color:var(--muted);margin:.3em 0}
+
+.big-reveal{display:inline-block;font-size:2.1em;font-weight:900;padding:3px 32px;border-radius:16px;margin:.1em 0}
+.big-reveal.true{background:var(--true-bg);color:var(--true-fg);border:2px solid var(--true-line)}
+.big-reveal.false{background:var(--false-bg);color:var(--false-fg);border:2px solid var(--false-line)}
+.frag.big-reveal{opacity:0;transform:scale(.4);transition:opacity .4s ease,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.frag.big-reveal.shown{opacity:1;transform:scale(1)}
+
+.qa{margin:.3em 0}
+.qa .hint{color:var(--muted);font-size:.8em;font-style:italic}
+.qa.revealed .hint{display:none}
+
+.bool-toggle{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin:.3em 0}
+.bool-toggle .var{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bool-toggle .var-name{font-size:.82em;color:var(--muted);font-weight:700}
+.bool-toggle .btns{display:flex;gap:6px}
+.bool-toggle .btns button{font:inherit;font-size:.85em;padding:3px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:700}
+.bool-toggle .btns button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.bool-result{text-align:center;margin:.25em 0}
+.bool-verdict{text-align:center;font-size:.88em;color:var(--muted);margin:.1em 0 .3em}
+
+.preset-picker{display:flex;gap:10px;justify-content:center;margin:.2em 0;flex-wrap:wrap}
+.preset-picker button{font:inherit;font-size:.88em;padding:4px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:700;font-family:Consolas,'Courier New',monospace}
+.preset-picker button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.stepper .step{display:none}
+.stepper .step.shown{display:block}
+.step-label{font-size:.78em;color:var(--muted);font-weight:700;margin:0 0 .15em;text-align:center}
+.step-counter{text-align:center;font-size:.78em;color:var(--muted);font-weight:700;margin:.2em 0;direction:ltr;unicode-bidi:isolate}
+.stepper .controls{display:flex;gap:10px;justify-content:center;margin:.2em 0}
+.stepper .controls button{font:inherit;font-size:.82em;padding:4px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+.stepper .controls button:disabled{opacity:.35;cursor:default}
+
+.frag{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+.frag.shown{opacity:1;transform:none}
+
+nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit;padding:8px 20px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#pos{min-width:5.5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-weight:600}
+#hint{font-size:.8em;color:var(--muted)}
+
+@media (max-height:800px) and (min-width:761px){
+  body{font-size:17px}
+  .banner{padding:18px 42px 10px}
+  .body{padding:10px 46px 8px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .stage{aspect-ratio:auto;min-height:80vh}
+  .banner{padding:18px 22px 12px}
+  .banner h2{font-size:1.4em}
+  .body{padding:10px 22px}
+  .slide.title{padding:0 24px}
+  .title-inner h1{font-size:2em}
+  .cards{flex-direction:column}
+}
+@media print{
+  html,body{height:auto;background:#fff}
+  nav{display:none}
+  .deck,main{display:block;padding:0}
+  .stage{position:static;aspect-ratio:auto}
+  .slide{position:static!important;opacity:1!important;width:100%;box-shadow:none;border:1px solid #ccc;
+    page-break-after:always;break-after:page;margin-bottom:12px}
+  .slide:last-child{page-break-after:auto}
+  .frag{opacity:1!important;transform:none!important}
+  .qa .hint{display:none}
+  .carousel .example{display:block!important;margin-bottom:10px}
+  .bool-toggle .btns,.preset-picker,.stepper .controls{display:none}
+  .stepper .step{display:block!important;margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+<main>
+<div class="stage">
+
+<section class="slide title on">
+  <div class="title-inner">
+    <p class="unit">יחידה 8.1 – פונקציות עם פרמטרים</p>
+    <h1>תזכורת: <code>def</code> ו-<code>call</code> · ואז <code>main()</code></h1>
+    <p class="sub">מה כבר יודעים מהתוספת לקראת המבחן · ומה חדש היום</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מי זוכר?</h2></div>
+  <div class="body">
+    <div class="codebox">def show_menu():
+    print("1. Products")
+    print("2. Cart")
+
+
+show_menu()</div>
+    <p class="frag" style="text-align:center">כתבתם קוד כזה כבר בתוספת לקראת המבחן.</p>
+    <p class="frag" style="text-align:center">היום: שלוש דקות לאשר שזה עדיין יושב טוב, ואז — מה חדש.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>תזכורת: הגדרה, גוף, זימון</h2></div>
+  <div class="body">
+    <table>
+      <tr><th>חלק</th><th>תחביר</th><th>תפקיד</th></tr>
+      <tr><td>הגדרה</td><td><code>def show_menu():</code></td><td>יוצרת את הפעולה — עוד לא מריצה</td></tr>
+      <tr><td>גוף</td><td>שורות מוזחות</td><td>מה שירוץ</td></tr>
+      <tr><td>זימון</td><td><code>show_menu()</code></td><td>מריץ את הגוף עכשיו</td></tr>
+    </table>
+    <p class="takeaway"><span class="tag">זוכרים?</span>קודם מגדירים, ורק אחר כך מזמנים. פונקציה = פעולה (בחומרי משרד החינוך).</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת: סדר ריצה</h2></div>
+  <div class="body">
+    <div class="codebox">def hello():
+    print("B")
+
+
+print("A")
+hello()
+print("C")</div>
+    <div class="qa"><p class="q">באיזה סדר יודפס A, B, C?</p><p class="frag a">→ <code>A</code> <code>B</code> <code>C</code> — ההגדרה לא רצה לבד, רק בזימון</p></div>
+  </div>
+  <div class="taskbar"><span>⏱ דקה אחת · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מטרות השיעור</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">1</span><span>לאשר לבד: מה ההבדל בין הגדרה לזימון, ומה סדר הריצה</span></li>
+      <li class="frag"><span class="ico">2</span><span>לכתוב <code>main()</code> שמזמן כמה פונקציות, בסדר קבוע</span></li>
+      <li class="frag"><span class="ico">3</span><span>לפרק תוכנית לכמה פונקציות, כולל פונקציה שקולטת קלט וציור Turtle שמזמן פונקציה אחרת</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>חדש: <code>main()</code> קובע סדר</h2></div>
+  <div class="body">
+    <div class="codebox">def show_title():
+    print("=== GAME ===")
+
+
+def show_options():
+    print("1. Play")
+    print("2. Help")
+    print("3. Exit")
+
+
+def main():
+    show_title()
+    show_options()
+
+
+main()</div>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em"><code>main()</code> היא פונקציה כמו כל פונקציה אחרת — רק שהתפקיד שלה הוא לזמן את כל השאר, בסדר שבחרנו.</p>
+    <p class="frag bullet" style="text-align:center">סדר הפלט נקבע לפי סדר הזימונים <strong>בתוך</strong> <code>main()</code>, לא לפי סדר ההגדרות בקובץ.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>חדש: קלט בתוך פונקציה בלי פרמטרים</h2></div>
+  <div class="body">
+    <div class="codebox">def ask_name():
+    name = input("Name: ")
+    print("Hi,", name)
+
+
+def show_options():
+    print("1. Start")
+    print("2. Settings")
+    print("3. Quit")
+
+
+def main():
+    ask_name()
+    show_options()
+
+
+main()</div>
+    <p class="frag bullet" style="text-align:center">פונקציה בלי פרמטרים יכולה לקלוט קלט בתוך הגוף שלה — <code>ask_name()</code> לא צריכה לקבל שום דבר כדי לשאול.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>חדש: טחנת רוח — פונקציה שמזמנת פונקציה</h2></div>
+  <div class="body">
+    <div class="codebox">def draw_square():
+    for i in range(4):
+        turtle.forward(80)
+        turtle.right(90)
+
+
+def windmill():
+    for i in range(4):
+        draw_square()
+        turtle.right(90)
+
+
+windmill()
+turtle.done()</div>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em"><code>windmill()</code> לא מציירת בעצמה — היא מזמנת את <code>draw_square()</code> ארבע פעמים, עם סיבוב בין הזימונים.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת: כמה צלעות?</h2></div>
+  <div class="body">
+    <div class="qa"><p class="q"><code>draw_square()</code> מציירת ריבוע (4 צלעות). <code>windmill()</code> מזמנת אותה 4 פעמים. כמה צלעות מצוירות בסך הכול?</p><p class="frag a">→ <code>16</code> צלעות (4 ריבועים × 4 צלעות)</p></div>
+  </div>
+  <div class="taskbar"><span>⏱ 2 דקות · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>משימות המעבדה</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">1</span><span><code>welcome()</code>: שתי שורות, מזומנת שלוש פעמים — תזכורת מהירה</span></li>
+      <li class="frag"><span class="ico">2</span><span>תפריט: <code>show_title()</code>, <code>show_options()</code> ו-<code>main()</code> שמזמנת את שתיהן לפי הסדר</span></li>
+      <li class="frag"><span class="ico">3</span><span><code>windmill()</code> ב-Turtle: <code>draw_square()</code> מזומנת 4 פעמים</span></li>
+    </ul>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">אין משימות רשות היום — הזמן שנשאר שומרים ל-8.3 (פרמטרים), שזה באמת חדש.</p>
+  </div>
+  <div class="taskbar"><span>⏱ משימת מחשב</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת</h2></div>
+  <div class="body">
+    <div style="display:flex;flex-direction:column;gap:.1em">
+    <div class="qa"><p class="q">1. מה ההבדל בין הגדרה לבין זימון?</p><p class="frag a">← ההגדרה יוצרת את הפעולה; הזימון מריץ אותה</p></div>
+    <div class="qa"><p class="q">2. למה גוף הפונקציה מוזח?</p><p class="frag a">← ההזחה מסמנת אילו שורות שייכות לפונקציה</p></div>
+    <div class="qa"><p class="q">3. איך מזמנים פונקציה בשם <code>start</code>?</p><p class="frag a">← <code>start()</code></p></div>
+    </div>
+  </div>
+  <div class="taskbar"><span>⏱ 3 דקות · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>סיכום</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">#</span><span>פונקציה = פעולה: שם לקטע קוד, שמוגדר פעם אחת ומוזמן בכל מקום שצריך</span></li>
+      <li class="frag"><span class="ico">→</span><span><code>main()</code> מארגנת את סדר הזימונים; פונקציה יכולה לקלוט קלט בלי פרמטר, ולזמן פונקציה אחרת</span></li>
+    </ul>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">הבא: 8.3 — פרמטרים וארגומנטים, כשפונקציה כן מקבלת ערך.</p>
+  </div>
+</section>
+
+</div>
+</main>
+<nav><button id="prev" type="button">הקודם</button><span id="pos"></span><span id="hint">רווח / ← להמשך</span><button id="next" type="button">הבא</button></nav>
+</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=document.getElementById('pos');
+
+  function frags(el){ return [].slice.call(el.querySelectorAll('.frag')); }
+
+  function examples(slide){
+    var c = slide.querySelector('.carousel');
+    return c ? [].slice.call(c.querySelectorAll('.example')) : null;
+  }
+
+  function updateExCounter(slide, idx){
+    var n = slide.querySelector('#exn');
+    if(n) n.textContent = idx+1;
+  }
+
+  function setFragState(el, shown){
+    el.classList.toggle('shown', shown);
+    var qa = el.closest ? el.closest('.qa') : null;
+    if(qa) qa.classList.toggle('revealed', shown);
+  }
+
+  function enter(n, revealAll){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach(function(e,k){ e.classList.toggle('on', k===i); });
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = revealAll ? exs.length-1 : 0;
+      exs.forEach(function(ex,k){ ex.classList.toggle('shown', k===exIndex); });
+      var efs = frags(exs[exIndex]);
+      var estep = revealAll ? efs.length : 0;
+      efs.forEach(function(f,k){ setFragState(f, k<estep); });
+      slides[i].dataset.exIndex = exIndex;
+      slides[i].dataset.exStep = estep;
+      updateExCounter(slides[i], exIndex);
+    } else {
+      var fs = frags(slides[i]);
+      var step = revealAll ? fs.length : 0;
+      slides[i].dataset.step = step;
+      fs.forEach(function(f,k){ setFragState(f, k<step); });
+    }
+    pos.textContent=(i+1)+' / '+slides.length;
+    try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
+  }
+
+  function advance(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      var efs = frags(exs[exIndex]);
+      if(exStep < efs.length){
+        setFragState(efs[exStep], true);
+        slides[i].dataset.exStep = exStep+1;
+      } else if(exIndex < exs.length-1){
+        exs[exIndex].classList.remove('shown');
+        exIndex++;
+        exs[exIndex].classList.add('shown');
+        frags(exs[exIndex]).forEach(function(f){ setFragState(f, false); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = 0;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i+1, false);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step < fs.length){
+      setFragState(fs[step], true);
+      slides[i].dataset.step = step+1;
+    } else {
+      enter(i+1, false);
+    }
+  }
+
+  function back(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      if(exStep > 0){
+        var efs = frags(exs[exIndex]);
+        setFragState(efs[exStep-1], false);
+        slides[i].dataset.exStep = exStep-1;
+      } else if(exIndex > 0){
+        exs[exIndex].classList.remove('shown');
+        exIndex--;
+        exs[exIndex].classList.add('shown');
+        var efs2 = frags(exs[exIndex]);
+        efs2.forEach(function(f){ setFragState(f, true); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = efs2.length;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i-1, true);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step > 0){
+      setFragState(fs[step-1], false);
+      slides[i].dataset.step = step-1;
+    } else {
+      enter(i-1, true);
+    }
+  }
+
+  document.getElementById('next').onclick = advance;
+  document.getElementById('prev').onclick = back;
+  document.addEventListener('keydown', function(e){
+    if(e.target && e.target.closest && e.target.closest('.bool-toggle, .preset-picker, .stepper')) return;
+    var k=e.key;
+    if(k==='ArrowLeft'||k===' '||k==='PageDown'){ e.preventDefault(); advance(); }
+    else if(k==='ArrowRight'||k==='PageUp'){ e.preventDefault(); back(); }
+  });
+
+  var h=parseInt((location.hash||'').slice(1),10);
+  enter(h>0?h-1:0, false);
+})();
+</script>
+</body>
+</html>

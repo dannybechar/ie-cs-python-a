@@ -3,6 +3,8 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: Who Knows This Variable? — Scope, `global` and the Unit Checkpoint
 
+> **Taught on Sun 23 May 2027 (post-exam schedule, confirmed 2026-12-30), standalone meeting, full 90 minutes.**
+
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
 **Structure:** Lab + Lab (30 min guided practice, then 60 min lab with the unit checkpoint)  

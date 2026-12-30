@@ -100,23 +100,23 @@ The flex slot has been used twice (3.2's move, the 4.1/4.2 split), absorbed abov
 
 16 meetings, **12 confirmed Sundays** (verified 2026-12-30 against the Ministry's published תשפ"ז calendar; see **Deadline and pace** above for the exact dates and the Passover-date correction). Four slots must each carry two meetings — not a uniform time-shave (a 90-minute double period can't become 67 minutes), but four deliberate, flagged merges, same risk category as the 4.1/4.2 squeeze ([[project-lesson-meeting-split-precedent]]).
 
-**DRAFT mapping below — proposed 2026-12-30, not yet confirmed by the teacher. No materials have been built to this mapping yet; confirm or edit before that starts.**
+**Mapping confirmed by the teacher 2026-12-30 ("go ahead with the draft mapping as proposed"). Decks, labs (5Q), homework (3Q) and teacher keys are now built for all 16 lessons below (built 2026-12-30); not yet teacher-reviewed.**
 
-| Sunday | Meeting(s) | Content | Merge rationale / risk |
-|---|---|---|---|
-| 21 Mar | 5.3 | `while`, update, sentinel, `for` vs `while` | standalone |
-| 28 Mar | 5.4 | Nested loops, rolling execution, Unit 5 checkpoint | standalone |
-| 4 Apr | 6.1 | `str`, empty string, `len`, indexes | standalone |
-| 11 Apr | 6.2 | `+` and `*`, `in`, loop over characters | standalone |
-| *(18, 25 Apr — Passover break, no meeting)* | | | |
-| 2 May | 6.3 + 6.4 | Slicing (full 45/45), then string operations + Unit 6 checkpoint, trimmed; Turtle `write` becomes optional/take-home | **Merge risk: medium** — same squeeze shape as 4.1/4.2, which failed once. Checkpoint depth cut, not just time |
-| 9 May | 7.3 | Random numbers, simulation, Turtle random walk, Unit 7 checkpoint | standalone |
-| 16 May | 8.1 + 8.3 | 8.1 (define/call/`main()`) trimmed to a short recap — most of it was already taught pre-exam in the P9 functions-exam-scope addendum; the freed time goes to 8.3 (parameters/arguments), genuinely new | **Merge risk: low** — 8.1's content is largely review, not fresh load, unlike the 4.1/4.2 case |
-| 23 May | 8.4 | Scope, `global`, Turtle spiral, Unit 8 checkpoint | standalone |
-| 30 May | 9.1 + 9.2 | 9.1 (event/listener/response vocabulary) trimmed to a short intro folding straight into 9.2's first concrete example, `onclick` on a Turtle | **Merge risk: medium** — 9.1 is conceptually light, but still a genuinely new idea compressed into less time |
-| 6 Jun | 9.3 + 9.4 | Both are variations on 9.2's established click-handler pattern (screen clicks, then arrow keys) — compressed together as applications, not new theory | **Merge risk: medium** — relies on 9.1+9.2 having landed well two weeks earlier; re-check before teaching |
-| 13 Jun | 9.5 | Animation with a timer — genuinely different mechanism (not event-driven), kept standalone | standalone |
-| 20 Jun | 9.6 | Final checkpoint — the summary game | standalone; **also the last calendar day before the middle-school summer break (21 Jun)** — confirm this is a normal teaching day, not a shortened ceremony/last-day schedule, before relying on a full 90 minutes |
+| Sunday | Meeting(s) | Content | Merge rationale / risk | Built |
+|---|---|---|---|---|
+| 21 Mar | 5.3 | `while`, update, sentinel, `for` vs `while` | standalone | ✅ |
+| 28 Mar | 5.4 | Nested loops, rolling execution, Unit 5 checkpoint | standalone | ✅ |
+| 4 Apr | 6.1 | `str`, empty string, `len`, indexes | standalone | ✅ |
+| 11 Apr | 6.2 | `+` and `*`, `in`, loop over characters | standalone | ✅ |
+| *(18, 25 Apr — Passover break, no meeting)* | | | | |
+| 2 May | 6.3 + 6.4 | Slicing (full 45/45), then string operations + Unit 6 checkpoint, trimmed; Turtle `write` becomes optional/take-home | **Merge risk: medium** — same squeeze shape as 4.1/4.2, which failed once. Checkpoint depth cut, not just time | ✅ |
+| 9 May | 7.3 | Random numbers, simulation, Turtle random walk, Unit 7 checkpoint | standalone | ✅ |
+| 16 May | 8.1 + 8.3 | 8.1 (define/call/`main()`) trimmed to a short recap — most of it was already taught pre-exam in the P9 functions-exam-scope addendum; the freed time goes to 8.3 (parameters/arguments), genuinely new | **Merge risk: low** — 8.1's content is largely review, not fresh load, unlike the 4.1/4.2 case | ✅ |
+| 23 May | 8.4 | Scope, `global`, Turtle spiral, Unit 8 checkpoint | standalone | ✅ |
+| 30 May | 9.1 + 9.2 | 9.1 (event/listener/response vocabulary) trimmed to a short intro folding straight into 9.2's first concrete example, `onclick` on a Turtle | **Merge risk: medium** — 9.1 is conceptually light, but still a genuinely new idea compressed into less time | ✅ |
+| 6 Jun | 9.3 + 9.4 | Both are variations on 9.2's established click-handler pattern (screen clicks, then arrow keys) — compressed together as applications, not new theory | **Merge risk: medium** — relies on 9.1+9.2 having landed well two weeks earlier; re-check before teaching | ✅ |
+| 13 Jun | 9.5 | Animation with a timer — genuinely different mechanism (not event-driven), kept standalone | standalone | ✅ |
+| 20 Jun | 9.6 | Final checkpoint — the summary game | standalone; **also the last calendar day before the middle-school summer break (21 Jun)** — confirm this is a normal teaching day, not a shortened ceremony/last-day schedule, before relying on a full 90 minutes | ✅ |
 
 Also flagging, not resolving: **8.2** (functions without parameters, `main()`, Turtle) has no slot in this list at all — its non-Turtle content was already covered by the P9 addendum, but the Turtle-specific part doesn't appear to be picked up anywhere post-exam either. Confirm whether that's intentional or a real gap.
 

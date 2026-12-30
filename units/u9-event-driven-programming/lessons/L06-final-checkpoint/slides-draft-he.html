@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>יחידה 9.6 – משחק הסיכום: מקשים, לחיצה וטיימר</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --card:#ffffff; --bg:#f9fafb;
+  --accent:#2563eb; --accent-soft:#eff6ff;
+  --true-bg:#ecfdf5; --true-fg:#047857; --true-line:#a7f3d0;
+  --false-bg:#fef2f2; --false-fg:#b91c1c; --false-line:#fecaca;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:20px/1.55 "Segoe UI","Heebo",Arial,sans-serif}
+.deck{display:flex;flex-direction:column;height:100%}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px}
+.stage{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9}
+.slide{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 1px 3px rgba(17,24,39,.06);overflow:hidden;display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transition:opacity .3s ease}
+.slide.on{opacity:1;pointer-events:auto}
+
+.banner{flex:0 0 auto;padding:26px 42px 14px;border-bottom:3px solid var(--accent)}
+.banner h2{margin:0;font-size:1.7em;font-weight:800;color:var(--ink);text-align:start}
+
+.body{flex:1;min-height:0;padding:14px 46px 10px;overflow:auto;display:flex;flex-direction:column;gap:.5em}
+.body p{margin:.35em 0}
+.body ul{margin:.3em 0;padding-inline-start:1.3em}
+.body li{margin:.35em 0}
+
+.slide.title{justify-content:center;align-items:flex-start;text-align:start;padding:0 56px}
+.title-inner{max-width:88%}
+.title-inner .unit{font-size:1.05em;font-weight:700;color:var(--accent);margin:0 0 .3em}
+.title-inner h1{font-size:2.3em;margin:0 0 .25em;font-weight:900;line-height:1.15;color:var(--ink)}
+.title-inner .sub{font-size:1.05em;font-weight:600;color:var(--muted)}
+
+table{border-collapse:collapse;width:100%;margin:.3em 0}
+table.compact th,table.compact td{padding:3px 12px}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:center;unicode-bidi:plaintext}
+th{background:#f3f4f6;color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent)}
+tr:nth-child(even) td{background:#fafafa}
+code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;padding:1px 6px;
+  font-family:Consolas,"Courier New",monospace;display:inline-block}
+.codebox{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);
+  border-radius:10px;padding:14px 20px;background:#f9fafb;font-family:Consolas,"Courier New",monospace;
+  font-size:.95em;margin:.3em 0;white-space:pre}
+
+.pill{display:inline-block;border-radius:999px;padding:1px 13px;font-weight:700;font-size:.9em;border:1px solid transparent}
+.pill.true{background:var(--true-bg);color:var(--true-fg);border-color:var(--true-line)}
+.pill.false{background:var(--false-bg);color:var(--false-fg);border-color:var(--false-line)}
+
+.goal-list{list-style:none;padding:0;margin:.4em 0;display:flex;flex-direction:column;gap:.5em}
+.goal-list li{display:flex;align-items:center;gap:12px}
+.goal-list .ico{flex:0 0 auto;width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1em}
+
+.taskbar{flex:0 0 auto;padding:10px 42px;color:var(--accent);font-weight:700;font-size:.85em;
+  background:var(--accent-soft);border-top:1px solid var(--line);display:flex;gap:1.5em;align-items:center;justify-content:flex-end}
+
+.cards{display:flex;gap:14px;flex:1}
+.card{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:.3em}
+.card h3{margin:0;font-size:1.02em;color:var(--ink)}
+.card .time{align-self:flex-start;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 10px;font-size:.75em;font-weight:700}
+
+.takeaway{border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:10px 16px;margin:.3em 0}
+.takeaway .tag{display:inline-block;font-size:.75em;font-weight:800;color:var(--accent);background:#fff;
+  border:1px solid var(--accent);border-radius:999px;padding:1px 10px;margin-inline-end:8px;vertical-align:middle}
+
+.out{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);border-inline-start:3px solid var(--accent);
+  border-radius:8px;padding:8px 16px;background:#fff;font-size:.95em;margin:.3em 0}
+.bullet{font-size:.9em;color:var(--muted);margin:.3em 0}
+
+.big-reveal{display:inline-block;font-size:1.7em;font-weight:900;padding:3px 32px;border-radius:16px;margin:.1em 0}
+.big-reveal.true{background:var(--true-bg);color:var(--true-fg);border:2px solid var(--true-line)}
+.big-reveal.false{background:var(--false-bg);color:var(--false-fg);border:2px solid var(--false-line)}
+.frag.big-reveal{opacity:0;transform:scale(.4);transition:opacity .4s ease,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.frag.big-reveal.shown{opacity:1;transform:scale(1)}
+
+.qa{margin:.3em 0}
+.qa .hint{color:var(--muted);font-size:.8em;font-style:italic}
+.qa.revealed .hint{display:none}
+
+.stepper .step{display:none}
+.stepper .step.shown{display:block}
+.step-label{font-size:.78em;color:var(--muted);font-weight:700;margin:0 0 .15em;text-align:center}
+.step-counter{text-align:center;font-size:.78em;color:var(--muted);font-weight:700;margin:.2em 0;direction:ltr;unicode-bidi:isolate}
+.stepper .controls{display:flex;gap:10px;justify-content:center;margin:.2em 0}
+.stepper .controls button{font:inherit;font-size:.82em;padding:4px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+.stepper .controls button:disabled{opacity:.35;cursor:default}
+
+.frag{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+.frag.shown{opacity:1;transform:none}
+
+nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit;padding:8px 20px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#pos{min-width:5.5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-weight:600}
+#hint{font-size:.8em;color:var(--muted)}
+
+@media (max-height:800px) and (min-width:761px){
+  body{font-size:17px}
+  .banner{padding:18px 42px 10px}
+  .body{padding:10px 46px 8px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .stage{aspect-ratio:auto;min-height:80vh}
+  .banner{padding:18px 22px 12px}
+  .banner h2{font-size:1.4em}
+  .body{padding:10px 22px}
+  .slide.title{padding:0 24px}
+  .title-inner h1{font-size:1.7em}
+  .cards{flex-direction:column}
+}
+@media print{
+  html,body{height:auto;background:#fff}
+  nav{display:none}
+  .deck,main{display:block;padding:0}
+  .stage{position:static;aspect-ratio:auto}
+  .slide{position:static!important;opacity:1!important;width:100%;box-shadow:none;border:1px solid #ccc;
+    page-break-after:always;break-after:page;margin-bottom:12px}
+  .slide:last-child{page-break-after:auto}
+  .frag{opacity:1!important;transform:none!important}
+  .qa .hint{display:none}
+  .stepper .controls{display:none}
+  .stepper .step{display:block!important;margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+<main>
+<div class="stage">
+
+<section class="slide title on">
+  <div class="title-inner">
+    <p class="unit">יחידה 9.6 – תכנות מונחה אירועים</p>
+    <h1>משחק הסיכום: מקשים, לחיצה וטיימר</h1>
+    <p class="sub">נקודת ביקורת מסכמת · סוף היחידה וסוף הקורס</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>משחק אחד, שלושה אירועים</h2></div>
+  <div class="body">
+    <p class="frag" style="text-align:center">בכל משחק מחשב קטן יש בדרך כלל כמה דברים שקורים בו-זמנית: שחקן לוחץ על מקש, לוחץ עם העכבר, והזמן רץ.</p>
+    <p class="frag" style="text-align:center">איך כותבים תוכנית אחת שמגיבה לשלושתם, ושכולם "יודעים" על אותו ניקוד ואותו מצב משחק?</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>תזכורת מיחידות 9.1–9.5</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">1</span><span>אירועי משתמש (9.1–9.4): לחיצה על הצב, לחיצה על המסך, מקלדת — <code>onclick</code> / <code>onscreenclick</code> / <code>onkey</code> + <code>listen()</code></span></li>
+      <li class="frag"><span class="ico">2</span><span>אירוע טיימר (9.5): <code>turtle.ontimer</code>, מזמן את עצמו מחדש, בלי שהמשתמש עושה כלום</span></li>
+    </ul>
+    <p class="takeaway"><span class="tag">היום</span>שלושתם יחד, באותה תוכנית — חולקים כמה משתנים משותפים: הניקוד, הזמן, והאם המשחק פעיל.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מטרות השיעור</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">1</span><span>לתכנן משחק: אילו אירועים צריך, ואיזו תגובה לכל אחד</span></li>
+      <li class="frag"><span class="ico">2</span><span>לכתוב תוכנית שמשתפת משתנים בין מקלדת, לחיצה וטיימר</span></li>
+      <li class="frag"><span class="ico">3</span><span>להסביר למה רושמים את כל המאזינים בסוף התוכנית, לא בתוך התגובות</span></li>
+      <li class="frag"><span class="ico">4</span><span>לבדוק משחק של זוג אחר, ולזהות מתי הוא לא מתנהג כמצופה</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>חימום: מתכננים את המשחק</h2></div>
+  <div class="body">
+    <p style="text-align:center">לפני שכותבים שורת קוד אחת — אילו שלושה אירועים נצטרך, ואיזה מאזין ואיזו תגובה לכל אחד?</p>
+    <div class="qa"><p class="q">מלאו על דף: חץ במקלדת · לחיצה על המסך · עברה שנייה</p><p class="frag a">→ ראו טבלה בשקופית הבאה</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>אירוע, מאזין, תגובה</h2></div>
+  <div class="body">
+    <table class="frag">
+      <tr><th>אירוע</th><th>מאזין</th><th>תגובה</th><th>מה משתנה</th></tr>
+      <tr><td>חץ במקלדת</td><td><code>turtle.onkey</code></td><td><code>move_up()</code> …</td><td>מקום הצב, <code>score</code></td></tr>
+      <tr><td>לחיצה על המסך</td><td><code>turtle.onscreenclick</code></td><td><code>place_target(x, y)</code></td><td><code>target_x</code>, <code>target_y</code></td></tr>
+      <tr><td>עברה שנייה</td><td><code>turtle.ontimer</code></td><td><code>tick()</code></td><td><code>time_left</code>, <code>running</code></td></tr>
+    </table>
+    <p class="frag bullet">משחק הוא אוסף של אירועים, לכל אחד תגובה, והם חולקים כמה משתנים.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>סדר התוכנית</h2></div>
+  <div class="body">
+    <p class="takeaway"><span class="tag">העתיקו למחברת</span>סדר התוכנית: משתנים ← פונקציות ← רישום כל המאזינים ← הפעלת הטיימר ← <code>turtle.done()</code>.</p>
+    <div class="codebox">import turtle
+
+score = 0
+time_left = 30
+running = True
+
+
+def move_left():
+    pass
+
+
+def tick():
+    pass
+
+
+turtle.listen()
+turtle.onkey(move_left, "Left")
+tick()
+turtle.done()</div>
+    <p class="frag bullet">אחרי סוף המשחק: כל תזוזה בודקת את <code>running</code>.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת</h2></div>
+  <div class="body">
+    <div class="qa"><p class="q">למה ל-<code>place_target(x, y)</code> יש פרמטרים, ול-<code>move_up()</code> אין?</p><p class="frag a">→ לחיצה שולחת את המקום שלה (<code>x</code> ו-<code>y</code>); למקש אין מקום לשלוח.</p></div>
+  </div>
+  <div class="taskbar"><span>⏱ דקה אחת · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>הטיימר סופר לאחור</h2></div>
+  <div class="body">
+    <div class="codebox">def tick():
+    global time_left
+    if time_left &gt; 0:
+        time_left = time_left - 1
+        print("Time:", time_left)
+        turtle.ontimer(tick, 1000)
+    else:
+        print("Game over")</div>
+    <div class="stepper">
+      <p class="step-label"><code>time_left = 3</code>, ואז <code>tick()</code></p>
+      <div class="step shown"><div class="codebox" style="text-align:center">Time: 2</div></div>
+      <div class="step"><div class="codebox" style="text-align:center">Time: 1</div></div>
+      <div class="step"><div class="codebox" style="text-align:center">Time: 0</div></div>
+      <div class="step"><p style="text-align:center"><span class="big-reveal false">Game over</span></p></div>
+      <div class="step-counter">1 / 4</div>
+      <div class="controls"><button type="button" class="step-prev">צעד קודם</button><button type="button" class="step-reset">איפוס</button><button type="button" class="step-next">צעד הבא</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת</h2></div>
+  <div class="body">
+    <div class="qa"><p class="q">איזה אירוע ואיזה מאזין: לחיצה על חץ · לחיצה על נקודה · כל שנייה?</p><p class="frag a">→ <code>turtle.onkey</code> · <code>turtle.onscreenclick</code> · <code>turtle.ontimer</code></p></div>
+  </div>
+  <div class="taskbar"><span>⏱ דקה אחת · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>בסגנון הבחינה: ריבועי Adi</h2></div>
+  <div class="body">
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">כל לחיצה מציירת ריבוע במקום הלחיצה, אדום וכחול לסירוגין (הלחיצה הראשונה אדומה), וכל ריבוע גדול ב-2 מהקודם.</p>
+    <div class="codebox">def do_it(x, y):
+    global click_num, size
+    player.penup()
+    player.goto(x, y)
+    player.shapesize(size)
+    if ______ % 2 == 0:
+        player.color("____")
+    else:
+        player.color("____")
+    player.stamp()
+    click_num = ______ + ____
+    size = ______ + ____</div>
+    <div class="qa"><p class="q">מה משלימים בכל מקום?</p><p class="frag a">→ <code>click_num</code> · <code>"red"</code> · <code>"blue"</code> · <code>click_num + 1</code> · <code>size + 2</code></p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>בדיקת הבנה</h2></div>
+  <div class="body">
+    <div style="display:flex;flex-direction:column;gap:.02em">
+    <div class="qa"><p class="q">1. איזה אירוע מפעיל כל תגובה במשחק שלכם?</p><p class="frag a">← מקלדת, עכבר או טיימר — תלוי מה קרה</p></div>
+    <div class="qa"><p class="q">2. איזה מידע נשמר בין האירועים?</p><p class="frag a">← משתנים גלובליים משותפים: הניקוד, הזמן, מקום המטרה, האם המשחק פעיל</p></div>
+    <div class="qa"><p class="q">3. מה מתחיל את שרשרת הטיימר?</p><p class="frag a">← קריאה אחת ל-<code>tick()</code>, לפני <code>turtle.done()</code></p></div>
+    </div>
+  </div>
+  <div class="taskbar"><span>⏱ 3 דקות · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>סיכום היחידה — וסוף השנה</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">#</span><span>תוכנית מונחית אירועים: כמה מאזינים, כל אחד עם תגובה משלו, חולקים משתנים משותפים</span></li>
+      <li class="frag"><span class="ico">⏱</span><span>טיימר הוא אירוע שמזמן את עצמו — לא מחכה למשתמש, כמו מקלדת ועכבר</span></li>
+      <li class="frag"><span class="ico">⚑</span><span>משתנה מצב משותף (כמו <code>running</code>) קושר בין כל האירועים, ועוצר את כולם יחד</span></li>
+    </ul>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">עכשיו: נקודת הביקורת המעשית — בניית המשחק, בזוגות.</p>
+  </div>
+</section>
+
+</div>
+</main>
+<nav><button id="prev" type="button">הקודם</button><span id="pos"></span><span id="hint">רווח / ← להמשך</span><button id="next" type="button">הבא</button></nav>
+</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=document.getElementById('pos');
+
+  function frags(el){ return [].slice.call(el.querySelectorAll('.frag')); }
+
+  function setFragState(el, shown){
+    el.classList.toggle('shown', shown);
+    var qa = el.closest ? el.closest('.qa') : null;
+    if(qa) qa.classList.toggle('revealed', shown);
+  }
+
+  function enter(n, revealAll){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach(function(e,k){ e.classList.toggle('on', k===i); });
+    var fs = frags(slides[i]);
+    var step = revealAll ? fs.length : 0;
+    slides[i].dataset.step = step;
+    fs.forEach(function(f,k){ setFragState(f, k<step); });
+    pos.textContent=(i+1)+' / '+slides.length;
+    try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
+  }
+
+  function advance(){
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step < fs.length){
+      setFragState(fs[step], true);
+      slides[i].dataset.step = step+1;
+    } else {
+      enter(i+1, false);
+    }
+  }
+
+  function back(){
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step > 0){
+      setFragState(fs[step-1], false);
+      slides[i].dataset.step = step-1;
+    } else {
+      enter(i-1, true);
+    }
+  }
+
+  document.getElementById('next').onclick = advance;
+  document.getElementById('prev').onclick = back;
+  document.addEventListener('keydown', function(e){
+    if(e.target && e.target.closest && e.target.closest('.stepper')) return;
+    var k=e.key;
+    if(k==='ArrowLeft'||k===' '||k==='PageDown'){ e.preventDefault(); advance(); }
+    else if(k==='ArrowRight'||k==='PageUp'){ e.preventDefault(); back(); }
+  });
+
+  var h=parseInt((location.hash||'').slice(1),10);
+  enter(h>0?h-1:0, false);
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.stepper').forEach(function(st){
+    var steps = [].slice.call(st.querySelectorAll('.step'));
+    var idx = 0;
+    var counter = st.querySelector('.step-counter');
+    var prevBtn = st.querySelector('.step-prev');
+    var nextBtn = st.querySelector('.step-next');
+    var resetBtn = st.querySelector('.step-reset');
+    function render(){
+      steps.forEach(function(s,k){ s.classList.toggle('shown', k===idx); });
+      if(counter) counter.textContent = (idx+1)+' / '+steps.length;
+      if(prevBtn) prevBtn.disabled = idx===0;
+      if(nextBtn) nextBtn.disabled = idx===steps.length-1;
+    }
+    if(prevBtn) prevBtn.addEventListener('click', function(){ if(idx>0){ idx--; render(); } });
+    if(nextBtn) nextBtn.addEventListener('click', function(){ if(idx<steps.length-1){ idx++; render(); } });
+    if(resetBtn) resetBtn.addEventListener('click', function(){ idx=0; render(); });
+    render();
+  });
+})();
+</script>
+</body>
+</html>

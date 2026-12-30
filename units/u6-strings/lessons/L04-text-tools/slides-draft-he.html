@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>יחידה 6.4 – מחרוזות · כלים לטקסט</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --card:#ffffff; --bg:#f9fafb;
+  --accent:#2563eb; --accent-soft:#eff6ff;
+  --true-bg:#ecfdf5; --true-fg:#047857; --true-line:#a7f3d0;
+  --false-bg:#fef2f2; --false-fg:#b91c1c; --false-line:#fecaca;
+  --warn-bg:#fffbeb; --warn-fg:#92400e; --warn-line:#fde68a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:20px/1.55 "Segoe UI","Heebo",Arial,sans-serif}
+.deck{display:flex;flex-direction:column;height:100%}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px}
+.stage{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9}
+.slide{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 1px 3px rgba(17,24,39,.06);overflow:hidden;display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transition:opacity .3s ease}
+.slide.on{opacity:1;pointer-events:auto}
+
+.banner{flex:0 0 auto;padding:26px 42px 14px;border-bottom:3px solid var(--accent)}
+.banner h2{margin:0;font-size:1.6em;font-weight:800;color:var(--ink);text-align:start}
+
+.body{flex:1;min-height:0;padding:14px 46px 10px;overflow:auto;display:flex;flex-direction:column;gap:.5em}
+.body p{margin:.35em 0}
+.body ul{margin:.3em 0;padding-inline-start:1.3em}
+.body li{margin:.35em 0}
+
+.slide.title{justify-content:center;align-items:flex-start;text-align:start;padding:0 56px}
+.title-inner{max-width:88%}
+.title-inner .unit{font-size:1.05em;font-weight:700;color:var(--accent);margin:0 0 .3em}
+.title-inner h1{font-size:2.5em;margin:0 0 .25em;font-weight:900;line-height:1.15;color:var(--ink)}
+.title-inner .sub{font-size:1.05em;font-weight:600;color:var(--muted)}
+
+table{border-collapse:collapse;width:100%;margin:.3em 0}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:center;unicode-bidi:plaintext}
+th{background:#f3f4f6;color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent)}
+tr:nth-child(even) td{background:#fafafa}
+code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;padding:1px 6px;
+  font-family:Consolas,"Courier New",monospace;display:inline-block}
+.codebox{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);
+  border-radius:10px;padding:14px 20px;background:#f9fafb;font-family:Consolas,"Courier New",monospace;
+  font-size:.95em;margin:.3em 0;white-space:pre}
+
+.pill{display:inline-block;border-radius:999px;padding:1px 13px;font-weight:700;font-size:.9em;border:1px solid transparent}
+.pill.true{background:var(--true-bg);color:var(--true-fg);border-color:var(--true-line)}
+.pill.false{background:var(--false-bg);color:var(--false-fg);border-color:var(--false-line)}
+.pill.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn-line)}
+
+.goal-list{list-style:none;padding:0;margin:.4em 0;display:flex;flex-direction:column;gap:.5em}
+.goal-list li{display:flex;align-items:center;gap:12px}
+.goal-list .ico{flex:0 0 auto;width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1em}
+
+.taskbar{flex:0 0 auto;padding:10px 42px;color:var(--accent);font-weight:700;font-size:.85em;
+  background:var(--accent-soft);border-top:1px solid var(--line);display:flex;gap:1.5em;align-items:center;justify-content:flex-end}
+.taskbar.warn{color:var(--warn-fg);background:var(--warn-bg)}
+
+.takeaway{border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:10px 16px;margin:.3em 0}
+.takeaway .tag{display:inline-block;font-size:.75em;font-weight:800;color:var(--accent);background:#fff;
+  border:1px solid var(--accent);border-radius:999px;padding:1px 10px;margin-inline-end:8px;vertical-align:middle}
+.takeaway.warn{border-color:var(--warn-fg)}
+.takeaway.warn .tag{color:var(--warn-fg);border-color:var(--warn-fg)}
+
+.carousel{flex:1;min-height:0;display:flex;flex-direction:column}
+.ex-counter{font-size:.8em;color:var(--muted);font-weight:700;margin:.2em 0;direction:ltr;unicode-bidi:isolate}
+.carousel .example{display:none}
+.carousel .example.shown{display:block}
+.out{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);border-inline-start:3px solid var(--accent);
+  border-radius:8px;padding:8px 16px;background:#fff;font-size:.95em;margin:.3em 0}
+.bullet{font-size:.9em;color:var(--muted);margin:.3em 0}
+
+.qa{margin:.3em 0}
+.qa .hint{color:var(--muted);font-size:.8em;font-style:italic}
+.qa.revealed .hint{display:none}
+
+.frag{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+.frag.shown{opacity:1;transform:none}
+
+nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit;padding:8px 20px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#pos{min-width:5.5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-weight:600}
+#hint{font-size:.8em;color:var(--muted)}
+
+@media (max-height:800px) and (min-width:761px){
+  body{font-size:17px}
+  .banner{padding:18px 42px 10px}
+  .body{padding:10px 46px 8px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .stage{aspect-ratio:auto;min-height:80vh}
+  .banner{padding:18px 22px 12px}
+  .banner h2{font-size:1.3em}
+  .body{padding:10px 22px}
+  .slide.title{padding:0 24px}
+  .title-inner h1{font-size:1.7em}
+}
+@media print{
+  html,body{height:auto;background:#fff}
+  nav{display:none}
+  .deck,main{display:block;padding:0}
+  .stage{position:static;aspect-ratio:auto}
+  .slide{position:static!important;opacity:1!important;width:100%;box-shadow:none;border:1px solid #ccc;
+    page-break-after:always;break-after:page;margin-bottom:12px}
+  .slide:last-child{page-break-after:auto}
+  .frag{opacity:1!important;transform:none!important}
+  .qa .hint{display:none}
+  .carousel .example{display:block!important;margin-bottom:10px}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+<main>
+<div class="stage">
+
+<section class="slide title on">
+  <div class="title-inner">
+    <p class="unit">יחידה 6.4 – מחרוזות</p>
+    <h1>כלים לטקסט: <code>פעולות על מחרוזות</code></h1>
+    <p class="sub">upper/lower · find/count/index · startswith/endswith/replace · נקודת ביקורת (מקוצרת היום)</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>למה <code>Rejected</code>?</h2></div>
+  <div class="body">
+    <div class="codebox">answer = input("Answer: ")
+if answer == "yes":
+    print("Accepted")
+else:
+    print("Rejected")</div>
+    <p class="frag" style="text-align:center">המשתמש הקליד <code>Yes</code> (עם אות גדולה) — והתוכנית ענתה <code>Rejected</code>.</p>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">למה? ואיך הייתם מתקנים את זה?</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>תזכורת מיחידה 6.3</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">✂</span><span>חיתוך <code>text[start:end:step]</code> לוקח תווים מ-<code>start</code> עד — בלי — <code>end</code>, בקפיצות של <code>step</code></span></li>
+      <li class="frag"><span class="ico">0</span><span>גבול חסר = עד הקצה; אינדקס שלילי סופר מהסוף</span></li>
+      <li class="frag"><span class="ico">#</span><span>חיתוך תמיד יוצר מחרוזת חדשה — המקור לא משתנה</span></li>
+    </ul>
+    <p class="takeaway"><span class="tag">היום</span>פעולות מוכנות על מחרוזת (<code>text.פעולה()</code>) — בלי לכתוב לולאה או חיתוך בעצמנו.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מטרות השיעור</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">1</span><span>לחזות תוצאה של <code>upper</code>, <code>lower</code>, <code>count</code>, <code>find</code>, <code>index</code>, <code>startswith</code>, <code>endswith</code>, <code>replace</code></span></li>
+      <li class="frag"><span class="ico">2</span><span>להשתמש בפרמטר האופציונלי (מאיפה להתחיל / כמה פעמים) של <code>find</code>, <code>startswith</code> ו-<code>replace</code></span></li>
+      <li class="frag"><span class="ico">3</span><span>לכתוב קוד שמשלב חיתוך (6.3) עם פעולת מחרוזת לבדיקת תקינות קלט</span></li>
+    </ul>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">היום בכיתה: נקודת ביקורת מקוצרת; כתיבת <code>turtle.write()</code> היא הרחבה לבית, לא חובה.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>נקודה (dot) — הפעולה שייכת למחרוזת</h2></div>
+  <div class="body">
+    <div class="codebox">text = "PyThOn"
+print(text.upper())
+print(text.lower())
+print(text)</div>
+    <div class="qa"><p class="q">מה מדפיסות שלוש השורות?</p><p class="frag a">→ <code>PYTHON</code>, <code>python</code>, <code>PyThOn</code></p></div>
+    <p class="takeaway"><span class="tag">העתיקו למחברת</span><code>text.upper()</code> מחזירה מחרוזת חדשה; <code>text</code> עצמו לא משתנה — אלא אם משייכים אותה בחזרה.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>תיקון: <code>Rejected</code></h2></div>
+  <div class="body">
+    <div class="qa"><p class="q">איך מתקנים את הקוד מההתחלה, עם שורה אחת?</p><p class="frag a">→ <code>answer = input("Answer: ").lower()</code> — משווים תמיד לפי אותיות קטנות</p></div>
+  </div>
+  <div class="taskbar"><span>⏱ דקה אחת · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2><code>count</code>, <code>find</code> ו-<code>index</code> על <code>banana</code></h2></div>
+  <div class="body">
+    <div class="carousel">
+      <div class="ex-counter">דוגמה <span id="exn">1</span> / 4</div>
+      <div class="example shown">
+        <div class="codebox">text = "banana"
+print(text.count("a"))</div>
+        <p class="frag out">→ <code>3</code></p>
+        <p class="frag bullet"><code>count</code> סופרת כמה פעמים הקטע מופיע.</p>
+      </div>
+      <div class="example">
+        <div class="codebox">print(text.find("na"))
+print(text.find("a", 2))</div>
+        <p class="frag out">→ <code>2</code> ואז <code>3</code></p>
+        <p class="frag bullet">הפרמטר השני אומר מאיפה להתחיל לחפש.</p>
+      </div>
+      <div class="example">
+        <div class="codebox">print(text.index("na"))</div>
+        <p class="frag out">→ <code>2</code> — אותה תוצאה כמו <code>find</code>, כשיש התאמה</p>
+      </div>
+      <div class="example">
+        <div class="codebox">print(text.find("z"))
+# print(text.index("z"))</div>
+        <p class="frag out">→ <code>-1</code> · <code>index("z")</code> הייתה נופלת בשגיאה (<code>ValueError</code>)</p>
+        <p class="frag bullet"><code>index</code> היא <code>find</code> שמתרסקת כשאין התאמה.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת: <code>mississippi</code></h2></div>
+  <div class="body">
+    <p style="text-align:center"><code>text = "mississippi"</code> — מה נותנים?</p>
+    <div class="qa"><p class="q"><code>text.count("s")</code>, <code>text.count("iss")</code>, <code>text.find("sip")</code>, <code>text.find("z")</code></p><p class="frag a">→ <code>4</code>, <code>2</code>, <code>6</code>, <code>-1</code></p></div>
+  </div>
+  <div class="taskbar"><span>⏱ 2 דקות · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כן/לא ו-<code>replace</code></h2></div>
+  <div class="body">
+    <table>
+      <tr><th>פעולה</th><th>דוגמה</th><th>תוצאה</th></tr>
+      <tr><td><code>startswith</code></td><td><code>"report.pdf".startswith("rep")</code></td><td class="frag"><span class="pill true">True</span></td></tr>
+      <tr><td><code>startswith</code> עם התחלה</td><td><code>"playlist".startswith("list", 4)</code></td><td class="frag"><span class="pill true">True</span></td></tr>
+      <tr><td><code>endswith</code></td><td><code>"report.pdf".endswith(".pdf")</code></td><td class="frag"><span class="pill true">True</span></td></tr>
+      <tr><td><code>isalpha</code></td><td><code>"A12".isalpha()</code></td><td class="frag"><span class="pill false">False</span></td></tr>
+      <tr><td><code>isdigit</code></td><td><code>"12345".isdigit()</code></td><td class="frag"><span class="pill true">True</span></td></tr>
+      <tr><td><code>replace</code> עם מספר פעמים</td><td><code>"a-b-c".replace("-", "*", 1)</code></td><td class="frag"><code>a*b-c</code></td></tr>
+    </table>
+    <p class="frag bullet"><code>startswith</code>/<code>endswith</code>/<code>isalpha</code>/<code>isdigit</code> מחזירות <code>True</code>/<code>False</code> ונכנסות ישר ל-<code>if</code>.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת: קובץ וטלפון</h2></div>
+  <div class="body">
+    <div style="display:flex;flex-direction:column;gap:.1em">
+    <div class="qa"><p class="q">1. האם <code>"REPORT.PY".lower().endswith(".py")</code> הוא <code>True</code> או <code>False</code>?</p><p class="frag a">← <code>True</code></p></div>
+    <div class="qa"><p class="q">2. מה נותן <code>"050-123-4567".replace("-", "*", 1)</code>?</p><p class="frag a">← <code>050*123-4567</code> — רק ההחלפה הראשונה</p></div>
+    </div>
+  </div>
+  <div class="taskbar"><span>⏱ 2 דקות · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>הרחבה לבית (לא חובה): כתיבה על מסך <code>Turtle</code></h2></div>
+  <div class="body">
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">הנושא הזה לא בבחינה (U6-14) ואינו חלק מליבת השיעור היום — מי שיש לו זמן מנסה בבית.</p>
+    <div class="codebox">import turtle
+turtle.write("Hello", align="center", font=("Arial", 24, "normal"))</div>
+    <p class="frag bullet">בניב הבחינה: <code>wn = turtle.Screen()</code>, <code>pen = turtle.Turtle()</code>, <code>pen.write(...)</code>, <code>wn.mainloop()</code> — אותה פעולה על צב בשם.</p>
+  </div>
+  <div class="taskbar warn"><span>⏱ הרחבה · בבית, לא חובה</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>נקודת ביקורת (מקוצרת היום)</h2></div>
+  <div class="body">
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">המפגש המשותף עם 6.3 הותיר מעט זמן — היום רק שתי שאלות מהירות; הטופס המלא במעבדה ובשיעורי הבית.</p>
+    <div class="qa"><p class="q">1. <code>text = "rumor-42"</code> — מה נותן <code>text[:5]</code>?</p><p class="frag a">← <code>rumor</code></p></div>
+    <div class="qa"><p class="q">2. מה נותן <code>text.find("-")</code>?</p><p class="frag a">← <code>5</code></p></div>
+    <p class="takeaway warn"><span class="tag">שימו לב</span>זו גרסה מקוצרת בלבד — לא תחליף לנקודת הביקורת המלאה שבמעבדה.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>בדיקת הבנה</h2></div>
+  <div class="body">
+    <div style="display:flex;flex-direction:column;gap:.02em">
+    <div class="qa"><p class="q">1. מה מחזירה <code>find</code> כשאין התאמה? ומה עושה <code>index</code>?</p><p class="frag a">← <code>-1</code>; <code>index</code> נופלת בשגיאה</p></div>
+    <div class="qa"><p class="q">2. מה ההבדל בין <code>isalpha</code> לבין <code>isdigit</code>?</p><p class="frag a">← אותיות בלבד / ספרות בלבד</p></div>
+    <div class="qa"><p class="q">3. האם <code>replace</code> משנה את המחרוזת המקורית?</p><p class="frag a">← לא — היא מחזירה מחרוזת חדשה</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>סיכום 6.4</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">#</span><span>פעולת מחרוזת עונה על שאלה (<code>count</code>, <code>find</code>, <code>startswith</code>) או מחזירה עותק משונה (<code>upper</code>, <code>replace</code>) — המקור לא משתנה</span></li>
+      <li class="frag"><span class="ico">2</span><span>לפעולות יש פרמטר אופציונלי: מאיפה להתחיל, או כמה פעמים להחליף</span></li>
+      <li class="frag"><span class="ico">!</span><span>היום: נקודת ביקורת מקוצרת ו-<code>Turtle write</code> כהרחבה לבית בלבד — ראו מעבדה ושיעורי בית לתוכן המלא</span></li>
+    </ul>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">בשיעור 7.1: 10 דקות חזרה על חבילת התרגול לבית, ואז יחידה 7.</p>
+  </div>
+</section>
+
+</div>
+</main>
+<nav><button id="prev" type="button">הקודם</button><span id="pos"></span><span id="hint">רווח / ← להמשך</span><button id="next" type="button">הבא</button></nav>
+</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=document.getElementById('pos');
+
+  function frags(el){ return [].slice.call(el.querySelectorAll('.frag')); }
+
+  function examples(slide){
+    var c = slide.querySelector('.carousel');
+    return c ? [].slice.call(c.querySelectorAll('.example')) : null;
+  }
+
+  function updateExCounter(slide, idx){
+    var n = slide.querySelector('#exn');
+    if(n) n.textContent = idx+1;
+  }
+
+  function setFragState(el, shown){
+    el.classList.toggle('shown', shown);
+    var qa = el.closest ? el.closest('.qa') : null;
+    if(qa) qa.classList.toggle('revealed', shown);
+  }
+
+  function enter(n, revealAll){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach(function(e,k){ e.classList.toggle('on', k===i); });
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = revealAll ? exs.length-1 : 0;
+      exs.forEach(function(ex,k){ ex.classList.toggle('shown', k===exIndex); });
+      var efs = frags(exs[exIndex]);
+      var estep = revealAll ? efs.length : 0;
+      efs.forEach(function(f,k){ setFragState(f, k<estep); });
+      slides[i].dataset.exIndex = exIndex;
+      slides[i].dataset.exStep = estep;
+      updateExCounter(slides[i], exIndex);
+    } else {
+      var fs = frags(slides[i]);
+      var step = revealAll ? fs.length : 0;
+      slides[i].dataset.step = step;
+      fs.forEach(function(f,k){ setFragState(f, k<step); });
+    }
+    pos.textContent=(i+1)+' / '+slides.length;
+    try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
+  }
+
+  function advance(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      var efs = frags(exs[exIndex]);
+      if(exStep < efs.length){
+        setFragState(efs[exStep], true);
+        slides[i].dataset.exStep = exStep+1;
+      } else if(exIndex < exs.length-1){
+        exs[exIndex].classList.remove('shown');
+        exIndex++;
+        exs[exIndex].classList.add('shown');
+        frags(exs[exIndex]).forEach(function(f){ setFragState(f, false); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = 0;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i+1, false);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step < fs.length){
+      setFragState(fs[step], true);
+      slides[i].dataset.step = step+1;
+    } else {
+      enter(i+1, false);
+    }
+  }
+
+  function back(){
+    var exs = examples(slides[i]);
+    if(exs){
+      var exIndex = parseInt(slides[i].dataset.exIndex||'0',10);
+      var exStep = parseInt(slides[i].dataset.exStep||'0',10);
+      if(exStep > 0){
+        var efs = frags(exs[exIndex]);
+        setFragState(efs[exStep-1], false);
+        slides[i].dataset.exStep = exStep-1;
+      } else if(exIndex > 0){
+        exs[exIndex].classList.remove('shown');
+        exIndex--;
+        exs[exIndex].classList.add('shown');
+        var efs2 = frags(exs[exIndex]);
+        efs2.forEach(function(f){ setFragState(f, true); });
+        slides[i].dataset.exIndex = exIndex;
+        slides[i].dataset.exStep = efs2.length;
+        updateExCounter(slides[i], exIndex);
+      } else {
+        enter(i-1, true);
+      }
+      return;
+    }
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step > 0){
+      setFragState(fs[step-1], false);
+      slides[i].dataset.step = step-1;
+    } else {
+      enter(i-1, true);
+    }
+  }
+
+  document.getElementById('next').onclick = advance;
+  document.getElementById('prev').onclick = back;
+  document.addEventListener('keydown', function(e){
+    var k=e.key;
+    if(k==='ArrowLeft'||k===' '||k==='PageDown'){ e.preventDefault(); advance(); }
+    else if(k==='ArrowRight'||k==='PageUp'){ e.preventDefault(); back(); }
+  });
+
+  var h=parseInt((location.hash||'').slice(1),10);
+  enter(h>0?h-1:0, false);
+})();
+</script>
+</body>
+</html>

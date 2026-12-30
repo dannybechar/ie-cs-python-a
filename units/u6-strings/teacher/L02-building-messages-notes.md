@@ -3,6 +3,8 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: Building Messages — `+`, `*`, `in` and a Loop over Characters
 
+> **Taught on Sun 11 Apr 2027 (post-exam schedule, confirmed 2026-12-30), standalone meeting, full 90 minutes. The following two Sundays (18, 25 Apr) are Passover break — the next meeting (6.3+6.4) isn't until 2 May.**
+
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
 **Structure:** Lab + Lab (31 min guided practice, then 59 min lab)  

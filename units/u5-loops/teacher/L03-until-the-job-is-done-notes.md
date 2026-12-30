@@ -3,6 +3,8 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: Until the Job Is Done — the `while` Loop
 
+> **Taught on Sun 21 Mar 2027 (post-exam schedule, confirmed 2026-12-30), standalone meeting, full 90 minutes.**
+
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
 **Structure:** 45 min Knowledge + Guided Practice, then 45 min Lab  

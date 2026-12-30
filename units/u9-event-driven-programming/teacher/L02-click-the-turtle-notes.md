@@ -3,6 +3,8 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: Click the Turtle — `onclick`, x and y, State between Clicks
 
+**Taught on Sun 30 May 2027 (post-exam schedule, decided 2026-12-30), sharing its meeting with a trimmed 9.1 intro first. 9.2 is the first concrete, hands-on example of the event/listener/response idea and should get most of the 90 minutes. See `course-map.md`'s post-exam mapping table.**
+
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
 **Structure:** 45 min Knowledge + Guided Practice, then 45 min Lab  

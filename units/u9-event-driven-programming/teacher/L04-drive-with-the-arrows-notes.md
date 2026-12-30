@@ -3,6 +3,8 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: Drive with the Arrows — Keyboard Events
 
+> **Taught on Sun 6 Jun 2027 (post-exam schedule, decided 2026-12-30), merged with 9.3 in the same meeting (screen clicks first, then arrow keys here) — both treated as applications of 9.2's pattern. Flagged merge-risk; see 9.3's notes and `course-map.md`'s post-exam mapping table.**
+
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
 **Structure:** 45 min Knowledge + Guided Practice, then 45 min Lab  

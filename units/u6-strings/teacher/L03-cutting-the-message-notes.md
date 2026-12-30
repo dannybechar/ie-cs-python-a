@@ -3,6 +3,8 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: Cutting the Message — Slicing
 
+**Taught on Sun 2 May 2027 (post-exam schedule, decided 2026-12-30), alongside 6.4 in the same meeting. 6.3 keeps its full 45 theory / 45 lab; 6.4 immediately after is trimmed (see its own notes) so both fit one 90-minute meeting. See `course-map.md`'s post-exam mapping table for the rationale.**
+
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
 **Structure:** 45 min Knowledge + Guided Practice, then 45 min Lab  

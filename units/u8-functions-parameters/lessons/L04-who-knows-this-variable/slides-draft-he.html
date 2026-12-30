@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>יחידה 8.4 – מי מכיר את המשתנה? טווח הכרה, global ונקודת ביקורת</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --card:#ffffff; --bg:#f9fafb;
+  --accent:#2563eb; --accent-soft:#eff6ff;
+  --true-bg:#ecfdf5; --true-fg:#047857; --true-line:#a7f3d0;
+  --false-bg:#fef2f2; --false-fg:#b91c1c; --false-line:#fecaca;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:20px/1.55 "Segoe UI","Heebo",Arial,sans-serif}
+.deck{display:flex;flex-direction:column;height:100%}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px}
+.stage{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9}
+.slide{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 1px 3px rgba(17,24,39,.06);overflow:hidden;display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transition:opacity .3s ease}
+.slide.on{opacity:1;pointer-events:auto}
+
+.banner{flex:0 0 auto;padding:26px 42px 14px;border-bottom:3px solid var(--accent)}
+.banner h2{margin:0;font-size:1.7em;font-weight:800;color:var(--ink);text-align:start}
+
+.body{flex:1;min-height:0;padding:14px 46px 10px;overflow:auto;display:flex;flex-direction:column;gap:.5em}
+.body p{margin:.35em 0}
+.body ul{margin:.3em 0;padding-inline-start:1.3em}
+.body li{margin:.35em 0}
+
+.slide.title{justify-content:center;align-items:flex-start;text-align:start;padding:0 56px}
+.title-inner{max-width:88%}
+.title-inner .unit{font-size:1.05em;font-weight:700;color:var(--accent);margin:0 0 .3em}
+.title-inner h1{font-size:2.5em;margin:0 0 .25em;font-weight:900;line-height:1.1;color:var(--ink)}
+.title-inner .sub{font-size:1.1em;font-weight:600;color:var(--muted)}
+
+table{border-collapse:collapse;width:100%;margin:.3em 0}
+table.compact th,table.compact td{padding:3px 12px}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:center;unicode-bidi:plaintext}
+th{background:#f3f4f6;color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent)}
+tr:nth-child(even) td{background:#fafafa}
+code{direction:ltr;unicode-bidi:isolate;background:#f3f4f6;border-radius:4px;padding:1px 6px;
+  font-family:Consolas,"Courier New",monospace;display:inline-block}
+.codebox{direction:ltr;text-align:left;unicode-bidi:isolate;border:1px solid var(--line);
+  border-radius:10px;padding:14px 20px;background:#f9fafb;font-family:Consolas,"Courier New",monospace;
+  font-size:.95em;margin:.3em 0;white-space:pre}
+
+.pill{display:inline-block;border-radius:999px;padding:1px 13px;font-weight:700;font-size:.9em;border:1px solid transparent}
+.pill.true{background:var(--true-bg);color:var(--true-fg);border-color:var(--true-line)}
+.pill.false{background:var(--false-bg);color:var(--false-fg);border-color:var(--false-line)}
+
+.goal-list{list-style:none;padding:0;margin:.4em 0;display:flex;flex-direction:column;gap:.5em}
+.goal-list li{display:flex;align-items:center;gap:12px}
+.goal-list .ico{flex:0 0 auto;width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1em}
+
+.taskbar{flex:0 0 auto;padding:10px 42px;color:var(--accent);font-weight:700;font-size:.85em;
+  background:var(--accent-soft);border-top:1px solid var(--line);display:flex;gap:1.5em;align-items:center;justify-content:flex-end}
+
+.cards{display:flex;gap:14px;flex:1}
+.card{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:.3em}
+.card h3{margin:0;font-size:1.02em;color:var(--ink)}
+.card .time{align-self:flex-start;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 10px;font-size:.75em;font-weight:700}
+
+.takeaway{border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:10px 16px;margin:.3em 0}
+.takeaway .tag{display:inline-block;font-size:.75em;font-weight:800;color:var(--accent);background:#fff;
+  border:1px solid var(--accent);border-radius:999px;padding:1px 10px;margin-inline-end:8px;vertical-align:middle}
+
+.qa{margin:.3em 0}
+.qa .hint{color:var(--muted);font-size:.8em;font-style:italic}
+.qa.revealed .hint{display:none}
+
+.stepper .step{display:none}
+.stepper .step.shown{display:block}
+.step-label{font-size:.78em;color:var(--muted);font-weight:700;margin:0 0 .15em;text-align:center}
+.step-counter{text-align:center;font-size:.78em;color:var(--muted);font-weight:700;margin:.2em 0;direction:ltr;unicode-bidi:isolate}
+.stepper .controls{display:flex;gap:10px;justify-content:center;margin:.2em 0}
+.stepper .controls button{font:inherit;font-size:.82em;padding:4px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+.stepper .controls button:disabled{opacity:.35;cursor:default}
+
+.frag{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+.frag.shown{opacity:1;transform:none}
+
+nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit;padding:8px 20px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#pos{min-width:5.5em;text-align:center;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-weight:600}
+#hint{font-size:.8em;color:var(--muted)}
+
+@media (max-height:800px) and (min-width:761px){
+  body{font-size:17px}
+  .banner{padding:18px 42px 10px}
+  .body{padding:10px 46px 8px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .stage{aspect-ratio:auto;min-height:80vh}
+  .banner{padding:18px 22px 12px}
+  .banner h2{font-size:1.4em}
+  .body{padding:10px 22px}
+  .slide.title{padding:0 24px}
+  .title-inner h1{font-size:2em}
+  .cards{flex-direction:column}
+}
+@media print{
+  html,body{height:auto;background:#fff}
+  nav{display:none}
+  .deck,main{display:block;padding:0}
+  .stage{position:static;aspect-ratio:auto}
+  .slide{position:static!important;opacity:1!important;width:100%;box-shadow:none;border:1px solid #ccc;
+    page-break-after:always;break-after:page;margin-bottom:12px}
+  .slide:last-child{page-break-after:auto}
+  .frag{opacity:1!important;transform:none!important}
+  .qa .hint{display:none}
+  .stepper .controls{display:none}
+  .stepper .step{display:block!important;margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+<main>
+<div class="stage">
+
+<section class="slide title on">
+  <div class="title-inner">
+    <p class="unit">יחידה 8.4 – פונקציות עם פרמטרים</p>
+    <h1>מי מכיר את המשתנה?</h1>
+    <p class="sub">טווח הכרה · <code>local</code> מול <code>global</code> · נקודת ביקורת היחידה</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>משתנה שנעלם?</h2></div>
+  <div class="body">
+    <div class="codebox">def make_number():
+    x = 10
+    print(x)
+
+
+make_number()
+print(x)</div>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">חזו: מה קורה בשורה האחרונה?</p>
+    <p class="frag out" style="text-align:center;font-size:1.05em;direction:ltr;unicode-bidi:isolate">→ <code>NameError: name 'x' is not defined</code></p>
+    <p class="frag" style="text-align:center">זו לא טעות הקלדה. זו שאלה על <strong>איפה</strong> משתנה קיים — ובה עוסק השיעור היום.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>תזכורת מיחידה 8.3</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">1</span><span>פרמטר הוא משתנה בהגדרה; ארגומנט הוא הערך שהזימון שולח אליו</span></li>
+      <li class="frag"><span class="ico">2</span><span>הארגומנט הראשון הולך לפרמטר הראשון — הסדר קובע</span></li>
+      <li class="frag"><span class="ico">3</span><span><code>return</code> מחזירה ערך אחד למי שזימן; <code>print</code> רק מציגה על המסך</span></li>
+    </ul>
+    <p class="takeaway"><span class="tag">היום</span>משתנה שנוצר בתוך פונקציה קיים רק בה. כדי לשנות משתנה חיצוני בתוך פונקציה, מצהירים עליו <code>global</code>.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>מטרות השיעור</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">1</span><span>להבחין בין משתנה מקומי למשתנה <code>global</code>, ולהסביר איפה כל אחד מוכר</span></li>
+      <li class="frag"><span class="ico">2</span><span>לזהות מתי צריך <code>global</code> (לשינוי) ומתי לא (לקריאה)</span></li>
+      <li class="frag"><span class="ico">3</span><span>לכתוב פונקציה עם פרמטר <strong>וגם</strong> <code>global</code> יחד — נקודת הביקורת של היחידה</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>למה זה קרס?</h2></div>
+  <div class="body">
+    <div class="codebox">def make_number():
+    x = 10
+    print(x)
+
+
+make_number()
+print(x)</div>
+    <p class="frag bullet" style="text-align:center">המשתנה <code>x</code> נוצר <strong>בתוך</strong> <code>make_number</code> — הוא משתנה <strong>מקומי</strong>. כשהפונקציה מסיימת לרוץ, <code>x</code> נעלם, ומחוץ לפונקציה הוא לא קיים בכלל.</p>
+    <p class="takeaway"><span class="tag">העתיקו למחברת</span>משתנה מקומי מוכר רק בתוך הפונקציה שבה נוצר.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת: אותו שם, בפנים ובחוץ</h2></div>
+  <div class="body">
+    <div class="codebox">value = 100
+
+
+def demo():
+    value = 20
+    print("Inside:", value)
+
+
+demo()
+print("Outside:", value)</div>
+    <div class="qa"><p class="q">חזו: מה יודפס, בשתי השורות?</p><p class="frag a">→ <code>Inside: 20</code> ואז <code>Outside: 100</code></p></div>
+    <p class="frag bullet">ההשמה בתוך <code>demo</code> יוצרת משתנה <code>value</code> מקומי <strong>חדש</strong> — היא לא נוגעת במשתנה החיצוני.</p>
+  </div>
+  <div class="taskbar"><span>⏱ 2 דקות · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>לקרוא זה חופשי, לשנות — צריך <code>global</code></h2></div>
+  <div class="body">
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">דוגמה: <code>school = "Galil"</code> מחוץ לפונקציות — פונקציה יכולה <strong>לקרוא</strong> אותו בלי שום הצהרה.</p>
+    <table>
+      <tr><th></th><th>משתנה מקומי</th><th>משתנה <code>global</code></th></tr>
+      <tr><td>איפה נוצר</td><td>בתוך פונקציה</td><td>מחוץ לכל הפונקציות</td></tr>
+      <tr class="frag"><td>איפה מוכר</td><td>רק בפונקציה שלו</td><td>בכל התוכנית</td></tr>
+      <tr class="frag"><td>שינוי בתוך פונקציה</td><td>השמה רגילה</td><td>צריך קודם <code>global</code></td></tr>
+    </table>
+    <p class="frag bullet" style="text-align:center">קריאה — תמיד מותרת. <strong>שינוי</strong> של משתנה חיצוני — רק אחרי <code>global שם_המשתנה</code>.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2><code>global score</code> בפעולה</h2></div>
+  <div class="body">
+    <div class="codebox">score = 0
+
+
+def add_point():
+    global score
+    score = score + 1
+
+
+add_point()
+add_point()
+print(score)</div>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">חזו, ואז בדקו:</p>
+    <p class="frag" style="text-align:center;font-size:1.2em"><span class="pill true">2</span></p>
+    <p class="frag bullet" style="text-align:center"><code>score += 1</code> זה קיצור בדיוק ל-<code>score = score + 1</code> — מופיע גם בחומרי הבחינה, אך אצלנו כותבים את הצורה הארוכה.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת: חידת ה-score</h2></div>
+  <div class="body">
+    <div class="codebox">score = 10
+
+
+def points():
+    global score
+    score = score + 1
+    print("#1#", score)
+
+
+print("#2#", score)
+points()</div>
+    <div class="qa"><p class="q">באיזה סדר יודפס — קודם <code>#1#</code> או קודם <code>#2#</code>? ומה הערך בכל אחד?</p><p class="frag a">→ קודם <code>#2# 10</code> (השורה הזאת רצה לפני הזימון ל-<code>points</code>), ואז <code>#1# 11</code></p></div>
+    <div class="qa"><p class="q">ומה אם נמחק את השורה <code>global score</code>?</p><p class="frag a">→ שגיאת <code>UnboundLocalError</code> — הפונקציה לא יודעת ש-<code>score</code> הוא משתנה חיצוני שמותר לשנות</p></div>
+  </div>
+  <div class="taskbar"><span>⏱ 2 דקות · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>ספירלה שגדלה (Turtle + <code>global</code>)</h2></div>
+  <div class="body">
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em"><code>steps = 40</code> מחוץ לפונקציות. <code>grow_step()</code> מצהירה <code>global steps</code>, מתקדמת <code>steps</code>, פונה 90, ומוסיפה 15 ל-<code>steps</code>.</p>
+    <div class="stepper">
+      <p class="step-label">ערך <code>steps</code> בתחילת כל זימון</p>
+      <div class="step shown"><div class="codebox" style="text-align:center;font-size:1.3em">steps = 40</div></div>
+      <div class="step"><div class="codebox" style="text-align:center;font-size:1.3em">steps = 55</div></div>
+      <div class="step"><div class="codebox" style="text-align:center;font-size:1.3em">steps = 70</div></div>
+      <div class="step"><p style="text-align:center">וכן הלאה, עוד שלושה זימונים — שישה בסך הכול, כל צלע ארוכה ב-15 מהקודמת.</p></div>
+      <div class="step-counter">1 / 4</div>
+      <div class="controls"><button type="button" class="step-prev">צעד קודם</button><button type="button" class="step-reset">איפוס</button><button type="button" class="step-next">צעד הבא</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>גשר: <code>sum_numbers</code>, מודפס ומוחזר</h2></div>
+  <div class="body">
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">אותו צובר מיחידה 5, עכשיו בתוך פונקציה עם שני פרמטרים — פעמיים, אותה תוצאה:</p>
+    <div class="cards">
+      <div class="card">
+        <h3 style="text-align:center">גרסת <code>print</code></h3>
+        <div class="codebox" style="font-size:.85em">def sum_numbers(num1, num2):
+    total = 0
+    for i in range(num1, num2 + 1):
+        total = total + i
+    print(total)
+
+
+sum_numbers(1, 5)</div>
+        <p class="frag bullet" style="text-align:center">→ <code>15</code></p>
+      </div>
+      <div class="card">
+        <h3 style="text-align:center">גרסת <code>return</code></h3>
+        <div class="codebox" style="font-size:.85em">def sum_numbers(num1, num2):
+    total = 0
+    for i in range(num1, num2 + 1):
+        total = total + i
+    return total
+
+
+print(sum_numbers(1, 5))</div>
+        <p class="frag bullet" style="text-align:center">→ <code>15</code></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>נקודת ביקורת היחידה</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">מ</span><span><strong>מעשי:</strong> פונקציה עם פרמטר שמציירת, ומונה <code>global</code> שסופר כמה פעמים</span></li>
+      <li class="frag"><span class="ico">ת</span><span><strong>תאורטי:</strong> עקיבה אחרי קוד עם <code>global</code>, פרמטר מול ארגומנט, ועקיבה עם <code>return</code></span></li>
+      <li class="frag"><span class="ico">⭑</span><span>כאן נפגשים פרמטר (8.3) ו-<code>global</code> (8.4) — <strong>באותה פונקציה</strong></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת: עוקבים אחרי <code>tick</code></h2></div>
+  <div class="body">
+    <div class="codebox">count = 0
+
+
+def tick(step):
+    global count
+    count = count + step
+
+
+tick(2)
+tick(5)
+print(count)</div>
+    <div class="qa"><p class="q">מה יודפס?</p><p class="frag a">→ <code>7</code></p></div>
+    <div class="qa"><p class="q">מהו הפרמטר, ומהם הארגומנטים?</p><p class="frag a">→ הפרמטר: <code>step</code>. הארגומנטים: 2 ו-5</p></div>
+  </div>
+  <div class="taskbar"><span>⏱ 2 דקות · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>כתבו במחברת: בלי <code>global</code>, ובסדר הפוך</h2></div>
+  <div class="body">
+    <div class="qa"><p class="q">באותו קוד — מה קורה אם מוחקים את השורה <code>global count</code>?</p><p class="frag a">→ <code>UnboundLocalError</code> — <code>count</code> הופך למשתנה מקומי</p></div>
+    <div class="codebox">def sub(a, b):
+    return a - b</div>
+    <div class="qa"><p class="q">מה ידפיסו <code>print(sub(10, 4))</code> ו-<code>print(sub(4, 10))</code>? למה הסדר חשוב?</p><p class="frag a">→ <code>6</code> ואז <code>-6</code> — הארגומנט הראשון הולך ל-<code>a</code>, השני ל-<code>b</code>, ו-<code>return</code> מחזירה את התוצאה לשורת הזימון</p></div>
+  </div>
+  <div class="taskbar"><span>⏱ 2 דקות · כתבו במחברת</span></div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>סיכום</h2></div>
+  <div class="body">
+    <ul class="goal-list">
+      <li class="frag"><span class="ico">#</span><span>משתנה שנוצר בתוך פונקציה קיים רק בה</span></li>
+      <li class="frag"><span class="ico">→</span><span>לקרוא משתנה חיצוני אפשר בלי <code>global</code>; <strong>לשנות</strong> אותו — רק עם <code>global</code></span></li>
+      <li class="frag"><span class="ico">⭑</span><span>פרמטרים לערכים שהפונקציה צריכה; <code>global</code> למצב משותף, כמו מונה</span></li>
+    </ul>
+    <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">עכשיו: נקודת הביקורת של יחידה 8 — מעשי ותאורטי.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="banner"><h2>בדיקת יציאה: כתבו במחברת</h2></div>
+  <div class="body">
+    <div style="display:flex;flex-direction:column;gap:.02em">
+    <div class="qa"><p class="q">1. איפה מוכר משתנה מקומי?</p><p class="frag a">← רק בתוך הפונקציה שלו</p></div>
+    <div class="qa"><p class="q">2. מתי צריך <code>global</code>?</p><p class="frag a">← כדי לשנות משתנה חיצוני בתוך פונקציה</p></div>
+    <div class="qa"><p class="q">3. המשתנה <code>calls = 0</code>, ופונקציה מוסיפה לו 1 עם <code>global calls</code>. מזמנים אותה 3 פעמים — מה יודפס?</p><p class="frag a">← <code>3</code></p></div>
+    </div>
+    <p class="takeaway" style="margin-top:.6em"><span class="tag">לזכור</span>משתנה שנוצר בתוך פונקציה קיים רק בה. כדי לשנות משתנה חיצוני בתוך פונקציה, מצהירים עליו <code>global</code>.</p>
+  </div>
+  <div class="taskbar"><span>⏱ 3 דקות · כתבו במחברת</span></div>
+</section>
+
+</div>
+</main>
+<nav><button id="prev" type="button">הקודם</button><span id="pos"></span><span id="hint">רווח / ← להמשך</span><button id="next" type="button">הבא</button></nav>
+</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=document.getElementById('pos');
+
+  function frags(el){ return [].slice.call(el.querySelectorAll('.frag')); }
+
+  function setFragState(el, shown){
+    el.classList.toggle('shown', shown);
+    var qa = el.closest ? el.closest('.qa') : null;
+    if(qa) qa.classList.toggle('revealed', shown);
+  }
+
+  function enter(n, revealAll){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach(function(e,k){ e.classList.toggle('on', k===i); });
+    var fs = frags(slides[i]);
+    var step = revealAll ? fs.length : 0;
+    slides[i].dataset.step = step;
+    fs.forEach(function(f,k){ setFragState(f, k<step); });
+    pos.textContent=(i+1)+' / '+slides.length;
+    try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
+  }
+
+  function advance(){
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step < fs.length){
+      setFragState(fs[step], true);
+      slides[i].dataset.step = step+1;
+    } else {
+      enter(i+1, false);
+    }
+  }
+
+  function back(){
+    var fs = frags(slides[i]);
+    var step = parseInt(slides[i].dataset.step||'0',10);
+    if(step > 0){
+      setFragState(fs[step-1], false);
+      slides[i].dataset.step = step-1;
+    } else {
+      enter(i-1, true);
+    }
+  }
+
+  document.getElementById('next').onclick = advance;
+  document.getElementById('prev').onclick = back;
+  document.addEventListener('keydown', function(e){
+    if(e.target && e.target.closest && e.target.closest('.stepper')) return;
+    var k=e.key;
+    if(k==='ArrowLeft'||k===' '||k==='PageDown'){ e.preventDefault(); advance(); }
+    else if(k==='ArrowRight'||k==='PageUp'){ e.preventDefault(); back(); }
+  });
+
+  var h=parseInt((location.hash||'').slice(1),10);
+  enter(h>0?h-1:0, false);
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.stepper').forEach(function(st){
+    var steps = [].slice.call(st.querySelectorAll('.step'));
+    var idx = 0;
+    var counter = st.querySelector('.step-counter');
+    var prevBtn = st.querySelector('.step-prev');
+    var nextBtn = st.querySelector('.step-next');
+    var resetBtn = st.querySelector('.step-reset');
+    function render(){
+      steps.forEach(function(s,k){ s.classList.toggle('shown', k===idx); });
+      if(counter) counter.textContent = (idx+1)+' / '+steps.length;
+      if(prevBtn) prevBtn.disabled = idx===0;
+      if(nextBtn) nextBtn.disabled = idx===steps.length-1;
+    }
+    if(prevBtn) prevBtn.addEventListener('click', function(){ if(idx>0){ idx--; render(); } });
+    if(nextBtn) nextBtn.addEventListener('click', function(){ if(idx<steps.length-1){ idx++; render(); } });
+    if(resetBtn) resetBtn.addEventListener('click', function(){ idx=0; render(); });
+    render();
+  });
+})();
+</script>
+</body>
+</html>

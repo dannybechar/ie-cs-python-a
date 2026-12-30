@@ -3,6 +3,8 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: Text Tools — String Operations, Turtle `write` and the Unit Checkpoint
 
+**Taught on Sun 2 May 2027 (post-exam schedule, decided 2026-12-30), sharing its meeting with 6.3 (slicing), which goes first and keeps its full 90 minutes of priority over 6.4's slot. 6.4 is trimmed to fit the remainder: the Unit 6 checkpoint is shortened, and the Turtle `write` task becomes optional/take-home rather than in-class. This is a flagged merge-risk (same shape as the 4.1/4.2 squeeze, which failed once) — if it doesn't fit, cut the Turtle `write` section entirely before cutting the checkpoint. See `course-map.md`'s post-exam mapping table.**
+
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
 **Structure:** Lab + Lab (30 min guided practice, then 60 min lab with the unit checkpoint)  

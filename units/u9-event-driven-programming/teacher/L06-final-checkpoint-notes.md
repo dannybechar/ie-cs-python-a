@@ -3,6 +3,8 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: Final Checkpoint — Keys, a Click and a Timer
 
+> **Taught on Sun 20 Jun 2027 (post-exam schedule, confirmed 2026-12-30) — also the last calendar Sunday before the middle-school summer break begins 21 Jun. Standalone meeting, full 90 minutes, but confirm this isn't a shortened last-day/ceremony schedule before relying on the full block.**
+
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
 **Structure:** Lab + Lab (20 min guided practice, then 70 min project lab with the unit checkpoint)  

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תרגול R1 – תנאי בחינה</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--fg:#1d2433;--muted:#5a6478;--accent:#1f5fbf;--line:#9aa5bd;--code:#eef1f8}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:18px/1.45 "Segoe UI",Arial,sans-serif;max-width:900px;margin:0 auto;padding:18px}
+h1{font-size:1.4em;text-align:center;margin:.2em 0}
+.meta{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:16px;font-size:.95em}
+.meta span{border-bottom:1px solid var(--muted);padding:0 4px 2px}
+.q{border:2px solid var(--line);border-radius:10px;margin:0 0 18px;padding:10px 16px;break-inside:avoid}
+.q h2{font-size:1.05em;color:var(--accent);margin:0 0 6px;display:flex;justify-content:space-between}
+table{border-collapse:collapse;margin:.4em 0;width:100%}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+th{background:var(--code)}
+pre{direction:ltr;text-align:left;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:.3em 0;font:.95em/1.35 Consolas,"Courier New",monospace}
+code{direction:ltr;unicode-bidi:isolate;background:var(--code);border-radius:4px;padding:0 4px;font-family:Consolas,"Courier New",monospace}
+.blank{border:1px dashed var(--muted);border-radius:6px;min-height:28px;margin:4px 0}
+.inline{border-bottom:1px solid var(--muted);display:inline-block;min-width:3em}
+@media print{body{font-size:13pt}.q{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<h1>תרגול R1 – בתנאי בחינה (חצי מבחן)</h1>
+<div class="meta"><span>שם: ________________</span><span>כיתה: ______</span><span>45 דקות · בלי מחשב · 45 נקודות</span></div>
+
+<div class="q">
+<h2><span>שאלה 1 — טיפוסים</span><span>4 נק׳</span></h2>
+<p>כתבו את הטיפוס של כל ערך: <code>int</code> · <code>float</code> · <code>str</code> · <code>bool</code>.</p>
+<table><tr><th><code>9</code></th><th><code>"9"</code></th><th><code>2.5</code></th><th><code>True</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 2 — סדר פעולות</span><span>4 נק׳</span></h2>
+<p>כתבו מה התוכנית מדפיסה בכל שורה:</p>
+<table>
+<tr><td style="text-align:start"><code>print(15 - 2 * 5 + 12 // 4)</code></td><td class="blank"></td></tr>
+<tr><td style="text-align:start"><code>print(29 % 6 * 3 - 2)</code></td><td class="blank"></td></tr>
+</table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 3 — אריזה</span><span>5 נק׳</span></h2>
+<p>יש 32 ממתקים, ואורזים 5 ממתקים בכל שקית. מחיר שקית הוא 10 ש״ח, ובנוסף על כל שקית יש 3 ש״ח דמי אריזה.</p>
+<p><b>א.</b> כתבו שורה שמחשבת את <code>bags</code>, מספר השקיות המלאות, וכתבו את ערכו: <span class="inline">&nbsp;</span></p>
+<p><b>ב.</b> כתבו שורה שמחשבת את <code>left</code>, מספר הממתקים שנשארו מחוץ לשקית, וכתבו את ערכו: <span class="inline">&nbsp;</span></p>
+<p><b>ג.</b> כתבו ביטוי <b>אחד</b> לעלות הכוללת (מחיר + דמי אריזה, על כל שקית), וכתבו את ערכו: <span class="inline">&nbsp;</span></p>
+</div>
+
+<div class="q">
+<h2><span>שאלה 4 — השוואות</span><span>4 נק׳</span></h2>
+<p>נתון <code>x = 12</code>. כתבו <code>True</code> או <code>False</code> לכל ביטוי:</p>
+<table><tr><th><code>x &gt; 10</code></th><th><code>x &lt; 10</code></th><th><code>x == 12</code></th><th><code>x != 5</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 5 — and / or / not</span><span>4 נק׳</span></h2>
+<p>נתון <code>a = True</code>, <code>b = True</code>. כתבו <code>True</code> או <code>False</code> לכל ביטוי:</p>
+<table><tr><th><code>a and b</code></th><th><code>a or b</code></th><th><code>not a</code></th><th><code>not (a and b)</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 6 — תנאי מתגלגל</span><span>5 נק׳</span></h2>
+<pre>if temperature >= 80:
+    print("Hot")
+elif temperature >= 50:
+    print("Warm")
+else:
+    print("Cold")</pre>
+<p>מה מודפס עבור כל ערך של <code>temperature</code>?</p>
+<table><tr><th><code>95</code></th><th><code>55</code></th><th><code>30</code></th><th><code>80</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 7 — range עם צעד</span><span>5 נק׳</span></h2>
+<p>כתבו את הרשימה המלאה של הערכים שמודפסים על ידי כל שורה:</p>
+<table>
+<tr><td style="text-align:start"><code>for n in range(2, 17, 3): print(n)</code></td><td class="blank"></td></tr>
+<tr><td style="text-align:start"><code>for n in range(20, 0, -5): print(n)</code></td><td class="blank"></td></tr>
+</table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 8 — מונה, צובר, מינימום, מקסימום</span><span>6 נק׳</span></h2>
+<p>ששת ערכי הקלט לפי הסדר: 9, -3, 14, 22, -7, 5.</p>
+<table><tr><th>כמות ערכים חיוביים</th><th>סכום הערכים החיוביים</th><th>מינימום (מכל הערכים)</th><th>מקסימום (מכל הערכים)</th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 9 — כתיבת קוד: פונקציה</span><span>8 נק׳</span></h2>
+<p>כתבו פונקציה בשם <code>average_check()</code>, עם הערה מעליה, שקולטת 3 מספרים (אחד בכל פעם) ומדפיסה: את הממוצע שלהם, ואת כמות המספרים הגדולים מ-10. זמנו אותה פעם אחת.</p>
+<p>בדקו עם 5, 15, 20 — התשובה: ממוצע 13.33, 2 מספרים גדולים מ-10.</p>
+<div class="blank" style="min-height:100px"></div>
+</div>
+
+</body>
+</html>

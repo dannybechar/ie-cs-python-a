@@ -43,6 +43,9 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 | [`teacher/t1-test-key-he.md`](teacher/t1-test-key-he.md) | Answer key and scoring for the T1 test, added 2026-12-30 |
 | [`teacher/p10-mixed-lab-notes.md`](teacher/p10-mixed-lab-notes.md) | P10's 30-min ungraded review lab (Unit 7 + functions), added 2026-12-30 |
 | [`teacher/t2-test-key-he.md`](teacher/t2-test-key-he.md) | Answer key and scoring for the T2 test, added 2026-12-30 |
+| [`teacher/p11-t2-feedback-gap-closing-notes.md`](teacher/p11-t2-feedback-gap-closing-notes.md) | P11's structure, added 2026-12-30 — **stub**, fill in after T2 is graded |
+| [`teacher/r1-rehearsal-key-he.md`](teacher/r1-rehearsal-key-he.md) | Answer key, scoring and review plan for R1, added 2026-12-30 |
+| [`teacher/r2-rehearsal-key-he.md`](teacher/r2-rehearsal-key-he.md) | Answer key, scoring, review and logistics plan for R2, added 2026-12-30 |
 | [`teacher/solutions/`](teacher/solutions) | 4 reference solutions (`*_Reference.py` and extras) |
 
 ## Status and open checks
@@ -87,3 +90,6 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 |  | Assessment | [`assessment/t1-test-he.html`](assessment/t1-test-he.html) (10 questions, 40 points) | **T1 test**, 45 min, no computer, Units 3–5 (same boxed/bordered style as Unit 3's Q1 and Unit 4's Q2); key: [`teacher/t1-test-key-he.md`](teacher/t1-test-key-he.md) |
 | **P10** (21 Feb 2027) Mixed review + **T2 test** | Lesson | [`teacher/p10-mixed-lab-notes.md`](teacher/p10-mixed-lab-notes.md) | 30-minute ungraded review lab (Unit 7 + functions only — Units 3–5 already reviewed for T1), stations reused from already-approved tasks |
 |  | Assessment | [`assessment/t2-test-he.html`](assessment/t2-test-he.html) (11 questions, 60 points) | **T2 test**, 60 min, no computer, all examined chapters (3, 4, 5, 7, functions), mafmar-style format; key: [`teacher/t2-test-key-he.md`](teacher/t2-test-key-he.md) |
+| **P11** (28 Feb 2027) T2 feedback + gap closing | Lesson | [`teacher/p11-t2-feedback-gap-closing-notes.md`](teacher/p11-t2-feedback-gap-closing-notes.md) | **Stub**, added 2026-12-30 — structure only; actual weak-topic content depends on T2 results, filled in after grading. The former flex slot, reused a second time |
+| **P12** (7 Mar 2027) R1 rehearsal | Assessment | [`assessment/r1-rehearsal-he.html`](assessment/r1-rehearsal-he.html) (9 questions, 45 points) | **R1**, 45-min half-exam in mafmar-style format (mock — no usable past exam found), followed by immediate review in the same meeting; key + review plan: [`teacher/r1-rehearsal-key-he.md`](teacher/r1-rehearsal-key-he.md) |
+| **P13** (14 Mar 2027) R2 rehearsal | Assessment | [`assessment/r2-rehearsal-he.html`](assessment/r2-rehearsal-he.html) (9 questions, 45 points) | **R2**, 45-min half-exam (no new material), followed by review + aids sheet + exam logistics; key + review plan: [`teacher/r2-rehearsal-key-he.md`](teacher/r2-rehearsal-key-he.md) |

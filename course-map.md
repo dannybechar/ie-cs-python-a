@@ -87,9 +87,9 @@ Re-planned 30 Dec 2026 after 4.1/4.2 took two meetings instead of one and the 27
 | P8 | Feb 7 | 7.2 accumulator, average, minimum and maximum | | ✅ (retimed 2026-12-30, no `while`) | ⏳ |
 | P9 | Feb 14 | Functions in exam scope: structure, call, no parameters, no return, naming and documentation (new addendum, not 8.2) | **Q3** quiz, Unit 7 (15 min) | ✅ (built 2026-12-30) | ⏳ |
 | P10 | Feb 21 | Mixed lab (Unit 7 + functions; Units 3–5 already reviewed for T1) | **T2** test, all chapters (60 min, mock — see note below) | ✅ (built 2026-12-30) | ⏳ |
-| P11 | Feb 28 | T2 feedback and gap closing by weak topic (**the former flex slot, reused again**) | Retake quizzes by topic | ❌ | ⏳ |
-| P12 | Mar 7 | Half-exam rehearsal + immediate review, same meeting | **R1**, exam conditions (45 min) | ❌ | ⏳ |
-| P13 | Mar 14 | Half-exam rehearsal + review, aids sheet, logistics, quick-fire questions, same meeting; **no new material** | **R2**, exam conditions (45 min) | ❌ | ⏳ |
+| P11 | Feb 28 | T2 feedback and gap closing by weak topic (**the former flex slot, reused again**) | Retake quizzes by topic | 🧩 stub (2026-12-30) | ⏳ |
+| P12 | Mar 7 | Half-exam rehearsal + immediate review, same meeting | **R1**, exam conditions (45 min, mock) | ✅ (built 2026-12-30) | ⏳ |
+| P13 | Mar 14 | Half-exam rehearsal + review, aids sheet, logistics, quick-fire questions, same meeting; **no new material** | **R2**, exam conditions (45 min, mock) | ✅ (built 2026-12-30) | ⏳ |
 | — | **Mon Mar 15** | **Mafmar exam** | | | |
 
 No flex slot is left — it has already been used three times (3.2's move, the 4.1/4.2 split, and 27 Dec's loss), all absorbed above by folding 5.2 into P5 and halving both rehearsals. A fourth lost Sunday means cutting a quiz or P11's gap-closing time.

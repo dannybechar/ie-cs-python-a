@@ -32,7 +32,22 @@ Commit: `51122ab`.
 - **Relabeling all 33 built labs/homework** into core/extra/challenge tiers: **declined — kept as-is**, all questions stay equally mandatory.
 - **Rewriting P4–P13 teacher-notes time budgets** to the review's proposed splits: **declined — the already-built mapping (committed in `aff12fc`) stands.**
 
-## Not actioned
+## Remaining A01–A13 backlog and §12 questions — reviewed one by one, 30 Dec 2026 (same day)
 
-- **Visual/print QA of the Hebrew DOCX files in real Word/LibreOffice** — not possible in this environment.
-- The review's remaining P1/P2 backlog items (pacing-gate table, assessment-engineering checklist, §12's six open questions) are not actioned; they stay in `REVIEW-REPORT.md` for a later pass if the teacher wants one.
+Went through every remaining A-item and both still-open §12 questions individually with the teacher (§12 Q3–Q6 were already resolved above). Outcome:
+
+| Item | Ask | Outcome |
+|---|---|---|
+| A04 (remainder) | P5: assign exact required lab questions for the 75-min meeting; clarify `+=` shorthand-before-taught policy | **Declined** — left for the teacher to judge in the moment |
+| A05 (remainder) | Q3 Q2/Q5 imply untaught iterable/list concepts (`for value in values`) | **Declined** — Q3 left as-is |
+| A06 (remainder) | T1: more independent writing; replace the reused ticket-pricing problem | **Declined** — T1 left as-is |
+| A08 | P7/P8/P9: map tasks to time, add boundary/negative tests, require actual function calls | **Declined** — left as built |
+| A09 | Spread Turtle integration earlier than P10/P11; fix P10's 30/60 time-split arithmetic | **Declined** — left as built |
+| A10 | T2 Q5/Q2 and R1/R2 Q9/Q10 scoring/rubric issues | **Declined** — left as built |
+| A13 (remainder) | Older decks: actual coordinate coverage, installation-alternative currency | **Declined** — not checked |
+| §12 Q1 | Was 4.3's lab actually completed independently on 27 Dec, both grades? | **Yes, completed independently** — P4's current recap level stands, no change |
+| §12 Q2 | Was 2.4 (coordinates/exam notation) actually taught? OK to test it? | **Yes, taught; OK to test** — no existing material contradicts this, no change needed |
+
+A07, A11 and A12 are covered above (doc-sync work throughout this session; the 11-Sunday/8.2 re-plan; visual QA stays impossible in this environment). A02's "required subset and challenge grading" clause and A09/A10's scope overlap the already-declined lab-relabeling decision.
+
+A03/A01's acceptance criteria were already met by the Tier-1 fixes above. Nothing above is reopened without the teacher raising it again.

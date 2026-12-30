@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בוחן קצר Q3 – יחידה 7</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--fg:#1d2433;--muted:#5a6478;--accent:#1f5fbf;--line:#9aa5bd;--code:#eef1f8}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:18px/1.45 "Segoe UI",Arial,sans-serif;max-width:900px;margin:0 auto;padding:18px}
+h1{font-size:1.4em;text-align:center;margin:.2em 0}
+.meta{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:16px;font-size:.95em}
+.meta span{border-bottom:1px solid var(--muted);padding:0 4px 2px}
+.q{border:2px solid var(--line);border-radius:10px;margin:0 0 18px;padding:10px 16px;break-inside:avoid}
+.q h2{font-size:1.05em;color:var(--accent);margin:0 0 6px;display:flex;justify-content:space-between}
+table{border-collapse:collapse;margin:.4em 0;width:100%}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+th{background:var(--code)}
+pre{direction:ltr;text-align:left;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:.3em 0;font:.95em/1.35 Consolas,"Courier New",monospace}
+code{direction:ltr;unicode-bidi:isolate;background:var(--code);border-radius:4px;padding:0 4px;font-family:Consolas,"Courier New",monospace}
+.blank{border:1px dashed var(--muted);border-radius:6px;min-height:28px;margin:4px 0}
+@media print{body{font-size:14pt}.q{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<h1>בוחן קצר Q3 – יחידה 7: בעיות אלגוריתמיות</h1>
+<div class="meta"><span>שם: ________________</span><span>כיתה: ______</span><span>15 דקות · בלי מחשב · 20 נקודות</span></div>
+
+<div class="q">
+<h2><span>שאלה 1 — מונה</span><span>4 נק׳</span></h2>
+<pre>count = 0
+for number in range(1, N):
+    if number % k == 0:
+        count = count + 1</pre>
+<p>מה ערכו הסופי של <code>count</code> בכל מקרה?</p>
+<table><tr><th><code>range(1, 11)</code>, <code>k=2</code></th><th><code>range(1, 16)</code>, <code>k=3</code></th><th><code>range(1, 21)</code>, <code>k=5</code></th><th><code>range(1, 10)</code>, <code>k=1</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 2 — צובר ומונה</span><span>4 נק׳</span></h2>
+<pre>total = 0
+count = 0
+for value in values:
+    total = total + value
+    count = count + 1</pre>
+<p>ארבעה ערכי קלט לפי הסדר: 5, 15, 10, 20. מה הערך של <code>total</code> ושל <code>count</code> אחרי כל סבב?</p>
+<table><tr><th></th><th>סבב 1 (5)</th><th>סבב 2 (15)</th><th>סבב 3 (10)</th><th>סבב 4 (20)</th></tr>
+<tr><td><code>total</code></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>count</code></td><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 3 — מינימום ומקסימום</span><span>4 נק׳</span></h2>
+<p>ארבעה ערכי קלט לפי הסדר: 8, 3, 15, 2. מה המינימום ומה המקסימום עד כה, אחרי כל סבב?</p>
+<table><tr><th></th><th>סבב 1 (8)</th><th>סבב 2 (3)</th><th>סבב 3 (15)</th><th>סבב 4 (2)</th></tr>
+<tr><td>מינימום</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>מקסימום</td><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 4 — מונה וצובר עם סינון</span><span>4 נק׳</span></h2>
+<p>תרומות: 40, -10, 25, 0, 15 (ערך 0 או שלילי אינו תרומה תקינה ואינו נספר). כמה תרומות תקינות יש, ומה סכומן?</p>
+<table><tr><th>תרומות תקינות</th><th>סכום</th></tr>
+<tr><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 5 — מונה משולש עם elif</span><span>4 נק׳</span></h2>
+<pre>ones = 0
+fives = 0
+tens = 0
+for coin in coins:
+    if coin == 1:
+        ones = ones + 1
+    elif coin == 5:
+        fives = fives + 1
+    elif coin == 10:
+        tens = tens + 1</pre>
+<p>קלט מטבעות לפי הסדר: 1, 5, 1, 10, 5, 1. מה הערך הסופי של כל מונה?</p>
+<table><tr><th><code>ones</code></th><th><code>fives</code></th><th><code>tens</code></th></tr>
+<tr><td></td><td></td><td></td></tr></table>
+</div>
+
+</body>
+</html>

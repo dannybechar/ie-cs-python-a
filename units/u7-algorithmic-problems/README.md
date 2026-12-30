@@ -38,6 +38,7 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 | [`teacher/L02-sum-average-and-extremes-notes.md`](teacher/L02-sum-average-and-extremes-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L03-roll-the-dice-notes.md`](teacher/L03-roll-the-dice-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L01-how-many-times-lab-key-he.md`](teacher/L01-how-many-times-lab-key-he.md) | Answer key and scoring for the 7.1 lab worksheet, added 2026-12-30 |
+| [`teacher/q3-quiz-key-he.md`](teacher/q3-quiz-key-he.md) | Answer key and scoring for the Q3 quiz, added 2026-12-30 |
 | [`teacher/solutions/`](teacher/solutions) | 3 reference solutions (`*_Reference.py` and extras) |
 
 ## Status and open checks
@@ -72,6 +73,7 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 |  | Exercise | [`Random_Starter.py`](exercises/Random_Starter.py) | Bonus: `randint` called twice |
 |  | Exercise | [`Random_Reference.py`](teacher/solutions/Random_Reference.py) | Solutions and checkpoint A, one function per task: warm-up, double dice, `randint` / `randrange` / `random.random()`, `random_walk`, `dice_stats`, `guess_game` |
 |  | Lesson | [`lessons/L03-roll-the-dice/slides-he.pdf`](lessons/L03-roll-the-dice/slides-he.pdf) | Hebrew slide deck (19 slides, NotebookLM, patched) |
+| **P9** (14 Feb 2027) **Q3 quiz** | Assessment | [`assessment/q3-quiz-he.html`](assessment/q3-quiz-he.html) (5 questions, 20 points) | Added 2026-12-30; administered at the end of P9 (`units/u8-functions-parameters`'s addendum meeting), not its own Unit 7 slot; key: [`teacher/q3-quiz-key-he.md`](teacher/q3-quiz-key-he.md) |
 | **All** | Extra | [`Extra_Practice_he.md`](exercises/Extra_Practice_he.md) | Take-home pack (18 exercises from the ministry material, no class minutes) |
 
 Phase 5 (ministry alignment): the decks predate some changes. The lesson notes are the current plan; items without a slide are shown live (see the "Deck" paragraph in each note).

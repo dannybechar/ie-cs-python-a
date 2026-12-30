@@ -24,6 +24,7 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 
 | # | Lesson (Hebrew lab brief as `.md`; HTML deck; slide PDF) | Level (theory / practice min) | Review status |
 |---|---|---|---|
+| — | **Addendum (P9, 14 Feb 2027)** · Functions Pulled Forward for the Exam — Define, Call, Naming and Documentation<br>[md](lessons/L00-functions-exam-scope.md) · [html](lessons/L00-functions-exam-scope.html) (no slide PDF — see teacher notes) | 0 / 75 (+ 15 min Q3 quiz) | New 2026-12-30, not yet reviewed |
 | 1 | **Unit 8.1 — Functions with Parameters** · Why Functions? — Define, Call and Split a Program<br>[md](lessons/L01-why-functions.md) · [html](lessons/L01-why-functions.html) · [slides PDF](lessons/L01-why-functions/slides-he.pdf) | 45 / 45 | Approved by the teacher |
 | 2 | **Unit 8.2 — Functions with Parameters** · Building Blocks — Functions without Parameters, `main()` and Turtle<br>[md](lessons/L02-building-blocks.md) · [html](lessons/L02-building-blocks.html) · [slides PDF](lessons/L02-building-blocks/slides-he.pdf) | 0 / 90 | Approved by the teacher |
 | 3 | **Unit 8.3 — Functions with Parameters** · Send a Value — Parameters and Arguments<br>[md](lessons/L03-send-a-value.md) · [html](lessons/L03-send-a-value.html) · [slides PDF](lessons/L03-send-a-value/slides-he.pdf) | 45 / 45 | Approved by the teacher |
@@ -39,7 +40,8 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 | [`teacher/L02-building-blocks-notes.md`](teacher/L02-building-blocks-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L03-send-a-value-notes.md`](teacher/L03-send-a-value-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L04-who-knows-this-variable-notes.md`](teacher/L04-who-knows-this-variable-notes.md) | Lesson notes: minute-by-minute plan |
-| [`teacher/solutions/`](teacher/solutions) | 4 reference solutions (`*_Reference.py` and extras) |
+| [`teacher/L00-functions-exam-scope-notes.md`](teacher/L00-functions-exam-scope-notes.md) | **Addendum**: P9's functions-pulled-forward lesson, added 2026-12-30 |
+| [`teacher/solutions/`](teacher/solutions) | 4 reference solutions (`*_Reference.py` and extras) + `ExamScopeFunctions_Reference.py` (addendum) |
 
 ## Status and open checks
 
@@ -59,6 +61,10 @@ Phase 5 alignment with the ministry program (see [`audit-u8.md`](../../docs/mini
 | Meeting | Type | File | What it is |
 |---|---|---|---|
 | **Unit** | Strategy | [`unit-strategy.md`](unit-strategy.md) | Official scope, topics, hours and the meeting breakdown |
+| **P9** (14 Feb 2027) functions pulled forward, exam scope | Lesson | [`teacher/L00-functions-exam-scope-notes.md`](teacher/L00-functions-exam-scope-notes.md) | **Addendum**, added 2026-12-30 — not a numbered Unit 8 meeting, no slide PDF; define/call/naming/documentation only, no parameters/return/Turtle; 8.1/8.2 unchanged |
+|  | Exercise | [`lessons/L00-functions-exam-scope.md`](lessons/L00-functions-exam-scope.md) | Hebrew lab brief |
+|  | Exercise | [`ExamScopeFunctions_Reference.py`](teacher/solutions/ExamScopeFunctions_Reference.py) | Solutions, one function per task: warm-up, `welcome`, menu + `main_menu`, report card + `main_report` |
+|  | Assessment | [`../u7-algorithmic-problems/assessment/q3-quiz-he.html`](../u7-algorithmic-problems/assessment/q3-quiz-he.html) | **Q3 quiz** (Unit 7 content, administered at the end of this meeting); key: [`../u7-algorithmic-problems/teacher/q3-quiz-key-he.md`](../u7-algorithmic-problems/teacher/q3-quiz-key-he.md) |
 | **8.1** Why Functions? | Lesson | [`teacher/L01-why-functions-notes.md`](teacher/L01-why-functions-notes.md) | Lesson plan |
 |  | Exercise | [`lessons/L01-why-functions.md`](lessons/L01-why-functions.md) | Hebrew lab brief |
 |  | Exercise | [`Functions_Starter.py`](exercises/Functions_Starter.py) | Warm-up: a call before the definition |

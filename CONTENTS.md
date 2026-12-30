@@ -98,6 +98,7 @@ Unit 0 is a school addition outside the 30 official meetings. "Background paper:
 
 ### [Unit 8 — Functions with Parameters](units/u8-functions-parameters/README.md)
 
+- P9 (14 Feb 2027) addendum — functions pulled forward for the exam: define, call, naming, documentation (no parameters, no return, no Turtle); 8.1/8.2 unchanged: [md](units/u8-functions-parameters/lessons/L00-functions-exam-scope.md) · [html](units/u8-functions-parameters/lessons/L00-functions-exam-scope.html). Then **Q3 quiz** (Unit 7 content, 15 min, 20 points): [html](units/u7-algorithmic-problems/assessment/q3-quiz-he.html); teacher key: [q3-quiz-key-he.md](units/u7-algorithmic-problems/teacher/q3-quiz-key-he.md).
 - Unit 8.1 — Functions with Parameters · Why Functions? — Define, Call and Split a Program: [md](units/u8-functions-parameters/lessons/L01-why-functions.md) · [html](units/u8-functions-parameters/lessons/L01-why-functions.html)
 - Unit 8.2 — Functions with Parameters · Building Blocks — Functions without Parameters, `main()` and Turtle: [md](units/u8-functions-parameters/lessons/L02-building-blocks.md) · [html](units/u8-functions-parameters/lessons/L02-building-blocks.html)
 - Unit 8.3 — Functions with Parameters · Send a Value — Parameters and Arguments: [md](units/u8-functions-parameters/lessons/L03-send-a-value.md) · [html](units/u8-functions-parameters/lessons/L03-send-a-value.html)

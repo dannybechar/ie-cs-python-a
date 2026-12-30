@@ -84,7 +84,7 @@ Re-planned 30 Dec 2026 after 4.1/4.2 took two meetings instead of one and the 27
 | P6 | Jan 24 | Mixed lab: chapters 3, 4, 5 | **T1** test, Units 3–5 (45 min) | ✅ (built 2026-12-30) | ⏳ |
 | P7 | Jan 31 | T1 feedback (15 min) + 7.1 counter pattern | | ✅ (retimed, lab built 2026-12-30) | ⏳ |
 | P8 | Feb 7 | 7.2 accumulator, average, minimum and maximum | | ✅ (retimed 2026-12-30, no `while`) | ⏳ |
-| P9 | Feb 14 | Functions in exam scope: structure, call, no parameters, no return, naming and documentation (8.2 trimmed) | **Q3** quiz, Unit 7 (15 min) | ✂ / ❌ Q3 | ⏳ |
+| P9 | Feb 14 | Functions in exam scope: structure, call, no parameters, no return, naming and documentation (new addendum, not 8.2) | **Q3** quiz, Unit 7 (15 min) | ✅ (built 2026-12-30) | ⏳ |
 | P10 | Feb 21 | Mixed lab across all examined chapters | **T2** test, all chapters (60 min) | ❌ | ⏳ |
 | P11 | Feb 28 | T2 feedback and gap closing by weak topic (**the former flex slot, reused again**) | Retake quizzes by topic | ❌ | ⏳ |
 | P12 | Mar 7 | Half-exam rehearsal + immediate review, same meeting | **R1**, exam conditions (45 min) | ❌ | ⏳ |

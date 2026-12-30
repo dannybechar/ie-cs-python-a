@@ -91,7 +91,8 @@ Unit 0 is a school addition outside the 30 official meetings. "Background paper:
 
 ### [Unit 7 — Algorithmic Problems](units/u7-algorithmic-problems/README.md)
 
-- Unit 7.1 — Algorithmic Problems · How Many Times? — the Counter Pattern: [md](units/u7-algorithmic-problems/lessons/L01-how-many-times.md) · [html](units/u7-algorithmic-problems/lessons/L01-how-many-times.html)
+- Unit 7.1 — Algorithmic Problems · How Many Times? — the Counter Pattern (retimed 2026-12-30 for P7: shares its meeting with T1 feedback, Task 3 dropped as a Unit 6 forward reference): [md](units/u7-algorithmic-problems/lessons/L01-how-many-times.md) · [html](units/u7-algorithmic-problems/lessons/L01-how-many-times.html)
+- Unit 7.1 — same plain layout/format lab worksheet as Units 3/4 (no boxes/tables/ruled lines, no printed time budget or points, write-new-code-only questions), four questions (negative-number counter, pass-count, three-way survey, a coins `elif` challenge): [docx](units/u7-algorithmic-problems/assessment/L01-how-many-times-lab-he.docx); teacher key: [L01-how-many-times-lab-key-he.md](units/u7-algorithmic-problems/teacher/L01-how-many-times-lab-key-he.md).
 - Unit 7.2 — Algorithmic Problems · Sum, Average and Extremes — Accumulator, Minimum and Maximum: [md](units/u7-algorithmic-problems/lessons/L02-sum-average-and-extremes.md) · [html](units/u7-algorithmic-problems/lessons/L02-sum-average-and-extremes.html)
 - Unit 7.3 — Algorithmic Problems · Roll the Dice — Random Numbers, Simulations and the Unit Checkpoint: [md](units/u7-algorithmic-problems/lessons/L03-roll-the-dice.md) · [html](units/u7-algorithmic-problems/lessons/L03-roll-the-dice.html)
 

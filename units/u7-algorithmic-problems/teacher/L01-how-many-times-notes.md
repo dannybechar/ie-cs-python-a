@@ -3,6 +3,13 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: How Many Times? — the Counter Pattern
 
+> **Correction, 2026-12-30 (exam-first re-plan):** this meeting is now Sun 31 Jan 2027 (plan ID P7), and it shares the 90-minute slot with **15 minutes of T1 feedback** first — so 7.1 itself gets 75 min, not 90. Three changes from the v1 plan below:
+> 1. **Task 3 (`count_digits()`) dropped**, not just trimmed: it depends on `for char in text` and `.isnumeric()`, which are **Unit 6 content — not taught yet** in the exam-first order (Unit 6 moves to after the exam). Teaching it now would be a forward reference to material students haven't seen. It stays in [`Counters_Reference.py`](solutions/Counters_Reference.py) as a take-home extra once Unit 6 is eventually taught (tracked in `course-map.md`'s coverage-gap table).
+> 2. **Warm-up becomes a teacher-led demo** of the buggy code, followed by a **write-it-yourself** task, per the Unit 4.3 precedent (no "find the bugs in given code" as the student's own task — the demo keeps the teaching value).
+> 3. **No function-wrapper wording** in student-facing tasks ("כתבו פונקציה בשם X()" → "כתבו קוד ש..."), per the Unit 4.3/4.4/5.1 precedent — functions aren't taught until Unit 8. The reference solutions keep one function per task for the teacher's own use.
+>
+> **Retimed for P7 (90 min total):** 0–15 **T1 feedback** (review the test, by question — see `t1-test-key-he.md`'s per-question score profile for where the class struggled) · 15–41 guided practice (unchanged from §5 below, 26 min — trimmed 4 min by shortening the trace-table block) · 41–47 warm-up demo + write-it-yourself · 47–61 Task 1 · 61–78 Task 2 · 78–80 document and save · 80–90 exit check. Task 3's slot (was 11 min) is simply removed, not reassigned — the meeting is lighter than the original 90-min lab, which is appropriate the week after a test.
+
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
 **Structure:** Lab + Lab (30 min guided practice, then 60 min lab)  
@@ -107,10 +114,10 @@ Guided practice 0–30 (30), lab 30–90 (60). Net change against the old plan: 
 
 Starter: [`Counters_Starter.py`](../exercises/Counters_Starter.py). Reference: [`Counters_Reference.py`](solutions/Counters_Reference.py).
 
-## 30–39 — Warm-up: two bugs
+## 41–47 — Warm-up: teacher demo, then write-it-yourself (2026-12-30: was a student fix-the-bug task)
 
 ```python
-# Warm-up: count the negative numbers. Find two bugs.
+# Should count the negative numbers, but has two bugs.
 negative_count = 1
 for i in range(4):
     number = int(input("Number: "))
@@ -119,25 +126,23 @@ for i in range(4):
 print("Negative:", negative_count)
 ```
 
-Test −2, 4, −1, 7 → prints 1, should be 2. Bugs: start at 1 (should be 0); `= 1` replaces instead of adding.
+Teacher runs it with −2, 4, −1, 7 → prints 1, should be 2. Find the two bugs together: start at 1 (should be 0); `= 1` replaces instead of adding. Then **students write their own clean version from scratch** and test it with the same four numbers → 2.
 
-## 39–53 — Task 1: `passed_count()`
+## 47–61 — Task 1: pass count
 
 Read 6 grades; count the grades of 55 and up (the ministry pass mark). Test 70, 45, 90, 55, 30, 85 → `Passed: 4` (55 counts).
 
-## 53–70 — Task 2: `survey()`
+## 61–78 — Task 2: survey
 
 Read 8 answers. `y` and `n` are counted; **any other answer is "not valid"**: print `not valid` and count it in a third counter (the round is still used). Use `if` / `elif` / `else`. Check that **the three counters add up to 8**. Tests: y y n y n y y n → `Yes: 5`, `No: 3`, `Not valid: 0`; and y y n x n y Y n → `Yes: 3`, `No: 3`, `Not valid: 2` (`x` and `Y` are not valid; the old version counted them as `n` and the sum check always passed).
 
-## 70–81 — Task 3 (challenge): `count_digits()`
+**Take-home (0 class minutes, 2026-12-30):** Task 3 (`count_digits()` in the reference) — parked until Unit 6 (strings) is actually taught, post-exam.
 
-Read a text and count its digits: `for char in text` and `char.isnumeric()` from Unit 6. Test `item-42` → `Digits: 2`. A challenge: students who finish early continue, the others move on to the save at 81 with a note of where they stopped.
-
-## 81–84 — Document and save
+## 78–80 — Document and save
 
 Save As `G7_U7_M1_Counters_<Name>.py`.
 
-## 84–90 — Exit check
+## 80–90 — Exit check
 
 1. Where does a counter start, and where? (0, before the loop)
 2. When is it updated? (inside the `if`, when the event happens)
@@ -162,7 +167,7 @@ Save As `G7_U7_M1_Counters_<Name>.py`.
 # 8. Assessment Evidence (formative)
 
 - Trace table and prediction
-- Warm-up: both bugs named and fixed
+- Warm-up: both bugs named in the demo, then a clean rewrite tested independently
 - `survey()` checked: yes + no + not valid = 8, with an invalid answer in the test
 - Coin counter with `elif`
 - Exit check

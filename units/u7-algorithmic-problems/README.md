@@ -24,7 +24,7 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 
 | # | Lesson (Hebrew lab brief as `.md`; HTML deck; slide PDF) | Level (theory / practice min) | Review status |
 |---|---|---|---|
-| 1 | **Unit 7.1 — Algorithmic Problems** · How Many Times? — the Counter Pattern<br>[md](lessons/L01-how-many-times.md) · [html](lessons/L01-how-many-times.html) · [slides PDF](lessons/L01-how-many-times/slides-he.pdf) | 0 / 90 | Approved by the teacher |
+| 1 | **Unit 7.1 — Algorithmic Problems** · How Many Times? — the Counter Pattern<br>[md](lessons/L01-how-many-times.md) · [html](lessons/L01-how-many-times.html) · [slides PDF](lessons/L01-how-many-times/slides-he.pdf) | 0 / 75 (+ 15 min T1 feedback) | Approved v1 plan; retimed 2026-12-30 for P7 (shares its 90 min with T1 feedback; Task 3 dropped as a Unit 6 forward reference) — not yet re-reviewed |
 | 2 | **Unit 7.2 — Algorithmic Problems** · Sum, Average and Extremes — Accumulator, Minimum and Maximum<br>[md](lessons/L02-sum-average-and-extremes.md) · [html](lessons/L02-sum-average-and-extremes.html) · [slides PDF](lessons/L02-sum-average-and-extremes/slides-he.pdf) | 0 / 90 | Approved by the teacher |
 | 3 | **Unit 7.3 — Algorithmic Problems** · Roll the Dice — Random Numbers, Simulations and the Unit Checkpoint<br>[md](lessons/L03-roll-the-dice.md) · [html](lessons/L03-roll-the-dice.html) · [slides PDF](lessons/L03-roll-the-dice/slides-he.pdf) | 45 / 45 | Approved by the teacher |
 
@@ -37,6 +37,7 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 | [`teacher/L01-how-many-times-notes.md`](teacher/L01-how-many-times-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L02-sum-average-and-extremes-notes.md`](teacher/L02-sum-average-and-extremes-notes.md) | Lesson notes: minute-by-minute plan |
 | [`teacher/L03-roll-the-dice-notes.md`](teacher/L03-roll-the-dice-notes.md) | Lesson notes: minute-by-minute plan |
+| [`teacher/L01-how-many-times-lab-key-he.md`](teacher/L01-how-many-times-lab-key-he.md) | Answer key and scoring for the 7.1 lab worksheet, added 2026-12-30 |
 | [`teacher/solutions/`](teacher/solutions) | 3 reference solutions (`*_Reference.py` and extras) |
 
 ## Status and open checks
@@ -55,11 +56,12 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 | Meeting | Type | File | What it is |
 |---|---|---|---|
 | **Unit** | Strategy | [`unit-strategy.md`](unit-strategy.md) | Official scope, topics, hours and the meeting breakdown |
-| **7.1** How Many Times? | Lesson | [`teacher/L01-how-many-times-notes.md`](teacher/L01-how-many-times-notes.md) | Lesson plan |
-|  | Exercise | [`lessons/L01-how-many-times.md`](lessons/L01-how-many-times.md) | Hebrew lab brief |
-|  | Exercise | [`Counters_Starter.py`](exercises/Counters_Starter.py) | Warm-up: a counter with two bugs |
-|  | Exercise | [`Counters_Reference.py`](teacher/solutions/Counters_Reference.py) | Solutions, one function per task: warm-up, coin counter with `elif`, `+=` shorthand, `passed_count` (55), three-counter `survey`, `count_digits` |
-|  | Lesson | [`lessons/L01-how-many-times/slides-he.pdf`](lessons/L01-how-many-times/slides-he.pdf) | Hebrew slide deck (17 slides, NotebookLM, patched) |
+| **P7** (31 Jan 2027) T1 feedback + 7.1 How Many Times? | Lesson | [`teacher/L01-how-many-times-notes.md`](teacher/L01-how-many-times-notes.md) | Lesson plan — see the 2026-12-30 correction note: 15 min T1 feedback first, Task 3 dropped (Unit 6 forward reference), warm-up is now a teacher demo + write-it-yourself |
+|  | Exercise | [`lessons/L01-how-many-times.md`](lessons/L01-how-many-times.md) | Hebrew lab brief (function-wrapper wording dropped; `## דף עזר` moved to the end) |
+|  | Exercise | [`Counters_Starter.py`](exercises/Counters_Starter.py) | Warm-up: a counter with two bugs (now a teacher demo, not a student task) |
+|  | Exercise | [`Counters_Reference.py`](teacher/solutions/Counters_Reference.py) | Solutions, one function per task: warm-up, coin counter with `elif`, `+=` shorthand, `passed_count` (55), three-counter `survey`, `count_digits` (take-home, parked for post-exam Unit 6) |
+|  | Lesson | [`lessons/L01-how-many-times/slides-he.pdf`](lessons/L01-how-many-times/slides-he.pdf) | Hebrew slide deck (17 slides, NotebookLM, patched) — **pre-alignment**, still shows the dropped Task 3 |
+|  | Assessment | [`assessment/L01-how-many-times-lab-he.docx`](assessment/L01-how-many-times-lab-he.docx) (four questions) | Same plain layout/format as the Unit 3/4 labs; key: [`teacher/L01-how-many-times-lab-key-he.md`](teacher/L01-how-many-times-lab-key-he.md) |
 | **7.2** Sum, Average and Extremes | Lesson | [`teacher/L02-sum-average-and-extremes-notes.md`](teacher/L02-sum-average-and-extremes-notes.md) | Lesson plan |
 |  | Exercise | [`lessons/L02-sum-average-and-extremes.md`](lessons/L02-sum-average-and-extremes.md) | Hebrew lab brief |
 |  | Exercise | [`Accumulators_Starter.py`](exercises/Accumulators_Starter.py) | Warm-up: `total = 0` inside the loop |

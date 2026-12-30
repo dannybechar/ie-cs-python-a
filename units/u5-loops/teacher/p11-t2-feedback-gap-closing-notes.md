@@ -30,6 +30,8 @@ Everyone gets this station, regardless of T2 results: Turtle combined with condi
 - Loop: [`u5-loops/lessons/L02-range-with-step.md`](../lessons/L02-range-with-step.md) §4–6 (`polygon()`, `spiral()`, `star()` — try one not done in P10).
 - Function: [`u8-functions-parameters/teacher/solutions/Modules_Reference.py`](../../u8-functions-parameters/teacher/solutions/Modules_Reference.py)'s `draw_square()`/`draw_roof()`/`main()` house pattern (no parameters, matching P9's style).
 
+**Added 2026-12-30 (full-year syllabus audit follow-up):** also run the short `Screen()`/`Turtle()` object-creation diagnostic — [`u2-turtle-graphics/teacher/object-style-diagnostic-he.md`](../../u2-turtle-graphics/teacher/object-style-diagnostic-he.md), 5 minutes — to check that students can actually *create* `wn`/`pen` themselves, not just read/translate the exam-dialect syntax from 2.4. If it goes well, skip it in P12; if it's weak, repeat once more there.
+
 ## 3b. Gap-closing stations by weak topic (fill in after grading, ~30–40 min)
 
 <!-- After grading T2: pick 2-3 stations from the weakest non-Turtle topics (Turtle is already covered in §3a above, don't duplicate), each with a short re-explanation plus 1-2 reused tasks (same sourcing rule as P6/P10: reuse already-approved tasks from the relevant unit's teacher/solutions, don't invent new ones). Likely candidates based on the T2 key's planned difficulty ranking (to be confirmed against real results): Q10-11 write-code questions (filtering, functions), Q7 range-with-step, Q5-6 compound/rolling conditions. -->

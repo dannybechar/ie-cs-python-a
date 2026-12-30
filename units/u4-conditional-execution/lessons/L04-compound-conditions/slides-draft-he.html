@@ -332,7 +332,7 @@ else:
       </div>
     </div>
     <p class="frag" style="text-align:center">שני הקטעים מדפיסים <code>Enter</code> באותם המקרים בדיוק.</p>
-    <p class="frag takeaway"><span class="tag">העתיקו למחברת</span>קינון דרוש כשלכל כישלון יש הודעה אחרת. כשהפעולה בהצלחה אחת בלבד — תנאי מורכב קצר יותר.</p>
+    <p class="frag takeaway"><span class="tag">העתיקו למחברת</span>קינון הוא ייצוג נוח כשההחלטה הפנימית רלוונטית רק אחרי שהחיצונית הצליחה, ובמיוחד כשלכל כישלון צריך הודעה שונה (אפשר לפעמים גם עם שרשרת <code>if</code>/<code>elif</code>, אך הקינון מבטא את התלות בבירור). כשהפעולה קורית רק בהצלחה אחת משותפת — תנאי מורכב אחד קצר יותר.</p>
   </div>
 </section>
 
@@ -391,8 +391,8 @@ else:
   <div class="banner"><h2>כתבו במחברת: שרשרת או נפרדים?</h2></div>
   <div class="body">
     <div class="qa" style="margin:.1em 0">
-      <p class="q">1. <code>battery = 90</code> עם שלושה <code>if</code> נפרדים (<code>&gt;=70</code>, <code>&gt;=30</code>, תמיד): כמה שורות מודפסות?</p>
-      <p class="frag a">← שתיים — <code>Green</code> וגם <code>Yellow</code>, כי כל <code>if</code> נבדק בנפרד.</p>
+      <p class="q">1. <code>battery = 90</code> עם שלושה <code>if</code> נפרדים: <code>if battery &gt;= 70</code>, <code>if battery &gt;= 30</code>, ו-<code>if True</code> (תמיד מתקיים): כמה שורות מודפסות?</p>
+      <p class="frag a">← שלוש — <code>Green</code>, <code>Yellow</code>, וגם מה שמודפס תחת <code>if True</code>, כי כל <code>if</code> נבדק בנפרד ולא קשור לתוצאה של הקודם.</p>
     </div>
     <div class="qa" style="margin:.1em 0">
       <p class="q">2. מתי <code>elif</code> רץ?</p>
@@ -403,7 +403,7 @@ else:
 </section>
 
 <section class="slide">
-  <div class="banner"><h2><code>else</code> שייך ל-<code>if</code> הקרוב ביותר</h2></div>
+  <div class="banner"><h2><code>else</code> שייך ל-<code>if</code> הקרוב ביותר באותה הזחה</h2></div>
   <div class="body">
     <div class="codebox">if age &gt;= 12:
     if has_ticket == "yes":
@@ -450,7 +450,7 @@ size = 100</div>
         <div class="codebox">shape = "square"
 size = 10</div>
         <p class="frag out">→ <code>Invalid size</code></p>
-        <p class="frag bullet"><code>10</code> אינו בין <code>20</code> ל-<code>200</code> — התוכנית עוצרת שם, לפני שבודקים את הצורה.</p>
+        <p class="frag bullet"><code>10</code> אינו בין <code>20</code> ל-<code>200</code> — הענף הזה מסתיים כאן; ההרצה ממשיכה אחרי כל ה-<code>if</code>/<code>elif</code>/<code>else</code>, אבל הצורה כבר לא נבדקת (לא "התוכנית נעצרת").</p>
       </div>
     </div>
   </div>

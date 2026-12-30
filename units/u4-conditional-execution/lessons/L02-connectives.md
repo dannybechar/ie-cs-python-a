@@ -81,7 +81,7 @@ print(c, d, e, f)
 
 מעל כל פונקציה — הערה. רק זימון אחד פעיל.
 
-שומרים: `File › Save As` ← `G7_U4_M1_Booleans_<Name>.py`
+שומרים: `File › Save As` ← `G7_U4_M1_Connectives_<Name>.py`
 
 ---
 

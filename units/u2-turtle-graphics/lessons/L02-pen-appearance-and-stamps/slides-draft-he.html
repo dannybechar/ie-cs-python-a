@@ -186,13 +186,15 @@ button:hover{border-color:var(--accent);color:var(--accent)}
   <div class="banner"><h2>חימום: מה יופיע?</h2></div>
   <div class="body">
     <div class="qa">
-      <p class="q">נחשו מה עושה <code>penup</code>, ואז חזו מה יצויר:</p>
+      <p class="q">נחשו מה עושה <code>penup</code>, ואז חזו מה יצויר (נניח שהפונקציה כן נקראת, warm_up()):</p>
       <div class="codebox">def warm_up():
     turtle.forward(60)
     turtle.penup()
     turtle.forward(40)
     turtle.pendown()
-    turtle.forward(60)</div>
+    turtle.forward(60)
+
+warm_up()</div>
       <p class="frag a">← שני קווים באורך 60, עם רווח של 40 ביניהם. הצב זז בסך הכול 160, אבל לא צייר את כל הדרך.</p>
     </div>
   </div>
@@ -221,7 +223,7 @@ button:hover{border-color:var(--accent);color:var(--accent)}
   <div class="banner"><h2>כביש מקווקו</h2></div>
   <div class="body">
     <p class="frag" style="text-align:center;color:var(--muted);font-size:.9em">3 מקפים, כל אחד באורך 30, עם רווח של 15 ביניהם.</p>
-    <div class="codebox"># Task A: dashed road
+    <div class="codebox"># Task A: dashed road (נניח שהפונקציה כן נקראת, dashed_road())
 def dashed_road():
     turtle.forward(30)
     turtle.penup()
@@ -233,8 +235,8 @@ def dashed_road():
     turtle.pendown()
     turtle.forward(30)</div>
     <div class="qa">
-      <p class="q">מחקו את ה-<code>pendown()</code> השני. כמה מקפים יישארו?</p>
-      <p class="frag a">← מקף אחד בלבד — העט לא חוזר למטה, אז שאר התנועה לא מצוירת.</p>
+      <p class="q">מחקו את ה-<code>pendown()</code> השני (השורה לפני ה-<code>forward</code> האחרון). כמה מקפים יישארו?</p>
+      <p class="frag a">← שני מקפים — שני ה-<code>forward</code> הראשונים כבר צוירו לפני המחיקה; רק התנועה <em>אחרי</em> המחיקה נשארת עם העט למעלה, כך שהמקף השלישי לא מצויר.</p>
     </div>
   </div>
 </section>

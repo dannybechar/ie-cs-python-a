@@ -118,7 +118,7 @@ The flex slot has been used twice (3.2's move, the 4.1/4.2 split), absorbed abov
 | 6 Jun | 9.3 + 9.4 | Both are variations on 9.2's established click-handler pattern (screen clicks, then arrow keys) — compressed together as applications, not new theory | **Merge risk: medium** — relies on 9.1+9.2 having landed well two weeks earlier; re-check before teaching | ✅ |
 | 13 Jun | 9.5 + 9.6 | Animation with a timer — genuinely different mechanism (not event-driven) — then the final checkpoint (the summary game), trimmed | **Merge risk: low** — 9.6 is a review/game activity, not new instructional content, same shape as 8.1+8.3's recap merge. Added 2026-12-30 (review follow-up) once 20 Jun was confirmed not a normal teaching day (end-of-year ceremony/logistics risk) | ✅ |
 
-Also flagging, not resolving: **8.2** (functions without parameters, `main()`, Turtle) has no slot in this list at all — its non-Turtle content was already covered by the P9 addendum, but the Turtle-specific part doesn't appear to be picked up anywhere post-exam either. Confirm whether that's intentional or a real gap.
+**8.2 resolved, 30 Dec 2026 (same day, review follow-up):** 8.2's Turtle-specific content (functions without parameters + Turtle, beyond what the P9 addendum already covered) **will not get a post-exam slot** — the teacher decided it isn't required. No slot added; this is a deliberate scope decision, not an open gap.
 
 Meeting numbers 1–31 in the **Meeting log** below stay the repository numbers (file names and unit pages); the teaching order is the tables above.
 

@@ -35,10 +35,10 @@ year is 31 meetings.
 ## Deadline and pace
 
 - **Deadline:** the Ministry's Python A exam (בחינת מפמ"ר) is **Monday 15 Mar 2027** (focus document [`focus-python-a-tashpaz-he.pdf`](docs/ministry-source/focus-python-a-tashpaz-he.pdf)). The earlier estimate of May 2027 is obsolete.
-- **Approved plan:** [`docs/plan-to-mafmar-2027-03-15.md`](docs/plan-to-mafmar-2027-03-15.md): 16 Sundays from 22 Nov to 14 Mar (6 Dec skipped), 10 of them for exam material (3.2 on Nov 22 included), then tests, gap closing and two full rehearsals.
+- **Approved plan:** [`docs/plan-to-mafmar-2027-03-15.md`](docs/plan-to-mafmar-2027-03-15.md): originally 16 Sundays from 22 Nov to 14 Mar (6 Dec skipped); **re-planned 30 Dec 2026** to 15 meetings (27 Dec also lost) after 4.1/4.2 split into two meetings — now 10 of them for exam material (3.2 on Nov 22 included), then tests, gap closing and two half-length rehearsals.
 - **Exam scope:** chapters 1–5 and 7, without `not`, `while`, nested loops, strings, random numbers, `global`, parameters, event-driven programming, or Turtle combined with variables, conditions, loops or algorithms. Exam-first order is now the **Schedule** below: before 15 Mar only 3.2, 4.1–4.4, 5.1–5.2, 7.1–7.2 and exam-scope functions (8.2 trimmed) are taught; meetings 5.3, 5.4, 6.1–6.4, 7.3, 8.1, 8.3, 8.4 and 9.1–9.6 come after the exam.
 - **After the exam:** 16 meetings remain for about 11–14 Sundays (from 21 Mar, minus the Passover break and holidays); merging will be needed, to be decided later.
-- **Check after every lesson:** the plan's meeting for that Sunday was taught. There is no flex slot left (it absorbed the move of 3.2 to Nov 22).
+- **Check after every lesson:** the plan's meeting for that Sunday was taught. There is no flex slot left — it has been used three times over (3.2's move, the 4.1/4.2 split, 27 Dec's loss).
 
 ## Open coverage gaps
 
@@ -66,29 +66,30 @@ Exam-first order, approved 18 Nov 2026: [`docs/plan-to-mafmar-2027-03-15.md`](do
 
 3.2 was **not** taught on Nov 15 (teacher's correction, 18 Nov); it moves to Nov 22 together with the Q1 quiz. Both grades follow the same schedule.
 
-### Before the exam: P1–P16 (Sundays, 6 Dec skipped)
+### Before the exam: P1–P13 (Sundays, 6 Dec and 27 Dec skipped)
+
+Re-planned 30 Dec 2026 after 4.1/4.2 took two meetings instead of one and the 27 Dec meeting was lost; see `docs/plan-to-mafmar-2027-03-15.md` §2–3 for the detail. Rows to P2b are as taught.
 
 | Plan | Sunday | Content (exam scope only) | Quiz / test | Built | Status |
 |---|---|---|---|:---:|:---:|
-| P1 | Nov 22 | 3.2 Input/Output & Arithmetic (first teaching of `input()`, operations, 30-min lab), then **Q1 quiz** (10 min, variables) as an exit ticket | **Q1** quiz, Unit 3 | ✅ / ✅ Q1 | ▶ |
-| P2 | Nov 29 | 4.1 + 4.2 Boolean expressions, truth tables, `and`/`or`/`not` (one meeting, split into two lesson pages) | | ✂ | ⏳ |
-| P3 | Dec 13 | 4.3 `if`, `if/else`, input filter | | ✂ | ⏳ |
-| P4 | Dec 20 | 4.4 compound conditions, nesting, `elif` (no Turtle part, no `not`) | | ✂ | ⏳ |
-| P5 | Dec 27 | 5.1 `for` and `range`, loop variable, running total | **Q2** quiz, Unit 4 (15 min) | ✂ / ❌ Q2 | ⏳ |
-| P6 | Jan 3 | 5.2 `range` with a step; loops with a total (Turtle only as an optional extra) | | ✂ | ⏳ |
-| P7 | Jan 10 | Mixed lab: chapters 3, 4, 5 | **T1** test, Units 3–5 (45 min) | ❌ | ⏳ |
-| P8 | Jan 17 | T1 feedback (15 min) + 7.1 counter pattern | | ✂ | ⏳ |
-| P9 | Jan 24 | 7.2 accumulator, average, minimum and maximum | | ✂ | ⏳ |
-| P10 | Jan 31 | Functions in exam scope: structure, call, no parameters, no return, naming and documentation (8.2 trimmed) | **Q3** quiz, Unit 7 (15 min) | ✂ / ❌ Q3 | ⏳ |
-| P11 | Feb 7 | Mixed lab across all examined chapters | **T2** test, all chapters (60 min) | ❌ | ⏳ |
-| P12 | Feb 14 | T2 feedback and gap closing by weak topic, Turtle basics refresher (**the former flex slot, now used**) | Retake quizzes by topic | ❌ | ⏳ |
-| P13 | Feb 21 | Rehearsal | **R1** past exam, exam conditions | ❌ | ⏳ |
-| P14 | Feb 28 | Review of R1, targeted practice, exam technique | | ❌ | ⏳ |
-| P15 | Mar 7 | Rehearsal | **R2** second exam, exam conditions | ❌ | ⏳ |
-| P16 | Mar 14 | Review of R2, aids sheet, logistics, quick-fire questions; **no new material** | | ❌ | ⏳ |
+| P1 | Nov 22 | 3.2 Input/Output & Arithmetic, first teaching of `input()` (lecture only) | | ✅ | ✅ |
+| P1b | Nov 29 | Unit 3 review + lab | **Q1** quiz, Unit 3 | ✅ / ✅ Q1 | ✅ |
+| P2 | Dec 13 | 4.1 Boolean expressions — comparisons | | ✅ | ✅ |
+| P2b | Dec 20 | 4.2 Boolean expressions — `and`/`or`/`not` (connectives) | | ✅ | ✅ |
+| P3 | Jan 3 | 4.3 `if`, `if/else`, input filter | | ✂ | ▶ |
+| P4 | Jan 10 | 4.4 compound conditions, nesting, `elif` (no Turtle part, no `not`) | | ✂ | ⏳ |
+| P5 | Jan 17 | 5.1 `for` and `range`, loop variable, running total, with 5.2's range-with-a-step folded in | **Q2** quiz, Unit 4 (15 min) | ✂ / ❌ Q2 | ⏳ |
+| P6 | Jan 24 | Mixed lab: chapters 3, 4, 5 | **T1** test, Units 3–5 (45 min) | ❌ | ⏳ |
+| P7 | Jan 31 | T1 feedback (15 min) + 7.1 counter pattern | | ✂ | ⏳ |
+| P8 | Feb 7 | 7.2 accumulator, average, minimum and maximum | | ✂ | ⏳ |
+| P9 | Feb 14 | Functions in exam scope: structure, call, no parameters, no return, naming and documentation (8.2 trimmed) | **Q3** quiz, Unit 7 (15 min) | ✂ / ❌ Q3 | ⏳ |
+| P10 | Feb 21 | Mixed lab across all examined chapters | **T2** test, all chapters (60 min) | ❌ | ⏳ |
+| P11 | Feb 28 | T2 feedback and gap closing by weak topic (**the former flex slot, reused again**) | Retake quizzes by topic | ❌ | ⏳ |
+| P12 | Mar 7 | Half-exam rehearsal + immediate review, same meeting | **R1**, exam conditions (45 min) | ❌ | ⏳ |
+| P13 | Mar 14 | Half-exam rehearsal + review, aids sheet, logistics, quick-fire questions, same meeting; **no new material** | **R2**, exam conditions (45 min) | ❌ | ⏳ |
 | — | **Mon Mar 15** | **Mafmar exam** | | | |
 
-No flex slot is left: if a Sunday is lost, shorten the T1 feedback and the P14 practice, and fold exam technique into P16.
+No flex slot is left — it has already been used three times (3.2's move, the 4.1/4.2 split, and 27 Dec's loss), all absorbed above by folding 5.2 into P5 and halving both rehearsals. A fourth lost Sunday means cutting a quiz or P11's gap-closing time.
 
 ### After the exam: not examined on 15 Mar
 

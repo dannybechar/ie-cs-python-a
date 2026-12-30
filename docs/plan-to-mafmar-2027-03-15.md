@@ -1,7 +1,7 @@
 # Plan to the mafmar exam — Python A, Monday 15 March 2027
 
 Source of scope: [`ministry-source/focus-python-a-tashpaz-he.pdf`](ministry-source/focus-python-a-tashpaz-he.pdf) (the תשפ"ז focus document). Course status: [`../class-progress.md`](../class-progress.md), [`../course-map.md`](../course-map.md).
-Status: **approved by the teacher on 18 Nov 2026**. Applies to Grade 7 and Grade 8 (same point in the course).
+Status: **approved by the teacher on 18 Nov 2026; P4 onward re-planned 30 Dec 2026** after 4.1/4.2 split into two meetings and the 27 Dec meeting was lost. Applies to Grade 7 and Grade 8 (same point in the course).
 
 ## 1. What is on the exam (from the focus document)
 
@@ -21,39 +21,42 @@ Status: **approved by the teacher on 18 Nov 2026**. Applies to Grade 7 and Grade
 
 ## 2. Calendar
 
-Sundays from 22 Nov to 14 Mar, skipping 6 Dec (Hanukkah, as in `course-map.md`): **16 meetings**. The 14 Mar meeting is the day before the exam.
-3.2 was **not** taught on 15 Nov (teacher's correction, 18 Nov): it moves to 22 Nov with the Q1 quiz, and the flex slot absorbs the shift. Still to confirm: no other Sunday closures (end-of-semester events, trips); exam length and room are not yet known.
+Sundays from 22 Nov to 14 Mar, skipping 6 Dec (Hanukkah) and **27 Dec (meeting lost, not rescheduled)**: **15 meetings** (was 16). The 14 Mar meeting is the day before the exam.
+3.2 was **not** taught on 15 Nov (teacher's correction, 18 Nov): it moved to 22 Nov with the Q1 quiz lab moving again to 29 Nov, using the one flex slot. 4.1/4.2 then took two meetings instead of the one planned here, and 27 Dec was lost outright — two more unbudgeted losses, absorbed in the P4-onward re-plan below (30 Dec) by merging 5.2 into 5.1 and shortening both rehearsals to a half-exam plus immediate review. Exam length and room are still not confirmed.
 
 ## 3. The plan
 
-Phases: **A** teach exam material (P1–P10) · **B** full-scope tests and gap closing (P11–P12) · **C** exam rehearsal and final preparation (P13–P16).
+Phases: **A** teach exam material (P1–P6) · **B** full-scope tests and gap closing (P7–P9) · **C** exam rehearsal and final preparation (P10–P13).
+
+Rows up to P2b are as actually taught (`class-progress.md`); P3 onward is the 30 Dec 2026 re-plan.
 
 | # | Sunday | Content | Assessment / practice |
 |---:|---|---|---|
-| P1 | 22 Nov | 3.2 Input/Output & Arithmetic (not taught on 15 Nov; first teaching of `input()`), then **Q1 quiz as an exit ticket** | **Quiz Q1** (10 min, variables; already built) |
-| P2 | 29 Nov | 4.1 Boolean expressions, truth tables, `and`/`or` | Trace-table warm-up (5 min) |
-| P3 | 13 Dec | 4.2 `if`, `if/else` | Exit ticket |
-| P4 | 20 Dec | 4.3 compound conditions, nesting, `elif`; Turtle part cut (not examined) | Trace-table warm-up |
-| P5 | 27 Dec | 5.1 `for` and `range`, loop variable | **Quiz Q2** (15 min, Unit 4) |
-| P6 | 3 Jan | 5.2 `range` with a step; loop with a running total; Turtle only as an optional extra | Trace-table warm-up |
-| P7 | 10 Jan | Mixed lab: ch. 3, 4, 5 together (45 min) | **Test T1** (45 min, Units 3–5) |
-| P8 | 17 Jan | T1 feedback (15 min) + 7.1 counter | Exit ticket |
-| P9 | 24 Jan | 7.2 accumulator, average, minimum and maximum | Trace-table warm-up |
-| P10 | 31 Jan | Functions in exam scope: structure, call, no parameters, no return, naming and documentation (8.2 trimmed) | **Quiz Q3** (15 min, Unit 7) |
-| P11 | 7 Feb | Mixed lab across all examined chapters | **Test T2** (60 min, all examined chapters, mafmar format) |
-| P12 | 14 Feb | T2 feedback and gap closing by weak topic; Turtle basics refresher (the former flex slot, now used) | Short retake quizzes by topic |
-| P13 | 21 Feb | — | **Rehearsal R1**: past mafmar exam under exam conditions (full session) |
-| P14 | 28 Feb | Item-by-item review of R1; targeted practice; exam technique (reading the task, trace tables, time split) | — |
-| P15 | 7 Mar | — | **Rehearsal R2**: second past exam or built mock, under exam conditions |
-| P16 | 14 Mar | Review of R2, aids sheet, logistics; quick-fire questions per chapter, Q&A. **No new material** | None (confidence, not stress) |
+| P1 | 22 Nov ✅ | 3.2 Input/Output & Arithmetic, first teaching of `input()` (lecture only; lab/quiz slipped to P1b) | — |
+| P1b | 29 Nov ✅ | Unit 3 review + lab | **Quiz Q1** (variables) |
+| P2 | 13 Dec ✅ | 4.1 Boolean expressions — comparisons | Trace-table warm-up |
+| P2b | 20 Dec ✅ | 4.2 Boolean expressions — `and`/`or`/`not` (connectives) | Exit ticket |
+| P3 | 3 Jan | 4.3 `if`, `if/else` | Written exit ticket |
+| P4 | 10 Jan | 4.4 compound conditions, nesting, `elif`; Turtle part cut (not examined) | Trace-table warm-up |
+| P5 | 17 Jan | 5.1 `for` and `range`, loop variable, running total, **with 5.2's range-with-a-step folded in as a short extension** | **Quiz Q2** (15 min, Unit 4) |
+| P6 | 24 Jan | Mixed lab: ch. 3, 4, 5 together (45 min) | **Test T1** (45 min, Units 3–5) |
+| P7 | 31 Jan | T1 feedback (15 min) + 7.1 counter | Exit ticket |
+| P8 | 7 Feb | 7.2 accumulator, average, minimum and maximum | Trace-table warm-up |
+| P9 | 14 Feb | Functions in exam scope: structure, call, no parameters, no return, naming and documentation (8.2 trimmed) | **Quiz Q3** (15 min, Unit 7) |
+| P10 | 21 Feb | Mixed lab across all examined chapters | **Test T2** (60 min, all examined chapters, mafmar format) |
+| P11 | 28 Feb | T2 feedback and gap closing by weak topic (the former flex slot, reused again) | Short retake quizzes by topic |
+| P12 | 7 Mar | — | **Rehearsal R1**: half-exam under conditions (45 min) + immediate review (45 min) |
+| P13 | 14 Mar | Review, aids sheet, logistics, quick-fire questions per chapter, Q&A, folded into the same meeting as R2. **No new material** | **Rehearsal R2**: half-exam under conditions (45 min) |
 
-Totals: 9 meetings of new material (3.2, 4.1–4.3, 5.1, 5.2, 7.1, 7.2, functions), 2 tests (T1, T2), 3 quizzes (Q1–Q3), 2 full rehearsals, 3 review and gap-closing meetings.
+Totals: 8 meetings of new material before 15 Mar (3.2, 4.3, 4.4, 5.1+5.2, 7.1, 7.2, functions), 2 tests (T1, T2), 3 quizzes (Q1–Q3), 2 half-length rehearsals (each paired with its own review in the same meeting), 1 gap-closing meeting.
+
+**Trade-off:** both rehearsals are now 45-minute half-exams instead of full 90-minute simulations, each immediately followed by review rather than reviewed the following week. This recovers the 3 meetings the deficit required; the alternative was keeping one full-length rehearsal and cutting P11's gap-closing time instead. Flag for the teacher to confirm.
 
 ## 4. Rules of the plan
 
 - **Exam-first order:** nothing out of scope is taught before 15 Mar. Meetings 5.3, 5.4, 6.1–6.4, 7.3, 8.1, 8.3, 8.4 and 9.1–9.6 (16 meetings) move to **after the exam**, from 21 Mar. The school year then has about 11–14 Sundays for them, so merging will be needed. That is a later decision.
 - **Trim, don't extend:** 5.1–5.2 and 8.2 are compressed to exam scope. Official unit minutes (Unit 5: 360, Unit 8: 360) are not met before the exam; the remainder is taught afterwards.
-- **If a Sunday is lost:** there is no flex slot left (it was used when 3.2 moved to 22 Nov). Shorten the T1 feedback and the P14 practice; if a second is lost, make R2 a half-exam and fold exam technique into P16.
+- **If a Sunday is lost:** there is no flex slot left — it was used once when 3.2 moved to 22 Nov, then again when 4.1/4.2 took two meetings, and a third time when 27 Dec was lost outright. All three are now absorbed in the P3-onward re-plan (30 Dec) by folding 5.2 into 5.1 and halving both rehearsals. **No further slack remains**: a fourth lost Sunday means cutting a quiz or the gap-closing meeting (P11).
 - **Past exams:** use only items inside the focus. The index of past exams is in [`ministry-source/exam-index-python-a-he.pdf`](ministry-source/exam-index-python-a-he.pdf) (links only, so the teacher must download them). Older exams can include `while`, strings or functions with parameters; mark or replace those items before use. Check the aids sheet (דף עזר) of the relevant year.
 - **Pass line before rehearsal:** T2 average and a per-chapter table decide what P12 covers.
 
@@ -68,9 +71,9 @@ Totals: 9 meetings of new material (3.2, 4.1–4.3, 5.1, 5.2, 7.1, 7.2, function
 
 | Item | For meeting | Status |
 |---|---|---|
-| Trimmed decks and briefs for 4.1–4.3, 5.1–5.2, 7.1–7.2, functions (no Turtle, no `not`) | P2–P10 | Not built; existing decks are pre-alignment |
-| Quizzes Q2, Q3 (Q1 exists) | P5, P10 | Not built |
-| Tests T1 and T2 with keys | P7, P11 | Not built |
-| Mixed labs and gap-closing stations | P7, P11, P12 | Not built |
-| Mock exam in mafmar format (if the past exams are unsuitable) and keys | P13, P15 | Not built |
-| Update `course-map.md` and `class-progress.md` to this order | — | Done 18 Nov, revised the same day for 3.2 on 22 Nov |
+| Trimmed decks and briefs for 4.4, 5.1–5.2, 7.1–7.2, functions (no Turtle, no `not`) | P4–P9 | 4.3 built; rest not built |
+| Quizzes Q2, Q3 (Q1 exists) | P5, P9 | Not built |
+| Tests T1 and T2 with keys | P6, P10 | Not built |
+| Mixed labs and gap-closing stations | P6, P10, P11 | Not built |
+| Mock exam in mafmar format (if the past exams are unsuitable) and keys | P12, P13 | Not built |
+| Update `course-map.md` and `class-progress.md` to this order | — | Done 18 Nov, revised 20 Nov (3.2→22 Nov), 30 Dec (P3-onward re-plan) |

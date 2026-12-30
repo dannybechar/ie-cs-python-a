@@ -51,11 +51,11 @@ Rows up to P3 are as actually taught (`class-progress.md`); P4 onward is the 30 
 | P11 | 21 Feb | T2 feedback and gap closing by weak topic (the former flex slot, reused again) | Short retake quizzes by topic |
 | P12 | 28 Feb | — | **Rehearsal R1**: half-exam under conditions (45 min) + immediate review (45 min) |
 | P13 | 7 Mar | R2 rehearsal + its own review, same meeting. **No new material.** (Aids sheet/logistics/Q&A moved to 14 Mar below, decided 30 Dec 2026, so this meeting stays just the rehearsal + review.) | **Rehearsal R2**: half-exam under conditions (45 min) |
-| — | 14 Mar | **Final review & logistics meeting** (decided 30 Dec 2026, using the slot recovered from 27 Dec): aids sheet (דף עזר), exam-day logistics, quick-fire per-chapter Q&A. No new material. **Not yet built.** | — |
+| — | 14 Mar | **Final review & logistics meeting** (decided 30 Dec 2026, using the slot recovered from 27 Dec): aids sheet (דף עזר, built 30 Dec 2026), exam-day logistics, quick-fire per-chapter Q&A. No new material. **Logistics/Q&A content not yet built.** | — |
 
 Totals: 9 meetings of new material before 15 Mar (3.2, 4.3, 4.4, 5.1+5.2, 7.1, 7.2, functions — 4.3 now counted as taught, not re-taught), 2 tests (T1, T2), 3 quizzes (Q1–Q3), 2 half-length rehearsals (each paired with its own review in the same meeting), 1 gap-closing meeting, plus 1 free Sunday (14 Mar) not yet assigned.
 
-**Trade-off:** both rehearsals are still 45-minute half-exams instead of full 90-minute simulations, each immediately followed by review rather than reviewed the following week — this was set when 27 Dec was still thought lost. **Decided 30 Dec 2026:** rather than rebuild the already-built R1/R2 mock materials to full length, the recovered 14 Mar slot is spent decompressing P13 instead — moving its aids-sheet/logistics/Q&A content to its own dedicated final meeting. A full-length rehearsal remains an option the teacher can still choose instead, but isn't the default now.
+**Trade-off:** both rehearsals are still 45-minute half-exams instead of full 90-minute simulations, each immediately followed by review rather than reviewed the following week — this was set when 27 Dec was still thought lost. **Decided 30 Dec 2026:** rather than rebuild the already-built R1/R2 mock materials to full length, the recovered 14 Mar slot is spent decompressing P13 instead — moving its aids-sheet/logistics/Q&A content to its own dedicated final meeting. **Confirmed 30 Dec 2026 (same day, review follow-up):** the real exam is 90 minutes with an open syntax reference sheet (דף עזר) permitted — the teacher explicitly chose to keep this order (sheet introduced 14 Mar, after both 45-minute rehearsals) rather than move the sheet earlier so a rehearsal could use it. Neither rehearsal simulates full exam length or uses the aids sheet; this is accepted, not an open question.
 
 ## 4. Rules of the plan
 
@@ -72,14 +72,16 @@ Totals: 9 meetings of new material before 15 Mar (3.2, 4.3, 4.4, 5.1+5.2, 7.1, 7
 3. Is the `% `-and-`//` content in 3.1 and 3.2 enough, or does it need a practice sheet?
 4. Is 6 Dec really free, and is there any known closure (semester end, trips, exams in other subjects)?
 
-## 6. Material to build (not done yet)
+## 6. Material to build
+
+Status as of 30 Dec 2026 (the "materials pass" built decks/labs/homework/keys for every P4–P13 meeting the same day; see `class-progress.md`'s "Materials pass, 30 Dec 2026" entry) — this table was last current on 29 Dec and is kept for history, not as the live status; `course-map.md`'s per-row ✅/❌ marks are the live source.
 
 | Item | For meeting | Status |
 |---|---|---|
-| Trimmed decks and briefs for 4.4, 5.1–5.2, 7.1–7.2, functions (no Turtle, no `not`) | P4–P9 | 4.3 built; rest not built |
-| Quizzes Q2, Q3 (Q1 exists) | P5, P9 | Not built |
-| Tests T1 and T2 with keys | P6, P10 | Not built |
-| Mixed labs and gap-closing stations | P6, P10, P11 | Not built |
-| Mock exam in mafmar format (if the past exams are unsuitable) and keys | P12, P13 | Not built |
-| Final review & logistics materials (aids sheet, Q&A, quick-fire per-chapter review) | 14 Mar | Not built (meeting decided 30 Dec 2026; content not yet written) |
-| Update `course-map.md` and `class-progress.md` to this order | — | Done 18 Nov, revised 20 Nov (3.2→22 Nov), 30 Dec (P4-onward re-plan), 30 Dec (27 Dec/4.3 correction + one-week shift), 30 Dec (14 Mar decision + post-exam calendar/mapping draft) |
+| Trimmed decks and briefs for 4.4, 5.1–5.2, 7.1–7.2, functions (no Turtle, no `not`) | P4–P9 | ✅ Built 30 Dec 2026, not yet teacher-reviewed |
+| Quizzes Q2, Q3 (Q1 exists) | P5, P9 | ✅ Built 30 Dec 2026 |
+| Tests T1 and T2 with keys | P6, P10 | ✅ Built 30 Dec 2026 |
+| Mixed labs and gap-closing stations | P6, P10, P11 | ✅ Built 30 Dec 2026 (P11 mostly stub, fillable only after T2 is graded) |
+| Mock exam in mafmar format (if the past exams are unsuitable) and keys | P12, P13 | ✅ Built 30 Dec 2026 (no usable past exam found; built as a mock) |
+| Final review & logistics materials (aids sheet, Q&A, quick-fire per-chapter review) | 14 Mar | ✅ Aids sheet built 30 Dec 2026 (`units/u5-loops/assessment/exam-aids-sheet-he.html`); exam-day logistics and the per-chapter Q&A content are still not written |
+| Update `course-map.md` and `class-progress.md` to this order | — | Done 18 Nov, revised 20 Nov (3.2→22 Nov), 30 Dec (P4-onward re-plan), 30 Dec (27 Dec/4.3 correction + one-week shift), 30 Dec (14 Mar decision + post-exam calendar/mapping draft), 30 Dec (materials pass, review follow-up) |

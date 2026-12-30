@@ -23,13 +23,16 @@ Commit: `51122ab`.
 | 15 | U2.2 dashed-road trace: deleting the second `pendown()` claimed only 1 dash survives | Corrected to 2 — the first two dashes are drawn before the deleted line is ever reached; only the third is lost | same file |
 | 16 | U3: quiz and deck notes (22/29 Nov, already taught and graded) teach `char` as a real separate Python type | Added a dated teacher-only note that Python has no `char` type (a character is a length-1 `str`) without touching the historical quiz/deck content or any recorded grade | `quiz-5q-nov29-key-he.md`, `L02-consolidation-deck-notes-he.md` |
 
-## Not changed — the review's own deferred items, need the teacher's call
+## The 6 deferred decisions — resolved by the teacher, 30 Dec 2026 (same day)
 
-- **`not` in Q2/T1/T2/R1/R2:** strip from scoring, or keep as a separately labelled full-course extension. Touches already-recorded grades.
-- **Turtle "teaching approach" vs. mock-exam scope:** the review flags the focus PDF's red-text exclusion but notes it needs Ministry clarification, not a unilateral repo change.
-- **Official exam duration/format/permitted aids:** not something this review or this repo can establish.
-- **Whether 20 Jun 2027 is a real teaching day** (last-day/ceremony risk, already flagged in `course-map.md`).
-- **Relabeling all 33 built labs/homework** from "5 mandatory questions" to "core + enrichment" (§9's חובה/תרגול נוסף/אתגר scheme) — a real scope change across every lesson, not a wording fix.
-- **Rewriting P4–P13 teacher-notes time budgets** to the review's proposed minute-by-minute splits — the review itself calls these proposals, not approved edits, and some differ from the mapping already built and committed in `aff12fc`.
+- **`not` in Q2/T1/T2/R1/R2:** **kept scored as-is.** No change.
+- **Turtle vs. the focus PDF's exclusions:** **checked, not changed.** T2 Q12 (`for`/`range`), R1 Q10 (`if`/`elif`/`else`/`and`), R2 Q10 (no-parameter functions) — none combine Turtle with an actually-excluded construct (`not`, `while`, nested loops, strings, random, params/global, events). See `course-map.md`'s exam-scope bullet.
+- **Official exam duration/format/permitted aids:** **confirmed — 90 minutes, open syntax reference sheet (דף עזר) permitted.** The sheet is now built: [`units/u5-loops/assessment/exam-aids-sheet-he.html`](../../../units/u5-loops/assessment/exam-aids-sheet-he.html), scoped to the taught pre-exam material only. The teacher chose to keep its first use at the 14 Mar meeting (**kept current order**, not moved earlier) even though that means neither R1 nor R2 rehearses with it.
+- **Whether 20 Jun 2027 is a real teaching day:** **likely lost.** The post-exam mapping needs to shrink from 12 to 11 Sundays — a further merge/trim, not yet done; tracked separately (see `course-map.md`'s post-exam section once updated).
+- **Relabeling all 33 built labs/homework** into core/extra/challenge tiers: **declined — kept as-is**, all questions stay equally mandatory.
+- **Rewriting P4–P13 teacher-notes time budgets** to the review's proposed splits: **declined — the already-built mapping (committed in `aff12fc`) stands.**
+
+## Not actioned
+
 - **Visual/print QA of the Hebrew DOCX files in real Word/LibreOffice** — not possible in this environment.
 - The review's remaining P1/P2 backlog items (pacing-gate table, assessment-engineering checklist, §12's six open questions) are not actioned; they stay in `REVIEW-REPORT.md` for a later pass if the teacher wants one.

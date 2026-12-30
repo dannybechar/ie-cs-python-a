@@ -26,7 +26,7 @@ code{direction:ltr;unicode-bidi:isolate;background:var(--code);border-radius:4px
 <body>
 
 <h1>תרגול R2 – בתנאי בחינה (חצי מבחן)</h1>
-<div class="meta"><span>שם: ________________</span><span>כיתה: ______</span><span>45 דקות · בלי מחשב · 45 נקודות</span></div>
+<div class="meta"><span>שם: ________________</span><span>כיתה: ______</span><span>45 דקות · בלי מחשב · 53 נקודות</span></div>
 
 <div class="q">
 <h2><span>שאלה 1 — טיפוסים</span><span>4 נק׳</span></h2>
@@ -100,6 +100,30 @@ else:
 <p>כתבו פונקציה בשם <code>summary_check()</code>, עם הערה מעליה, שקולטת 4 מספרים (אחד בכל פעם) ומדפיסה: כמה מהם שליליים, ואת הערך הגדול ביותר מביניהם. זמנו אותה פעם אחת.</p>
 <p>בדקו עם -3, 8, -10, 15 — התשובה: 2 שליליים, מקסימום 15.</p>
 <div class="blank" style="min-height:100px"></div>
+</div>
+
+<div class="q">
+<h2><span>שאלה 10 — Turtle עם פונקציה</span><span>8 נק׳</span></h2>
+<pre>def draw_square():
+    for i in range(4):
+        turtle.forward(100)
+        turtle.right(90)
+
+
+def draw_roof():
+    for i in range(3):
+        turtle.forward(100)
+        turtle.left(120)
+
+
+def main():
+    draw_square()
+    draw_roof()
+
+
+main()</pre>
+<p><b>א.</b> כמה פעמים נקראת הפקודה <code>turtle.forward</code> בסך הכול כש-<code>main()</code> רץ? <span class="inline">&nbsp;</span></p>
+<p><b>ב.</b> מה סכום כל זוויות הפנייה (<code>turtle.right</code> ו-<code>turtle.left</code> יחד) כש-<code>main()</code> רץ? <span class="inline">&nbsp;</span></p>
 </div>
 
 </body>

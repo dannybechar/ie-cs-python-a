@@ -3,6 +3,8 @@
 Source of scope: [`ministry-source/focus-python-a-tashpaz-he.pdf`](ministry-source/focus-python-a-tashpaz-he.pdf) (the תשפ"ז focus document). Course status: [`../class-progress.md`](../class-progress.md), [`../course-map.md`](../course-map.md).
 Status: **approved by the teacher on 18 Nov 2026; P4 onward re-planned 30 Dec 2026** after 4.1/4.2 split into two meetings and the 27 Dec meeting was lost. Applies to Grade 7 and Grade 8 (same point in the course).
 
+> **Correction, 30 Dec 2026 (later the same day):** the teacher has confirmed Turtle combined with conditions/loops/algorithms **will** be on the mafmar exam, contrary to the "excluded" column below (which is not updated — it reflects how the focus document was read before this correction). No lesson was changed because of this: 4.4, 5.1/5.2, 7.1/7.2 and the P9 functions addendum stay Turtle-free, same as before. Instead, Turtle-combined practice was added to the pre-exam review meetings only — P10's mixed lab, the T2/R1/R2 tests, and P11's gap-closing stub. See `../course-map.md`'s coverage-gap table and `../units/u5-loops/teacher/` (P10/R1/R2 files) for what was actually added.
+
 ## 1. What is on the exam (from the focus document)
 
 | Focus ch. | On the exam | Excluded (red) | Repo meetings |

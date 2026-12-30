@@ -33,10 +33,10 @@ Teaching order from [`docs/plan-to-mafmar-2027-03-15.md`](docs/plan-to-mafmar-20
 | P7 | Jan 31 | T1 feedback + 7.1 counter | ⏳ | ⏳ | Built 30 Dec: Task 3 dropped (Unit 6 dependency), lab+key added |
 | P8 | Feb 7 | 7.2 accumulator, average, min/max | ⏳ | ⏳ | Built 30 Dec: donations task rebuilt without `while` (Unit 5.3 dependency) |
 | P9 | Feb 14 | **Q3 quiz** (Unit 7) + functions in exam scope (new addendum lesson) | ⏳ | ⏳ | Built 30 Dec: new L00 addendum lesson (no while/Turtle/8.2 edits), Q3 quiz+key written |
-| P10 | Feb 21 | Mixed lab + **T2 test** (all chapters, 60 min) | ⏳ | ⏳ | Built 30 Dec: mock T2 (no usable past exam found) + lab + key written |
-| P11 | Feb 28 | T2 feedback, gap closing (former flex slot, reused again) | ⏳ | ⏳ | Stubbed 30 Dec: structure only, fill in after T2 is graded |
-| P12 | Mar 7 | **R1** half-exam rehearsal (45 min) + immediate review, same meeting | ⏳ | ⏳ | Built 30 Dec: mock half-exam (9 Q, 45 pts) + key + review plan |
-| P13 | Mar 14 | **R2** half-exam rehearsal (45 min) + review, aids sheet, logistics, same meeting; no new material | ⏳ | ⏳ | Built 30 Dec: mock half-exam + key + review/aids/logistics plan |
+| P10 | Feb 21 | Mixed lab (3 stations incl. Turtle) + **T2 test** (all chapters incl. Turtle, 60 min) | ⏳ | ⏳ | Built 30 Dec: mock T2 (no usable past exam found) + lab + key written; Turtle question added same day (confirmed examined) |
+| P11 | Feb 28 | T2 feedback, gap closing (former flex slot, reused again) + fixed Turtle station | ⏳ | ⏳ | Stubbed 30 Dec: structure only, fill in after T2 is graded, except the Turtle station (fixed, not T2-contingent) |
+| P12 | Mar 7 | **R1** half-exam rehearsal (45 min, incl. Turtle) + immediate review, same meeting | ⏳ | ⏳ | Built 30 Dec: mock half-exam (10 Q, 51 pts incl. Turtle) + key + review plan |
+| P13 | Mar 14 | **R2** half-exam rehearsal (45 min, incl. Turtle) + review, aids sheet, logistics, same meeting; no new material | ⏳ | ⏳ | Built 30 Dec: mock half-exam (10 Q, 53 pts incl. Turtle) + key + review/aids/logistics plan |
 | — | **Mar 15** | **Mafmar exam** | | | |
 | after | from Mar 21 | 5.3, 5.4, 6.1–6.4, 7.3, 8.1, 8.3, 8.4, 9.1–9.6 | ⏳ | ⏳ | Not examined on 15 Mar; see the course map |
 

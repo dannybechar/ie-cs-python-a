@@ -1,7 +1,11 @@
 # Unit 5.1 — Repetition and Loops
 
 ## Grade 7 / Python A · Lesson Strategy v1
-### Topic: Why Loops — `for` and `range`
+### Topic: Why Loops — `for` and `range`, with `range`'s step folded in
+
+> **Correction, 2026-12-30 (exam-first re-plan):** this meeting is now Sun 17 Jan 2027 (plan ID P5), and it is no longer 5.1 alone. The 27 Dec meeting was lost outright and 4.1/4.2 had already taken two meetings instead of one, leaving a 3-slot deficit against the 11 Sundays left before 15 Mar. One of the three slots recovered: **5.2's range-with-a-step is folded into this meeting as a short extension** (§6a below) instead of getting its own 90-minute meeting, and the meeting closes with the **Q2 quiz** (Unit 4, 15 min) instead of a spoken exit check. 5.2's own full lesson page (`L02-range-with-step.md`) is **not used before the exam** — its Turtle tasks (polygon, spiral, star) and the Boom-7/sequences extras stay there, parked for whenever Unit 5 gets its remaining time post-exam (tracked in `course-map.md`'s coverage-gap table, same as 4.4's deferred Turtle task). Also: student-facing tasks below drop the function-wrapper wording ("כתבו פונקציה בשם X()"), per the Unit 4.3/4.4 precedent — functions aren't taught until Unit 8. The §6/§7 minute tables below are the **original** v1 plan (45 knowledge + 45 lab, no step extension, no quiz) and are superseded by the retimed table immediately after this note.
+>
+> **Retimed for P5 (90 min total):** 0–40 knowledge+guided (5.1 core, trimmed ~5 min by merging the loop-variable and running-total traces into one demo) · 40–46 lab warm-up (why only one number) · 46–53 Task 1 (six lines) · 53–62 Task 2 (sum to n, trimmed from 14 to 9 min) · 62–73 **range-with-a-step extension**, Turtle-free (step/negative-step table, one write task: countdown) · 73–75 document and save · 75–90 **Q2 quiz** (Unit 4, 15 min, replaces the spoken exit check). Task 3 (times table, was 74–82) drops from in-class — optional take-home only, same as it already was reduced to "optional."
 
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
@@ -17,8 +21,8 @@
 
 | Meeting | Focus | Theory / practice minutes |
 |---|---|---|
-| **5.1 (this)** | **why repeat → `for` + `range(n)` → loop variable → trace → running total** | 45 / 45 |
-| 5.2 | `range(start, stop, step)`, countdown, Turtle polygons and spirals | 0 / 90 |
+| **5.1 (this)** | **why repeat → `for` + `range(n)` → loop variable → trace → running total → `range` with a step (short, from 5.2) → Q2 quiz** | 45 / 45 (+ step extension, not in the official split) |
+| 5.2 (not met before the exam) | Turtle polygons/spirals/star, Boom-7, sequences — the rest of 5.2 beyond the step basics taught above | 0 / 90 |
 | 5.3 | `while`: condition, update, endless loop, input until valid, sentinel, for vs while | 45 / 45 |
 | 5.4 | loops inside loops, rolling execution, unit checkpoint | 0 / 90 |
 
@@ -41,7 +45,7 @@ From the Ministry program, Chapter 5 (python-a.pdf p.11–12):
 Official topics and minutes used: "why repetition" (45 theory) + 45 practice of "bounded and conditional repetition".
 
 ### Deliberate exclusions
-`range` with a step (5.2), `while` (5.3), nested loops (5.4). `+=` is **recognition only**: students read `total += number` as "the same as `total = total + number`"; the long form stays the main form and the one students write first (approved deviation, teacher ruling 2026-11-13; the ministry decks and exam items use `+=`). From 5.1 on, `+=` may appear in Units 5–9.
+`while` (5.3), nested loops (5.4), Turtle (exam-first order — the step extension below is plain print/countdown, no polygons). `+=` is **recognition only**: students read `total += number` as "the same as `total = total + number`"; the long form stays the main form and the one students write first (approved deviation, teacher ruling 2026-11-13; the ministry decks and exam items use `+=`). From 5.1 on, `+=` may appear in Units 5–9.
 
 ---
 
@@ -95,11 +99,11 @@ Official topics and minutes used: "why repetition" (45 theory) + 45 practice of 
 
 ---
 
-# 7. Second 45 Minutes — Lab
+# 7. Lab and Step Extension (retimed for P5, 40–90)
 
-Starter: [`Loops_Starter.py`](../exercises/Loops_Starter.py). Reference: [`Loops_Reference.py`](solutions/Loops_Reference.py).
+Starter: [`Loops_Starter.py`](../exercises/Loops_Starter.py). Reference: [`Loops_Reference.py`](solutions/Loops_Reference.py). Student-facing wording below says "כתבו קוד ש..." not "כתבו פונקציה בשם X()" (functions aren't taught until Unit 8) — the reference solution keeps one function per task for the teacher's own use.
 
-## 45–52 — Warm-up: why only one number?
+## 40–46 — Warm-up: why only one number?
 
 ```python
 # Warm-up: why does this print only one number?
@@ -108,30 +112,36 @@ for i in range(4):
 print(value)
 ```
 
-Predict, then run → `6`. The `print` is outside the loop, so it runs once, after the last round. Fix: indent it → `0 2 4 6`.
+Predict, then run → `6`. The `print` is outside the loop, so it runs once, after the last round. Fix: write it again with `print` indented into the loop → `0 2 4 6`. (Framed as "write it yourself", not "find the bug in given code" — the no-debug-task rule applies to lesson tasks too, not just labs.)
 
-## 52–60 — Task 1: `fun_lines()`
+## 46–53 — Task 1: six lines
 
 Print `Python is fun` six times with the round number from 1: `1 Python is fun` … `6 Python is fun` (`print(i + 1, "Python is fun")`).
 
-## 60–74 — Task 2: `sum_to_n()`
+## 53–62 — Task 2: sum to n
 
-Read `n`; add 1 + 2 + … + n, printing `number = … total = …` each round and `Final total: …` at the end. Tests: 5 → 15, 10 → 55. Last 2 minutes: rewrite the total line as `total += number` and check that the output does not change (`sum_to_n_short()` in the reference).
+Read `n`; add 1 + 2 + … + n, printing `number = … total = …` each round and `Final total: …` at the end. Tests: 5 → 15, 10 → 55. Last 1–2 minutes: rewrite the total line as `total += number` and check that the output does not change (`sum_to_n_short()` in the reference). (Trimmed from 14 to 9 min to make room for the step extension and the quiz.)
 
-## 74–82 — Task 3 (challenge): `times_table()`
+## 62–73 — Step extension (from 5.2, Turtle-free)
 
-Read a number and print its table from 1 to 10: `7 x 1 = 7` … `7 x 10 = 70`. (Optional; reduced from 10 to 8 minutes. Whoever does not finish continues at home.)
+New content, not a repeat of the knowledge block. Show the table:
 
-## 82–85 — Document and save
+| Range | Values |
+|---|---|
+| `range(1, 10, 3)` | 1, 4, 7 |
+| `range(5, 0, -1)` | 5, 4, 3, 2, 1 |
+
+Say once: a negative step counts down; `stop` is still never included. Task (write, not given-code-to-fix): read `n`, count down from `n` to 1, then print `Launch!`. Test with 5 and 1. (The polygon/spiral/star Turtle tasks, the Boom-7 challenge and the `sequences()` task from 5.2's own full lesson page are **not** taught here — parked for post-exam, see the correction note at the top of this file.)
+
+## 73–75 — Document and save
 
 Save As `G7_U5_M1_Loops_<Name>.py`.
 
-## 85–90 — Exit check
+## 75–90 — Q2 quiz (Unit 4, 15 min)
 
-1. Which values does `range(3)` give? (0, 1, 2)
-2. What does the indentation mark? (the lines that repeat — the loop body)
-3. Where do we set `total = 0`? (before the loop)
-4. What does `total += 5` mean? (`total = total + 5`)
+Replaces the spoken exit check. Student file: [`../../u4-conditional-execution/assessment/q2-quiz-he.html`](../../u4-conditional-execution/assessment/q2-quiz-he.html); key: [`../../u4-conditional-execution/teacher/q2-quiz-key-he.md`](../../u4-conditional-execution/teacher/q2-quiz-key-he.md). Covers 4.1–4.4 (comparisons, `and`/`or`/`not`, `if`/`else`, compound/rolling conditions) — nothing from today's loop content, since it closes out Unit 4.
+
+**Take-home (0 class minutes):** Task 3 (times table, challenge — same content as the v1 plan's in-class optional task, now homework-only) plus the parked 5.2 extras above.
 
 ---
 
@@ -144,12 +154,14 @@ Save As `G7_U5_M1_Loops_<Name>.py`.
 | `total = 0` inside the loop | It resets every round — set it before |
 | An unindented line repeats | Only the indented body repeats |
 | The loop variable must be `i` | Any name: `number`, `side`, `row` |
+| A negative step counts up, or `range(5, 0, -1)` includes 0 | Negative step counts down; `stop` (0 here) is still never included |
 
 ---
 
-# 9. Assessment Evidence (formative)
+# 9. Assessment Evidence (formative + Q2)
 
 - Predictions (warm-up, `range` values, running-total trace)
 - Warm-up bug explained and fixed
 - `sum_to_n()` tested with 5 and 10; the `+=` form gives the same output
-- Exit check
+- Countdown task tested with 5 and 1
+- **Q2 quiz** (Unit 4, summative) closes the meeting — see §7

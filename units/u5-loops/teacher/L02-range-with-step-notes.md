@@ -3,6 +3,8 @@
 ## Grade 7 / Python A · Lesson Strategy v1
 ### Topic: `range(start, stop, step)` and Turtle
 
+> **Correction, 2026-12-30 (exam-first re-plan):** this meeting is **not taught as its own meeting before the 15 Mar exam**. The 30 Dec re-plan folds only the basic step/negative-step idea and a Turtle-free countdown task into the 5.1 meeting (P5, `L01-for-loops-notes.md` §7) to close a 3-meeting deficit. Everything else here — the polygon/spiral/star Turtle tasks, Boom-7, `sequences()` — is parked for whenever Unit 5 gets its remaining time post-exam (tracked in `course-map.md`'s coverage-gap table). This file's own plan below (v1, full 90 min) is kept for that later use, not for P5.
+
 **Status:** Approved by the teacher  
 **Duration:** 90 minutes  
 **Structure:** Lab + Lab (26 min guided practice, then 64 min lab)  

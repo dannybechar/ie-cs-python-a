@@ -35,15 +35,24 @@ def sum_to_n_short():
     print("Final total:", total)
 
 
-# Task 3 (challenge): the multiplication table of one number
+# Task 3 (challenge, take-home only after the 2026-12-30 re-plan): the multiplication table of one number
 def times_table():
     number = int(input("Number: "))
     for i in range(1, 11):
         print(number, "x", i, "=", number * i)
 
 
+# Step extension (from 5.2, folded in 2026-12-30): countdown with a negative step
+def countdown():
+    n = int(input("n: "))
+    for number in range(n, 0, -1):
+        print(number)
+    print("Launch!")
+
+
 # fixed_warmup()
 # fun_lines()
 # sum_to_n()
 # sum_to_n_short()
-times_table()
+# times_table()
+countdown()

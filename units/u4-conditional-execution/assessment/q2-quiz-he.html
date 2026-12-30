@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בוחן קצר Q2 – יחידה 4</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--fg:#1d2433;--muted:#5a6478;--accent:#1f5fbf;--line:#9aa5bd;--code:#eef1f8}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:18px/1.45 "Segoe UI",Arial,sans-serif;max-width:900px;margin:0 auto;padding:18px}
+h1{font-size:1.4em;text-align:center;margin:.2em 0}
+.meta{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:16px;font-size:.95em}
+.meta span{border-bottom:1px solid var(--muted);padding:0 4px 2px}
+.q{border:2px solid var(--line);border-radius:10px;margin:0 0 18px;padding:10px 16px;break-inside:avoid}
+.q h2{font-size:1.05em;color:var(--accent);margin:0 0 6px;display:flex;justify-content:space-between}
+table{border-collapse:collapse;margin:.4em 0;width:100%}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+th{background:var(--code)}
+pre{direction:ltr;text-align:left;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:.3em 0;font:.95em/1.35 Consolas,"Courier New",monospace}
+code{direction:ltr;unicode-bidi:isolate;background:var(--code);border-radius:4px;padding:0 4px;font-family:Consolas,"Courier New",monospace}
+.blank{border:1px dashed var(--muted);border-radius:6px;min-height:28px;margin:4px 0}
+@media print{body{font-size:14pt}.q{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<h1>בוחן קצר Q2 – יחידה 4: ביצוע מותנה</h1>
+<div class="meta"><span>שם: ________________</span><span>כיתה: ______</span><span>15 דקות · בלי מחשב · 20 נקודות</span></div>
+
+<div class="q">
+<h2><span>שאלה 1 — השוואות</span><span>4 נק׳</span></h2>
+<p>נתון <code>x = 15</code>. כתבו <code>True</code> או <code>False</code> לכל ביטוי:</p>
+<table><tr><th><code>x &gt; 10</code></th><th><code>x &lt; 10</code></th><th><code>x == 15</code></th><th><code>x != 20</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 2 — and / or / not</span><span>4 נק׳</span></h2>
+<p>נתון <code>a = True</code>, <code>b = False</code>. כתבו <code>True</code> או <code>False</code> לכל ביטוי:</p>
+<table><tr><th><code>a and b</code></th><th><code>a or b</code></th><th><code>not a</code></th><th><code>not b</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 3 — if/else</span><span>4 נק׳</span></h2>
+<pre>if score >= 60:
+    print("Passed")
+else:
+    print("Try again")</pre>
+<p>מה מודפס עבור כל ערך של <code>score</code>?</p>
+<table><tr><th><code>score = 59</code></th><th><code>score = 60</code></th><th><code>score = 75</code></th><th><code>score = 100</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 4 — תנאי מורכב</span><span>4 נק׳</span></h2>
+<p>נתון <code>age = 14</code>, <code>has_ticket = "yes"</code>. כתבו <code>True</code> או <code>False</code> לכל ביטוי:</p>
+<table><tr><th><code>age &gt;= 12 and has_ticket == "yes"</code></th><th><code>age &gt;= 18 and has_ticket == "yes"</code></th><th><code>age &gt;= 18 or has_ticket == "yes"</code></th><th><code>age &lt; 12 or has_ticket == "no"</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<div class="q">
+<h2><span>שאלה 5 — תנאי מתגלגל</span><span>4 נק׳</span></h2>
+<pre>if battery >= 70:
+    print("Green")
+elif battery >= 30:
+    print("Yellow")
+else:
+    print("Red")</pre>
+<p>מה מודפס עבור כל ערך של <code>battery</code>?</p>
+<table><tr><th><code>battery = 90</code></th><th><code>battery = 50</code></th><th><code>battery = 20</code></th><th><code>battery = 70</code></th></tr>
+<tr><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+</body>
+</html>

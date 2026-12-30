@@ -24,8 +24,8 @@ The unit's background paper (`background-paper.md`) is **not yet added**; it is 
 
 | # | Lesson (Hebrew lab brief as `.md`; HTML deck; slide PDF) | Level (theory / practice min) | Review status |
 |---|---|---|---|
-| 1 | **Unit 5.1 — Repetition and Loops** · Why Loops — `for` and `range`<br>[md](lessons/L01-for-loops.md) · [html](lessons/L01-for-loops.html) · [slides PDF](lessons/L01-for-loops/slides-he.pdf) | 45 / 45 | Approved by the teacher |
-| 2 | **Unit 5.2 — Repetition and Loops** · `range(start, stop, step)` and Turtle<br>[md](lessons/L02-range-with-step.md) · [html](lessons/L02-range-with-step.html) · [slides PDF](lessons/L02-range-with-step/slides-he.pdf) | 0 / 90 | Approved by the teacher |
+| 1 | **Unit 5.1 — Repetition and Loops** · Why Loops — `for`, `range` and `range` with a step<br>[md](lessons/L01-for-loops.md) · [html](lessons/L01-for-loops.html) · [slides PDF](lessons/L01-for-loops/slides-he.pdf) | 45 / 45 (+ step extension) | Approved v1 plan; retimed 2026-12-30 to fold in 5.2's step basics + close with the Q2 quiz (exam-first re-plan) — not yet re-reviewed |
+| 2 | **Unit 5.2 — Repetition and Loops** · `range(start, stop, step)` and Turtle<br>[md](lessons/L02-range-with-step.md) · [html](lessons/L02-range-with-step.html) · [slides PDF](lessons/L02-range-with-step/slides-he.pdf) | 0 / 90 | Approved v1 plan, but **not taught as its own meeting before the exam** (2026-12-30) — only its step basics, folded into 5.1; the rest (Turtle, Boom-7, `sequences()`) waits for post-exam time |
 | 3 | **Unit 5.3 — Repetition and Loops** · Until the Job Is Done — the `while` Loop<br>[md](lessons/L03-until-the-job-is-done.md) · [html](lessons/L03-until-the-job-is-done.html) · [slides PDF](lessons/L03-until-the-job-is-done/slides-he.pdf) | 45 / 45 | Approved by the teacher |
 | 4 | **Unit 5.4 — Repetition and Loops** · Loops Inside Loops — Nesting, Rolling Execution and the Unit Checkpoint<br>[md](lessons/L04-loops-inside-loops.md) · [html](lessons/L04-loops-inside-loops.html) · [slides PDF](lessons/L04-loops-inside-loops/slides-he.pdf) | 0 / 90 | Approved by the teacher |
 
@@ -57,12 +57,13 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 | Meeting | Type | File | What it is |
 |---|---|---|---|
 | **Unit** | Strategy | [`unit-strategy.md`](unit-strategy.md) | Official scope, topics, hours and the meeting breakdown |
-| **5.1** Why Loops | Lesson | [`teacher/L01-for-loops-notes.md`](teacher/L01-for-loops-notes.md) | Lesson plan (includes `+=` as recognition) |
-|  | Exercise | [`lessons/L01-for-loops.md`](lessons/L01-for-loops.md) | Hebrew lab brief |
+| **5.1** Why Loops (+ 5.2's step basics, 2026-12-30) | Lesson | [`teacher/L01-for-loops-notes.md`](teacher/L01-for-loops-notes.md) | Lesson plan (includes `+=` as recognition, a Turtle-free `range`-with-a-step extension, and closes with the Q2 quiz — see the correction note at the top) |
+|  | Exercise | [`lessons/L01-for-loops.md`](lessons/L01-for-loops.md) | Hebrew lab brief (function-wrapper wording dropped, per the Unit 4 precedent) |
 |  | Exercise | [`Loops_Starter.py`](exercises/Loops_Starter.py) | Warm-up: `print` outside the loop |
-|  | Exercise | [`Loops_Reference.py`](teacher/solutions/Loops_Reference.py) | Solutions, one function per task, plus the `+=` form |
-|  | Lesson | [`lessons/L01-for-loops/slides-he.pdf`](lessons/L01-for-loops/slides-he.pdf) | Hebrew slide deck (20 slides, NotebookLM, patched) |
-| **5.2** `range` with a Step | Lesson | [`teacher/L02-range-with-step-notes.md`](teacher/L02-range-with-step-notes.md) | Lesson plan (includes the `end` block and `for` + `if %`) |
+|  | Exercise | [`Loops_Reference.py`](teacher/solutions/Loops_Reference.py) | Solutions, one function per task, plus the `+=` form and `countdown()` (the folded-in step task) |
+|  | Lesson | [`lessons/L01-for-loops/slides-he.pdf`](lessons/L01-for-loops/slides-he.pdf) | Hebrew slide deck (20 slides, NotebookLM, patched) — **pre-alignment**, doesn't show the step extension yet |
+|  | Assessment | [`../u4-conditional-execution/assessment/q2-quiz-he.html`](../u4-conditional-execution/assessment/q2-quiz-he.html) | **Q2 quiz** (Unit 4 content — filed under Unit 4's assessment folder, administered at the close of this meeting); key: [`../u4-conditional-execution/teacher/q2-quiz-key-he.md`](../u4-conditional-execution/teacher/q2-quiz-key-he.md) |
+| **5.2** `range` with a Step — **not taught as its own meeting before the exam** (2026-12-30); only its step basics, above | Lesson | [`teacher/L02-range-with-step-notes.md`](teacher/L02-range-with-step-notes.md) | Lesson plan (includes the `end` block and `for` + `if %`) — kept for post-exam use |
 |  | Exercise | [`lessons/L02-range-with-step.md`](lessons/L02-range-with-step.md) | Hebrew lab brief |
 |  | Exercise | [`Ranges_Starter.py`](exercises/Ranges_Starter.py) | Task 1: a `range` boundary bug |
 |  | Exercise | [`Ranges_Reference.py`](teacher/solutions/Ranges_Reference.py) | Solutions, one function per task, plus `end`, multiples, 7-boom, one-line countdown |

@@ -43,6 +43,7 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 | [`teacher/L02-connectives-lab-key-he.md`](teacher/L02-connectives-lab-key-he.md) | Answer key and scoring for the 4.2 lab worksheet |
 | [`teacher/L03-if-else-lab-key-he.md`](teacher/L03-if-else-lab-key-he.md) | Answer key and scoring for the 4.3 lab worksheet |
 | [`teacher/L04-compound-conditions-lab-key-he.md`](teacher/L04-compound-conditions-lab-key-he.md) | Answer key and scoring for the 4.4 lab worksheet |
+| [`teacher/q2-quiz-key-he.md`](teacher/q2-quiz-key-he.md) | Answer key and scoring for the Q2 quiz (closes Unit 4; administered at the start of Unit 5's P5 meeting) |
 | [`teacher/L03-if-else-board-answers.md`](teacher/L03-if-else-board-answers.md) | Reveal content for `lessons/L03-if-else.html`'s in-class board mode (keypress/click to reveal); sourced from the notes above, never printed or shown to students |
 | [`teacher/solutions/`](teacher/solutions) | 5 reference solutions (`*_Reference.py` and extras) |
 
@@ -86,3 +87,7 @@ The `.html` decks are generated from the `.md` lesson pages by [`tools/lesson-de
 |  | Exercise | [`Conditions_Reference.py`](teacher/solutions/Conditions_Reference.py) | Solutions to all 4.4 tasks, one function per task (`classify_shape()` is Task 2 as actually taught; `draw_shape()` is the parked Turtle version) |
 |  | Lesson | [`lessons/L04-compound-conditions/slides-he.pdf`](lessons/L04-compound-conditions/slides-he.pdf) | Hebrew slide deck (16 slides, NotebookLM, patched) — **pre-alignment**, still shows the Turtle task; see [`deck-sheet-backlog.md`](../../docs/ministry-program/deck-sheet-backlog.md) |
 |  | Assessment | [`assessment/L04-compound-conditions-lab-he.docx`](assessment/L04-compound-conditions-lab-he.docx) (four questions) | Same plain layout/format as the other Unit 4 labs (no boxes/tables/ruled lines, no printed time budget or points, write-new-code-only questions, Turtle-free); key: [`teacher/L04-compound-conditions-lab-key-he.md`](teacher/L04-compound-conditions-lab-key-he.md) |
+
+## Unit 4 quiz (Q2)
+
+Added 2026-12-30 (exam-first re-plan). A 15-minute written quiz (no computer, 20 points, five questions of 4 points — same boxed/bordered HTML style as Unit 3's Q1, a different artifact type from the plain-layout lab worksheets above) closing the whole unit: one question per lesson (4.1 comparisons, 4.2 `and`/`or`/`not`, 4.3 `if`/`else`, 4.4 compound and rolling conditions — two questions). It is **administered at the end of Unit 5's P5 meeting** (17 Jan 2027), right after 4.4, not in a Unit 4 meeting — there wasn't a spare Unit 4 slot left to give it its own time. Sheet: [`assessment/q2-quiz-he.html`](assessment/q2-quiz-he.html); key: [`teacher/q2-quiz-key-he.md`](teacher/q2-quiz-key-he.md).

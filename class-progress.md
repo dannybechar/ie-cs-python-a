@@ -27,8 +27,8 @@ Teaching order from [`docs/plan-to-mafmar-2027-03-15.md`](docs/plan-to-mafmar-20
 | P2 | ~~Nov 29~~ Dec 13 | 4.1 Boolean expressions — comparisons | ✅ | ✅ | Moved a week (24 Nov); only 4.1 was covered — 4.2 did not fit and moved to P2b |
 | P2b | Dec 20 | 4.2 Boolean expressions — `and`/`or`/`not` (connectives) | ✅ | ✅ | Added 19 Dec, split off from P2 |
 | P3 | ~~Dec 27~~ Jan 3 | 4.3 `if`, `if/else` | ▶ | ▶ | Slipped (30 Dec): the planned 27 Dec meeting did not happen |
-| P4 | Jan 10 | 4.4 compound conditions, `elif` | ⏳ | ⏳ | No Turtle, no `not` |
-| P5 | Jan 17 | 5.1 `for`/`range` + **5.2 range-with-a-step folded in** + **Q2 quiz** (Unit 4) | ⏳ | ⏳ | Re-planned 30 Dec: 5.2 merged in to recover a slot |
+| P4 | Jan 10 | 4.4 compound conditions, `elif` | ⏳ | ⏳ | Built 30 Dec: Turtle task replaced, lab+key added; no `not` |
+| P5 | Jan 17 | 5.1 `for`/`range` + **5.2 range-with-a-step folded in** + **Q2 quiz** (Unit 4) | ⏳ | ⏳ | Built 30 Dec: lesson retimed, countdown task added, Q2 quiz+key written |
 | P6 | Jan 24 | Mixed lab + **T1 test** (Units 3–5, 45 min) | ⏳ | ⏳ | |
 | P7 | Jan 31 | T1 feedback + 7.1 counter | ⏳ | ⏳ | |
 | P8 | Feb 7 | 7.2 accumulator, average, min/max | ⏳ | ⏳ | |

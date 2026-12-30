@@ -58,12 +58,86 @@ padding:0;overflow:visible;page-break-after:always;break-after:page}
 <main><div class="stage">
 <section class="slide">
 <h1>יחידה 5.1 – ביצוע חוזר</h1>
-<p>כיתה ז׳ · Python A · <strong>לולאת for ו-range</strong></p>
+<p>כיתה ז׳ · Python A · <strong>לולאת for, range ו-range עם צעד</strong></p>
 <p><strong>קוראים ← חוזים ← מריצים ← בודקים ← מתקנים</strong></p>
 <div class="alert important">
 <p><span class="t">IMPORTANT</span></p>
 <p>מתארים את הפעולה פעם אחת, וקובעים כמה פעמים לחזור עליה.</p>
 </div>
+</section>
+<section class="slide">
+<h2>1. חימום: למה רק מספר אחד?</h2>
+<p>המורה מדגים/ה על המחשב:</p>
+<pre><code class="language-python"># Warm-up: why does this print only one number?
+for i in range(4):
+    value = i * 2
+print(value)
+</code></pre>
+<div dir="rtl">
+<p>חזו מה יודפס, ואז המורה ירוץ. למה רק מספר אחד הודפס, ולא ארבעה?</p>
+</div>
+<p>כתבו קוד משלכם שמחשב <code>value = i * 2</code> עבור <code>i</code> בטווח 0 עד 3, ומדפיס את <strong>כל ארבעת</strong> הערכים (לא רק את האחרון). בדקו שקיבלתם 0, 2, 4, 6.</p>
+</section>
+<section class="slide">
+<h2>2. משימה 1: שש שורות</h2>
+<div dir="rtl">
+<p>כתבו קוד שמדפיס שש פעמים <code>Python is fun</code>, עם מספר הסבב החל מ-1:</p>
+</div>
+<pre><code class="language-text">1 Python is fun
+2 Python is fun
+...
+6 Python is fun
+</code></pre>
+</section>
+<section class="slide">
+<h2>3. משימה 2: סכום עד n</h2>
+<div dir="rtl">
+<p>כתבו קוד שקולט מספר <code>n</code> ומחשב <code>1 + 2 + ... + n</code>. בכל סבב מדפיסים את <code>number</code> ואת <code>total</code>, ובסוף את <code>Final total</code>.</p>
+</div>
+<p>בדקו עם 5 ועם 10. אחר כך כתבו את שורת הסכום בצורה <code>total += number</code> ובדקו שהפלט לא השתנה.</p>
+</section>
+<section class="slide">
+<h2>4. range עם צעד</h2>
+<div dir="rtl">
+<p><code>range</code> יכול גם לקפוץ בכל צעד שרוצים, ואפילו לספור לאחור:</p>
+</div>
+<div dir="rtl">
+<table>
+<thead>
+<tr>
+<th>טווח</th>
+<th>ערכים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>range(1, 10, 3)</code></td>
+<td>1, 4, 7</td>
+</tr>
+<tr>
+<td><code>range(5, 0, -1)</code></td>
+<td>5, 4, 3, 2, 1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div dir="rtl">
+<ul>
+<li>כדי לספור לאחור, הצעד שלילי.</li>
+<li>הערך stop (האחרון בסוגריים) אף פעם לא נכלל.</li>
+</ul>
+</div>
+<p>כתבו קוד שסופר לאחור מ-<code>n</code> (קולטים מהמשתמש) עד 1, ובסוף מדפיס <code>Launch!</code>. בדקו עם 5 ועם 1.</p>
+</section>
+<section class="slide">
+<h2>5. משימה 3 (אתגר): לוח הכפל</h2>
+<div dir="rtl">
+<p>כתבו קוד שקולט מספר ומדפיס את לוח הכפל שלו מ-1 עד 10:</p>
+</div>
+<pre><code class="language-text">7 x 1 = 7
+7 x 2 = 14
+...
+</code></pre>
 </section>
 <section class="slide">
 <h2>דף עזר</h2>
@@ -84,50 +158,23 @@ print(&quot;Finished&quot;)
 </div>
 </section>
 <section class="slide">
-<h2>1. חימום: למה רק מספר אחד?</h2>
-<p>פתחו את <code>Loops_Starter.py</code>. אל תריצו עדיין!</p>
-<pre><code class="language-python"># Warm-up: why does this print only one number?
-for i in range(4):
-    value = i * 2
-print(value)
-</code></pre>
-<p>חזו מה יודפס, הריצו, ותקנו כך שיודפסו כל ארבעת המספרים.</p>
-</section>
-<section class="slide">
-<h2>2. משימה 1: שש שורות</h2>
-<p>כתבו פונקציה בשם <code>fun_lines()</code> שמדפיסה שש פעמים את <code>Python is fun</code>, עם מספר הסבב החל מ-1:</p>
-<pre><code class="language-text">1 Python is fun
-2 Python is fun
-...
-6 Python is fun
-</code></pre>
-</section>
-<section class="slide">
-<h2>3. משימה 2: סכום עד n</h2>
-<p>כתבו פונקציה בשם <code>sum_to_n()</code> שקולטת <code>n</code> ומחשבת 1 + 2 + … + n. בכל סבב היא מדפיסה את <code>number</code> ואת <code>total</code>, ובסוף את <code>Final total</code>.</p>
-<p>בדקו עם 5 ועם 10. אחר כך כתבו את שורת הסכום בצורה <code>total += number</code> ובדקו שהפלט לא השתנה.</p>
-</section>
-<section class="slide">
-<h2>4. משימה 3 (אתגר): לוח הכפל</h2>
-<p>כתבו פונקציה (פעולה) בשם <code>times_table()</code> שקולטת מספר ומדפיסה את לוח הכפל שלו מ-1 עד 10:</p>
-<pre><code class="language-text">7 x 1 = 7
-7 x 2 = 14
-...
-</code></pre>
-</section>
-<section class="slide">
-<h2>5. מתעדים ושומרים</h2>
-<p>מעל כל פונקציה — הערה. רק זימון אחד פעיל.</p>
+<h2>6. מתעדים ושומרים</h2>
+<p>מעל כל קטע קוד — הערה קצרה. רק קטע אחד פעיל בכל הרצה.</p>
 <p>שומרים: <code>File › Save As</code> ← <code>G7_U5_M1_Loops_&lt;Name&gt;.py</code></p>
 <hr />
-<p><strong>בדיקת יציאה:</strong></p>
+</section>
+<section class="slide">
+<h2>בדיקת יציאה: כתבו במחברת</h2>
 <div dir="rtl">
+<p>כתבו במחברת תשובה לכל שאלה:</p>
 <ol>
 <li>אילו ערכים נותן <code>range(3)</code>?</li>
 <li>מה מסמנת ההזחה?</li>
 <li>איפה כותבים <code>total = 0</code>?</li>
 <li>מה פירוש <code>total += 5</code>?</li>
+<li>אילו ערכים נותן <code>range(5, 0, -1)</code>?</li>
 </ol>
+<p>הנקודה המרכזית של היום: <strong>מתארים את הפעולה פעם אחת, וקובעים כמה פעמים לחזור עליה.</strong></p>
 </div>
 </section>
 </div></main>
